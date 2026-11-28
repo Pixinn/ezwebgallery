@@ -59,6 +59,10 @@ cmake --build --preset conan-release
 sudo cmake --install build/linux/build/Release --prefix /usr
 ```
 
+Recent distributions (Ubuntu 24.04...) no longer package Python 2, which Qt WebEngine 5.15 needs:
+install it by other means (pyenv, from source...) so that `python2` is in the PATH. This Linux build
+has not been tested yet.
+
 On Linux, EZWebGallery reads its `data` and `skins` from `/usr/share/ezwebgallery`, so it has to be
 installed (with the `/usr` prefix) to run, even a Debug build. `scripts/remove.sh` uninstalls it.
 
