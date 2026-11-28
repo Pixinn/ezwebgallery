@@ -42,10 +42,11 @@ and ImageMagick, and the release C runtime.
 ### Release and installer
 
 ```powershell
-scripts/prepare_release.ps1           # Optional: -Version x.yy
+scripts/prepare_release.ps1           # Optional: -Version x.yy, -Force
 ```
 
-It builds the Release configuration and installs it in `../distribution/windows`, then writes
+It builds the Release configuration and installs it in `../distribution/windows` (replaced only
+with `-Force` if it already holds a release), then writes
 `deployment/windows/version.nsh`. The installer is then built with [NSIS](https://nsis.sourceforge.io/Download):
 see `deployment/windows/README.md`.
 

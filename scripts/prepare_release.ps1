@@ -2,15 +2,21 @@
 # ../distribution/windows (next to the repository), which deployment/windows/Setup_EZWebGallery.nsi
 # packages. Also writes deployment/windows/version.nsh for the installer.
 #
-# Usage: scripts/prepare_release.ps1 [-Version x.yy]
+# Usage: scripts/prepare_release.ps1 [-Version x.yy] [-DistDir <folder>] [-Force]
 # The version defaults to the one of the CMake project. Run ./configure.ps1 first.
+# An existing, non empty distribution folder is only replaced with -Force.
 
-param([string]$Version = "")
+param([string]$Version = "", [string]$DistDir = "", [switch]$Force)
 
-$ErrorActionPreference = "Stop"
+# Exit codes are checked: with "Stop", Windows PowerShell 5.1 aborts on anything a tool writes to stderr
 $root     = Resolve-Path (Join-Path $PSScriptRoot "..")
 $buildDir = Join-Path $root "build/windows/build"
-$distDir  = Join-Path $root "../distribution/windows"
+$distDir  = if ($DistDir) { $DistDir } else { Join-Path $root "../distribution/windows" }
+
+if ((Test-Path $distDir) -and (Get-ChildItem $distDir -Force | Select-Object -First 1) -and -not $Force) {
+    Write-Error "$distDir is not empty: run with -Force to replace it"
+    exit 1
+}
 
 Push-Location $root
 try {
@@ -19,6 +25,7 @@ try {
     cmake --build --preset conan-release
     if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
+    # A fresh folder: no file of a former release (of another Qt...) must remain
     if (Test-Path $distDir) { Remove-Item -Recurse -Force $distDir }
     cmake --install $buildDir --config Release --prefix $distDir
     if ($LASTEXITCODE -ne 0) { throw "Installation failed" }
