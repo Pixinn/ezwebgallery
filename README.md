@@ -21,6 +21,7 @@ ImageMagick 6 is no longer on Conan Center; its recipe is in `recipes/imagemagic
 ## Windows
 
 ```powershell
+scripts/build_qt_windows.ps1          # Once: builds Qt with WebEngine (hours), see below
 ./configure.ps1                       # Conan: dependencies for Debug and Release
 cmake --preset conan-default          # Generates build/windows/build/EZWebGallery.sln
 cmake --build --preset conan-release  # or conan-debug
@@ -29,6 +30,11 @@ cmake --build --preset conan-release  # or conan-debug
 The executable is in `build/windows/build/Release` (or `Debug`), with everything it needs next to it:
 Qt and ImageMagick's DLLs, the `data` and `skins` directories. It can be run and debugged from there,
 including from Visual Studio.
+
+Qt WebEngine cannot be built inside the Conan cache on Windows: the paths of Chromium's sources get
+longer than the compiler accepts (260 characters). `scripts/build_qt_windows.ps1` builds Conan Center's
+qt package, unchanged, from a short folder (`C:\qtb`, which can be deleted afterwards) and puts it in
+the Conan cache, where `configure.ps1` finds it.
 
 The Debug configuration only builds EZWebGallery itself in Debug: it uses the Release builds of Qt
 and ImageMagick, and the release C runtime.
