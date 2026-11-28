@@ -57,9 +57,6 @@ namespace Ui { //Pour diffrencier de la classe MainWin de mainwin.h et accder  l
     class MainWin;
 }
 
-/************* FORWARD DELCARATIONS **************/
-class QWebView;
-
 
 /*********** DEFINITIONS **********/
 #define NBMAXRECENTFILES    5

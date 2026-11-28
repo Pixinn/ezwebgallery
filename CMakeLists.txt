@@ -1,0 +1,225 @@
+cmake_minimum_required(VERSION 3.26)
+
+project(EZWebGallery VERSION 0.64 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Dependencies, installed by Conan (see conanfile.py and configure.ps1 / configure.sh)
+find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Xml Svg WebEngineWidgets)
+find_package(ImageMagick6 REQUIRED CONFIG)
+
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+option(EZWG_BUILD_DESIGNER_PLUGIN "Build the Qt Designer plugin of EZWebGallery's custom widgets" OFF)
+
+
+# ---- Sources ----------------------------------------------------------------------------------
+
+set(CORE_SRC
+    src/main.cpp
+    src/CCaption.cpp                    src/CCaption.h
+    src/CCaptionManager.cpp             src/CCaptionManager.h
+    src/CCss.cpp                        src/CCss.h
+    src/CPhoto.cpp                      src/CPhoto.h
+    src/CPhotoDatabase.cpp              src/CPhotoDatabase.h
+    src/CPhotoFeederDirectory.cpp       src/CPhotoFeederDirectory.h
+    src/CPhotoProperties.cpp            src/CPhotoProperties.h
+    src/CProjectParameters.cpp          src/CProjectParameters.h
+    src/CSkinParameters.cpp             src/CSkinParameters.h
+    src/CTaggedString.cpp               src/CTaggedString.h
+    src/CThumbnailLoader.cpp            src/CThumbnailLoader.h
+    src/Json.cpp                        src/Json.h
+    src/IParameters.h
+    src/IPhotoFeeder.h
+)
+set(BEHAVIORS_SRC
+    src/behaviors/CBehaviorAnalytics.cpp
+    src/behaviors/CBehaviorAnalytics.hpp
+    src/behaviors/IBehavior.hpp
+)
+set(GENERATION_SRC
+    src/generation/CDirChecker.cpp              src/generation/CDirChecker.h
+    src/generation/CGalleryGenerator.cpp        src/generation/CGalleryGenerator.h
+    src/generation/CGalleryGeneratorFeeder.cpp  src/generation/CGalleryGeneratorFeeder.h
+    src/generation/CPhotoProcessor.cpp          src/generation/CPhotoProcessor.h
+    src/generation/CToolbar.cpp                 src/generation/CToolbar.h
+)
+set(GLOBAL_SRC
+    src/global/CError.cpp               src/global/CError.h
+    src/global/CLogger.cpp              src/global/CLogger.h
+    src/global/CMessage.cpp             src/global/CMessage.h
+    src/global/CPlatform.cpp            src/global/CPlatform.h
+    src/global/CWarning.cpp             src/global/CWarning.h
+    src/global/GlobalDefinitions.h
+    src/global/IMessage.h
+)
+set(UI_SRC
+    src/ui/CLanguageManager.cpp         src/ui/CLanguageManager.h
+    src/ui/CPhotosListView.h
+    src/ui/CTerminalUi.cpp              src/ui/CTerminalUi.h
+    src/ui/IUserInterface.h
+    src/ui/mainwin.cpp                  src/ui/mainwin.h            src/ui/mainwin.ui
+    src/ui/WinConfigure.cpp             src/ui/WinConfigure.h       src/ui/WinConfigure.ui
+    src/ui/WinPreview.cpp               src/ui/WinPreview.h         src/ui/WinPreview.ui
+    src/ui/WinSkinDesigner.cpp          src/ui/WinSkinDesigner.h    src/ui/WinSkinDesigner.ui
+)
+set(WIDGETS_SRC
+    src/widgets/CColorPicker.cpp        src/widgets/CColorPicker.h
+    src/widgets/CImagePicker.cpp        src/widgets/CImagePicker.h
+)
+set(THIRDPARTY_SRC
+    src/off-the-shelf/easyexif-1.0/exif.cpp
+    src/off-the-shelf/easyexif-1.0/exif.h
+)
+set(RESOURCES_SRC
+    src/resources/GalleryDesigner.qrc
+)
+if(WIN32)
+    list(APPEND RESOURCES_SRC src/resources/win32/GalleryDesigner.rc)
+endif()
+
+source_group(""            FILES ${CORE_SRC})
+source_group(behaviors     FILES ${BEHAVIORS_SRC})
+source_group(generation    FILES ${GENERATION_SRC})
+source_group(global        FILES ${GLOBAL_SRC})
+source_group(ui            FILES ${UI_SRC})
+source_group(widgets       FILES ${WIDGETS_SRC})
+source_group(off-the-shelf FILES ${THIRDPARTY_SRC})
+source_group(resources     FILES ${RESOURCES_SRC})
+
+
+# ---- Executable -------------------------------------------------------------------------------
+
+add_executable(EZWebGallery WIN32
+    ${CORE_SRC} ${BEHAVIORS_SRC} ${GENERATION_SRC} ${GLOBAL_SRC} ${UI_SRC} ${WIDGETS_SRC}
+    ${THIRDPARTY_SRC} ${RESOURCES_SRC}
+)
+if(UNIX AND NOT APPLE)
+    set_target_properties(EZWebGallery PROPERTIES OUTPUT_NAME ezwebgallery)
+endif()
+
+# builddate.h, rewritten when the day changes (cmake/BuildDate.cmake)
+set(EZWG_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+add_custom_target(ezwg_builddate
+    COMMAND ${CMAKE_COMMAND} -DOUTPUT=${EZWG_GENERATED_DIR}/builddate.h
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/BuildDate.cmake
+    BYPRODUCTS ${EZWG_GENERATED_DIR}/builddate.h
+    COMMENT "Updating builddate.h")
+add_dependencies(EZWebGallery ezwg_builddate)
+
+target_include_directories(EZWebGallery PRIVATE
+    src
+    src/generation
+    src/widgets
+    src/ui
+    src/global
+    ${EZWG_GENERATED_DIR}
+)
+
+target_link_libraries(EZWebGallery PRIVATE
+    Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Xml Qt5::Svg Qt5::WebEngineWidgets
+    ImageMagick6::Magick++
+)
+
+if(MSVC)
+    target_compile_definitions(EZWebGallery PRIVATE UNICODE _UNICODE _SCL_SECURE_NO_WARNINGS)
+    # Visual Studio starts the app from its build directory, where data and skins are staged
+    set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT EZWebGallery)
+endif()
+
+
+# ---- Gallery data: minified javascript --------------------------------------------------------
+# The gallery's scripts are concatenated and minified with Google's Closure Compiler, as
+# scripts/compress_javascript.bat used to do.
+
+find_package(Java COMPONENTS Runtime)
+if(NOT Java_JAVA_EXECUTABLE)
+    message(FATAL_ERROR "Java is required to minify the gallery's javascript (tools/closure)")
+endif()
+
+set(EZWG_JS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web/resources/javascript")
+file(GLOB EZWG_JS_SOURCES CONFIGURE_DEPENDS "${EZWG_JS_DIR}/C*.js")
+list(SORT EZWG_JS_SOURCES)
+list(APPEND EZWG_JS_SOURCES "${EZWG_JS_DIR}/start.js")
+set(EZWG_MINJS_DIR "${CMAKE_CURRENT_BINARY_DIR}/min-js")
+
+set(closure_js_args)
+foreach(js IN LISTS EZWG_JS_SOURCES)
+    list(APPEND closure_js_args --js "${js}")
+endforeach()
+add_custom_command(
+    OUTPUT ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${EZWG_MINJS_DIR}
+    COMMAND ${Java_JAVA_EXECUTABLE} -jar ${CMAKE_CURRENT_SOURCE_DIR}/tools/closure/closure-compiler-v20181210.jar
+            ${closure_js_args}
+            --create_source_map ${EZWG_MINJS_DIR}/ezwg-min.js.map --source_map_format=V3
+            --js_output_file ${EZWG_MINJS_DIR}/ezwg-min.js
+    DEPENDS ${EZWG_JS_SOURCES}
+    COMMENT "Minifying the gallery's javascript"
+    VERBATIM)
+add_custom_target(ezwg_minjs DEPENDS ${EZWG_MINJS_DIR}/ezwg-min.js)
+add_dependencies(EZWebGallery ezwg_minjs)
+
+
+# ---- Windows: a runnable build tree -----------------------------------------------------------
+# The executable finds data and skins next to itself (CPlatform), and so do the DLLs, so all
+# of them are staged in its directory after each build. The build directory is then a complete
+# deployment, which install() copies.
+
+if(WIN32)
+    add_custom_command(TARGET EZWebGallery POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
+                -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
+        COMMAND ${CMAKE_COMMAND} "-DDLL_DIRS=${EZWG_RUNTIME_DLL_DIRS}" -DMAGICK_DIR=${EZWG_MAGICK_BIN_DIR}
+                -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageRuntime.cmake
+        COMMAND ${EZWG_QT_BIN_DIR}/windeployqt.exe --verbose 0 --no-compiler-runtime
+                $<TARGET_FILE:EZWebGallery>
+        COMMENT "Staging data, skins and runtime libraries next to EZWebGallery"
+        VERBATIM)
+endif()
+
+
+# ---- Installation -----------------------------------------------------------------------------
+
+if(WIN32)
+    # Everything flat in the prefix: what deployment/windows/Setup_EZWebGallery.nsi packages
+    install(DIRECTORY $<TARGET_FILE_DIR:EZWebGallery>/ DESTINATION .
+        PATTERN "*.pdb" EXCLUDE
+        PATTERN "*.ilk" EXCLUDE
+        PATTERN "*.exp" EXCLUDE
+        PATTERN "*.lib" EXCLUDE)
+else()
+    # The layout CPlatform expects: /usr/share/ezwebgallery/{data,skins}. Install with --prefix /usr.
+    include(GNUInstallDirs)
+    set_target_properties(EZWebGallery PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
+    set(share_dir ${CMAKE_INSTALL_DATADIR}/ezwebgallery)
+    install(TARGETS EZWebGallery RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    install(DIRECTORY web/ DESTINATION ${share_dir}/data
+        REGEX "/resources/javascript/[^/]+\\.js$" EXCLUDE)
+    install(FILES ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
+        DESTINATION ${share_dir}/data/resources/javascript)
+    install(DIRECTORY skins/ DESTINATION ${share_dir}/skins PATTERN "Thumbs.db" EXCLUDE)
+    install(FILES deployment/linux/ezwebgallery-256px.png DESTINATION ${share_dir})
+    install(FILES deployment/linux/ezwebgallery.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+endif()
+
+
+# ---- Optional: Qt Designer plugin for the custom widgets (CColorPicker, CImagePicker) ---------
+
+if(EZWG_BUILD_DESIGNER_PLUGIN)
+    find_package(Qt5 REQUIRED COMPONENTS UiPlugin)
+    add_library(EzwWidgets MODULE
+        src/widgets/EZWWidgets.cpp          src/widgets/EZWWidgets.h
+        src/widgets/CColorPickerPlugin.cpp  src/widgets/CColorPickerPlugin.h
+        src/widgets/CImagePickerPlugin.cpp  src/widgets/CImagePickerPlugin.h
+        src/widgets/CColorPicker.cpp        src/widgets/CColorPicker.h
+        src/widgets/CImagePicker.cpp        src/widgets/CImagePicker.h
+        src/widgets/icons.qrc
+    )
+    target_include_directories(EzwWidgets PRIVATE src/widgets)
+    target_link_libraries(EzwWidgets PRIVATE Qt5::Widgets Qt5::UiPlugin)
+    # Copy the plugin into <Qt>/plugins/designer to use it in Qt Designer
+endif()

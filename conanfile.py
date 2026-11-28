@@ -1,0 +1,67 @@
+# Dependencies of EZWebGallery: Qt 5 and ImageMagick 6 (Magick++).
+#
+# - Qt 5.15 comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
+#   is built, which requires QtDeclarative, QtLocation and QtWebChannel. Building it takes hours
+#   the first time and requires Python 2.7 in the PATH as python2(.exe) (checked by the qt recipe).
+# - ImageMagick 6 comes from the local recipe recipes/imagemagick6: Conan Center only has 7.x.
+#   The configure scripts create it in the Conan cache before installing.
+#
+# Only EZWebGallery itself is ever built in Debug: its dependencies are always Release builds,
+# so the Debug configuration reuses them instead of building Qt WebEngine a second time. The
+# configure scripts do it with "-s build_type=Release -s &:build_type=Debug". On Windows the
+# Debug build also uses the release CRT (/MD, "&:compiler.runtime_type=Release"), because the
+# prebuilt ImageMagick DLLs pass std::string across their interface.
+
+import os
+
+from conan import ConanFile
+from conan.tools.cmake import CMakeToolchain, cmake_layout
+
+
+class EZWebGallery(ConanFile):
+    settings = "os", "compiler", "build_type", "arch"
+    generators = "CMakeDeps"
+
+    default_options = {
+        "qt/*:shared": True,
+        "qt/*:gui": True,
+        "qt/*:widgets": True,
+        "qt/*:qtsvg": True,          # The application icon is an SVG
+        "qt/*:qttools": True,        # windeployqt, Qt Designer library for the optional plugin, lrelease
+        "qt/*:qttranslations": True, # Qt's own translations, deployed by windeployqt
+        "qt/*:qtwebengine": True,    # Gallery preview
+        "qt/*:qtdeclarative": True,  # Required by qtwebengine
+        "qt/*:qtlocation": True,     # Required by qtwebengine
+        "qt/*:qtwebchannel": True,   # Required by qtwebengine
+        # Not used by EZWebGallery: not built
+        "qt/*:with_mysql": False,
+        "qt/*:with_pq": False,
+        "qt/*:with_odbc": False,
+        "qt/*:with_sqlite3": False,
+        "qt/*:openssl": True,        # Kept: QtNetwork / WebEngine use it for HTTPS
+    }
+
+    def requirements(self):
+        self.requires("qt/[~5.15]")
+        self.requires("imagemagick6/6.9.13-61")
+
+    def layout(self):
+        cmake_layout(self)
+
+    def generate(self):
+        toolchain = CMakeToolchain(self)
+        # Where windeployqt is, to stage Qt's runtime (plugins, QtWebEngineProcess...) next to the exe
+        qt_folder = self.dependencies["qt"].package_folder
+        toolchain.cache_variables["EZWG_QT_BIN_DIR"] = os.path.join(qt_folder, "bin").replace("\\", "/")
+        if self.settings.os == "Windows":
+            # The DLLs of every dependency, to copy next to the exe (cmake/StageRuntime.cmake)
+            dll_dirs = []
+            for dependency in self.dependencies.host.values():
+                for bindir in dependency.cpp_info.aggregated_components().bindirs:
+                    if os.path.isdir(bindir) and bindir not in dll_dirs:
+                        dll_dirs.append(bindir)
+            toolchain.cache_variables["EZWG_RUNTIME_DLL_DIRS"] = "|".join(d.replace("\\", "/") for d in dll_dirs)
+            # ImageMagick's configuration files are copied next to the exe as well
+            im_folder = self.dependencies["imagemagick6"].package_folder
+            toolchain.cache_variables["EZWG_MAGICK_BIN_DIR"] = os.path.join(im_folder, "bin").replace("\\", "/")
+        toolchain.generate()

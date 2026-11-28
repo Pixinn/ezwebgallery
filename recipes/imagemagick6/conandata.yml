@@ -1,0 +1,7 @@
+# Official prebuilt Windows binaries (Inno Setup installers, which also carry the C/C++ headers
+# and import libraries). The archive URL keeps a version pinned once newer ones are released.
+sources:
+  "6.9.13-61":
+    Q16:
+      url: "https://download.imagemagick.org/archive/binaries/ImageMagick-6.9.13-61-Q16-x64-dll.exe"
+      sha256: "27d5ef4b1c7ac3638fe6cab9ea1907a517629af16add6abb6999d82779e09d29"

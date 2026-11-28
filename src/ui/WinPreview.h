@@ -37,45 +37,7 @@ namespace Ui { //Voir le bas du fichier ui_winConfigure.h
 }
 
 
-// ++++ FACADE TO THE WEBVIEW, DEPENDING ON THE PLATFORM
-#ifdef Q_OS_LINUX
-#include <QWebView>
-class CWebViewFacade
-{
-public:
-    CWebViewFacade(QWidget* parent = 0) {
-        _concreteView = new QWebView(parent);
-        _concreteView->setObjectName(QStringLiteral("webView"));
-        _concreteView->setEnabled(true);
-        _concreteView->setMinimumSize(QSize(0, 0));
-        _concreteView->setUrl(QUrl(QStringLiteral("about:blank")));
-        _concreteView->setRenderHints(QPainter::Antialiasing | QPainter::HighQualityAntialiasing | QPainter::SmoothPixmapTransform | QPainter::TextAntialiasing);
-    }
-    ~CWebViewFacade(void) {
-        _concreteView->deleteLater();
-    }
-    inline void addToLayout(QLayout* layout) {
-        layout->addWidget(_concreteView);
-    }
-    inline void hide(void) const {
-        _concreteView->hide();
-    }
-    inline void show(void) const {
-        _concreteView->show();
-    }
-    void load(const QUrl& url) {
-        QWebSettings::clearMemoryCaches();
-        _concreteView->load(url);
-    }
-    void reload(void) {
-        QWebSettings::clearMemoryCaches();
-        _concreteView->reload();
-    }
-
-    QWebView* _concreteView;
-};
-#endif
-#ifdef Q_OS_WIN32
+// ++++ FACADE TO THE WEBVIEW (QtWebEngine on every platform)
     #include <QWebEngineView>
     class CWebViewFacade
     {
@@ -108,7 +70,6 @@ public:
  
         QWebEngineView* _concreteView;
     };
-#endif
 
 
 class WinPreview : public QMainWindow
