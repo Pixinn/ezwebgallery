@@ -54,9 +54,12 @@ class EZWebGallery(ConanFile):
         qt_folder = self.dependencies["qt"].package_folder
         toolchain.cache_variables["EZWG_QT_BIN_DIR"] = os.path.join(qt_folder, "bin").replace("\\", "/")
         if self.settings.os == "Windows":
-            # The DLLs of every dependency, to copy next to the exe (cmake/StageRuntime.cmake)
+            # The DLLs of every dependency, to copy next to the exe (cmake/StageRuntime.cmake).
+            # Except Qt's: windeployqt copies those the exe uses.
             dll_dirs = []
-            for dependency in self.dependencies.host.values():
+            for require, dependency in self.dependencies.host.items():
+                if require.ref.name == "qt":
+                    continue
                 for bindir in dependency.cpp_info.aggregated_components().bindirs:
                     if os.path.isdir(bindir) and bindir not in dll_dirs:
                         dll_dirs.append(bindir)

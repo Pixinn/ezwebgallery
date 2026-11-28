@@ -56,6 +56,7 @@ int main(int argc, char *argv[])
 
     //Init Magick++
     CPlatform::limitOpenMPThreads();
+    CPlatform::setImageMagickPaths();
     InitializeMagick(*argv);
 
     //Instantiate QApplication

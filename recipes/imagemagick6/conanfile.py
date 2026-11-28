@@ -71,8 +71,12 @@ class ImageMagick6Conan(ConanFile):
         copy(self, "CORE_RL_*.lib", os.path.join(app, "lib"), os.path.join(self.package_folder, "lib"))
         # The DLLs, the coders and filters (loaded at run time, ImageMagick looks for them next to
         # the executable) and the configuration files all go to bin, to be copied next to the app.
+        # Not the Visual C++ runtime the installer bundles (msvcp140, vcruntime140, vcomp140 for
+        # OpenMP, mfc140...): older than an up to date system's, it would shadow it next to the
+        # application. The Visual C++ Redistributable provides it.
         copy(self, "*.dll", app, os.path.join(self.package_folder, "bin"), keep_path=False,
-             excludes=("uninstall/*",))
+             excludes=("uninstall/*", "msvcp140*", "vcruntime140*", "vcomp140*", "vccorlib140*",
+                       "concrt140*", "mfc140*", "mfcm140*"))
         copy(self, "*.xml", app, os.path.join(self.package_folder, "bin"), keep_path=False,
              excludes=("www/*", "uninstall/*", "images/*"))
         copy(self, "LICENSE.txt", app, os.path.join(self.package_folder, "licenses"))

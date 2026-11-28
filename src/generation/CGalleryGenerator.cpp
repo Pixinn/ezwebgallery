@@ -365,6 +365,7 @@ int CGalleryGenerator::generatePhotos( )
     {
         sharpening.amount = 0.0;
         sharpening.radius =  0.0;
+        sharpening.sigma = 0.0;     //Was left uninitialized: unsharpmask() got a random sigma (huge in Debug)
         sharpening.threshold = 1.0;
     }
 

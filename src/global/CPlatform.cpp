@@ -17,6 +17,14 @@
 */
 
 
+#include <cstdlib>
+#include <string>
+#ifdef _WIN32
+    #define WIN32_LEAN_AND_MEAN
+    #define NOMINMAX
+    #include <windows.h>
+#endif
+
 #include <QtGlobal>
 #include <QCoreApplication>
 #include <QDesktopServices>
@@ -339,7 +347,33 @@ void CPlatform::limitOpenMPThreads(void)
 {
 #ifdef Q_OS_WIN32
     _putenv_s( "MAGICK_THREAD_LIMIT", "1" );
-#else    
+#else
     setenv("MAGICK_THREAD_LIMIT", "1", 1);
+#endif
+}
+
+
+/*************************
+* setImageMagickPaths( )
+*----------------------
+* Windows: the prebuilt ImageMagick looks for its coders, filters and configuration files with
+* registry keys that its installer writes. They are deployed next to the executable instead: tell
+* ImageMagick so, unless already set. To call before InitializeMagick().
+**************************/
+void CPlatform::setImageMagickPaths(void)
+{
+#ifdef Q_OS_WIN32
+    wchar_t exePath[ 32768 ];   //Longest path Windows supports
+    DWORD length = GetModuleFileNameW( nullptr, exePath, sizeof(exePath) / sizeof(exePath[0]) );
+    if( length == 0 || length >= sizeof(exePath) / sizeof(exePath[0]) ) {
+        return;
+    }
+    std::wstring exeDir( exePath, length );
+    exeDir = exeDir.substr( 0, exeDir.find_last_of( L"\\/" ) );
+    for( const wchar_t* variable : { L"MAGICK_CODER_MODULE_PATH", L"MAGICK_CODER_FILTER_PATH", L"MAGICK_CONFIGURE_PATH" } ) {
+        if( _wgetenv( variable ) == nullptr ) {
+            _wputenv_s( variable, exeDir.c_str() );
+        }
+    }
 #endif
 }

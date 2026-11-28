@@ -12,6 +12,8 @@ find_package(ImageMagick6 REQUIRED CONFIG)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
+# Some headers outside src/ui include the uic headers (ui_*.h) of the forms in src/ui
+set(CMAKE_AUTOUIC_SEARCH_PATHS src/ui)
 
 option(EZWG_BUILD_DESIGNER_PLUGIN "Build the Qt Designer plugin of EZWebGallery's custom widgets" OFF)
 
@@ -175,8 +177,10 @@ if(WIN32)
                 -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
         COMMAND ${CMAKE_COMMAND} "-DDLL_DIRS=${EZWG_RUNTIME_DLL_DIRS}" -DMAGICK_DIR=${EZWG_MAGICK_BIN_DIR}
                 -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageRuntime.cmake
-        COMMAND ${EZWG_QT_BIN_DIR}/windeployqt.exe --verbose 0 --no-compiler-runtime
-                $<TARGET_FILE:EZWebGallery>
+        # windeployqt deploys the Qt of the first qmake of the PATH: Conan's must come first, before
+        # any other Qt installed on the machine
+        COMMAND ${CMAKE_COMMAND} -E env --modify PATH=path_list_prepend:${EZWG_QT_BIN_DIR} --
+                ${EZWG_QT_BIN_DIR}/windeployqt.exe --verbose 0 --no-compiler-runtime $<TARGET_FILE:EZWebGallery>
         COMMENT "Staging data, skins and runtime libraries next to EZWebGallery"
         VERBATIM)
 endif()

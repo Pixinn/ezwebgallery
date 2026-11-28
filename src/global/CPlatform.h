@@ -54,6 +54,7 @@ public:
     static void setLanguage( const QString &language );       //Indique la langue de l'ui
     static QRegExp forbiddenCharacters();       //Retourne les caractres interdits (pour un nom de fichier par exemple)
     static void limitOpenMPThreads(void);
+    static void setImageMagickPaths(void);      //Windows: where ImageMagick's coders are (next to the executable)
 
     //Outils. Quand ils y en aura plus -> crer une classe CTools
     static QStringList getImagesInDir( const QDir &, QStringList filter = QStringList() ); //Retourne la liste des images d'un rpertoire
