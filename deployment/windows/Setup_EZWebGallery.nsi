@@ -154,15 +154,17 @@ Section "Uninstall"
   
   ; Delete Files
   Delete "$INSTDIR\*.*"
-  RMDir /r "$INSTDIR\bearer" ; /recursive
+  ; Qt's runtime, deployed by windeployqt (Qt 6)
+  RMDir /r "$INSTDIR\generic" ; /recursive
   RMDir /r "$INSTDIR\iconengines"
   RMDir /r "$INSTDIR\imageformats"
+  RMDir /r "$INSTDIR\networkinformation"
   RMDir /r "$INSTDIR\platforms"
-  RMDir /r "$INSTDIR\qtwebengine_locales"
-  RMDir /r "$INSTDIR\position"
-  RMDir /r "$INSTDIR\printsupport"
+  RMDir /r "$INSTDIR\qml"
+  RMDir /r "$INSTDIR\qmltooling"
   RMDir /r "$INSTDIR\resources"
   RMDir /r "$INSTDIR\styles"
+  RMDir /r "$INSTDIR\tls"
   RMDir /r "$INSTDIR\translations"
   RMDir /r "$INSTDIR\data"
   ;non recursive because user could have personnal skins here
