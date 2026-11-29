@@ -168,7 +168,13 @@ bool CMagick::save(  const QString & fileToWrite, const int quality )
         const string exifAttrib = this->attribute("EXIF:Orientation");
         int orientation = atoi(exifAttrib.c_str());
         ReplaceExifOrientation(&blob, orientation);
-        this->read(blob);        
+        // Re-reading the blob parses its XMP profile again. Recent ImageMagick versions report a
+        // malformed one (as Lightroom writes) with a warning, thrown once the image is read: it must
+        // not skip the write below. The warning was already logged when the photo was loaded.
+        const bool wasQuiet = this->quiet();
+        this->quiet(true);
+        this->read(blob);
+        this->quiet(wasQuiet);
         this->write(filenameUtf8);
     }
     catch( Magick::Error &error ){
