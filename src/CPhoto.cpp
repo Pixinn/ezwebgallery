@@ -321,7 +321,7 @@ void CWatermark::setTaggedString( CTaggedString inText, QFont inFont, QColor inC
     QFontMetrics fontMetrics(inFont);
 
     //Mise  l'échelle de la police
-    scaleFactor = (qreal)CWatermark::TEXTWIDTH / (qreal)fontMetrics.width( inText );
+    scaleFactor = (qreal)CWatermark::TEXTWIDTH / (qreal)fontMetrics.horizontalAdvance( inText );
     newFont.setPointSizeF( (startingPointSize * scaleFactor) );
     fontMetrics = QFontMetrics( newFont );
     textBoundingRect = fontMetrics.boundingRect( inText.render() );

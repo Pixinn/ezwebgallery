@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Dependencies, installed by Conan (see conanfile.py and configure.ps1 / configure.sh)
-find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Xml Svg WebEngineWidgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Xml Svg WebEngineWidgets)
 find_package(ImageMagick6 REQUIRED CONFIG)
 
 set(CMAKE_AUTOMOC ON)
@@ -122,7 +122,7 @@ target_include_directories(EZWebGallery PRIVATE
 )
 
 target_link_libraries(EZWebGallery PRIVATE
-    Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Xml Qt5::Svg Qt5::WebEngineWidgets
+    Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Xml Qt6::Svg Qt6::WebEngineWidgets
     ImageMagick6::Magick++
 )
 
@@ -214,7 +214,7 @@ endif()
 # ---- Optional: Qt Designer plugin for the custom widgets (CColorPicker, CImagePicker) ---------
 
 if(EZWG_BUILD_DESIGNER_PLUGIN)
-    find_package(Qt5 REQUIRED COMPONENTS UiPlugin)
+    find_package(Qt6 REQUIRED COMPONENTS UiPlugin)
     add_library(EzwWidgets MODULE
         src/widgets/EZWWidgets.cpp          src/widgets/EZWWidgets.h
         src/widgets/CColorPickerPlugin.cpp  src/widgets/CColorPickerPlugin.h
@@ -224,6 +224,6 @@ if(EZWG_BUILD_DESIGNER_PLUGIN)
         src/widgets/icons.qrc
     )
     target_include_directories(EzwWidgets PRIVATE src/widgets)
-    target_link_libraries(EzwWidgets PRIVATE Qt5::Widgets Qt5::UiPlugin)
+    target_link_libraries(EzwWidgets PRIVATE Qt6::Widgets Qt6::UiPlugin)
     # Copy the plugin into <Qt>/plugins/designer to use it in Qt Designer
 endif()

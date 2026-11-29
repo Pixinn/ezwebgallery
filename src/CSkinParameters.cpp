@@ -177,12 +177,12 @@ void CSkinParameters::fromUi( )
     /****** Ressources ******/
     //Construction de la liste de ressources ncessaires
     m_resources.clear();
-    m_resources.insert( "IndexPage_BckgTexture", m_p_ui->cImagePicker_Index_BckgTexture->fileName() );
-    m_resources.insert( "Mosaic_BckgTexture", m_p_ui->cImagePicker_Mosaic_BckgTexture->fileName( ) );
-    m_resources.insert( "PhotoFraming_Texture", m_p_ui->CImagePicker_PhotoFraming_Texture->fileName() );
-    m_resources.insert( "PhotoPage_BckgTexture",m_p_ui->cImagePicker_Photo_BckgTexture->fileName() );    
-    m_resources.insert( "PhotoButtonPrevious", m_p_ui->CImagePicker_PreviousButton_Icon->fileName() );
-    m_resources.insert( "PhotoButtonNext", m_p_ui->CImagePicker_NextButton_Icon->fileName() );
+    m_resources.insert( "IndexPage_BckgTexture", QFileInfo( m_p_ui->cImagePicker_Index_BckgTexture->fileName() ) );
+    m_resources.insert( "Mosaic_BckgTexture", QFileInfo( m_p_ui->cImagePicker_Mosaic_BckgTexture->fileName( ) ) );
+    m_resources.insert( "PhotoFraming_Texture", QFileInfo( m_p_ui->CImagePicker_PhotoFraming_Texture->fileName() ) );
+    m_resources.insert( "PhotoPage_BckgTexture", QFileInfo( m_p_ui->cImagePicker_Photo_BckgTexture->fileName() ) );    
+    m_resources.insert( "PhotoButtonPrevious", QFileInfo( m_p_ui->CImagePicker_PreviousButton_Icon->fileName() ) );
+    m_resources.insert( "PhotoButtonNext", QFileInfo( m_p_ui->CImagePicker_NextButton_Icon->fileName() ) );
     //Filtrage des ressources:
     removeEmptyResources( ); // On enlve de la liste les images "vides" (ie no image)
      
@@ -357,7 +357,7 @@ void CSkinParameters::fromDomDocument( QDomDocument &document )
                     if( !ressourceFile.exists() ){                                            //Si le fichier n'existe pas dans le rpertoire indiqu, il est peut-tre
                         ressourceFile = QFileInfo( getImagePath( ressourceFile.fileName()) ); //dans le rpertoire d'images de la skin (ie une skin cre sur un autre pc)
                     }
-                    m_resources.insert( element.attribute("id"), ressourceFile.absoluteFilePath() );
+                    m_resources.insert( element.attribute("id"), QFileInfo( ressourceFile.absoluteFilePath() ) );
                 }
 
             }
@@ -614,7 +614,7 @@ bool CSkinParameters::saveSkin( const QString &destFile )
     //--- Cration du XML
     QFile skinXmlFile( destFile );
     QTextStream skinXmlStream( &skinXmlFile );
-    skinXmlStream.setCodec( "UTF-8" );
+    skinXmlStream.setEncoding(QStringConverter::Utf8);
     skinXmlStream.setGenerateByteOrderMark (true);
     if ( skinXmlFile.open(QIODevice::WriteOnly | QIODevice::Text) ){        
         fromUi( ); //rcupration des paramtres courants

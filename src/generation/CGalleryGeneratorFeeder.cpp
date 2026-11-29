@@ -20,6 +20,9 @@
 #include "CGalleryGeneratorFeeder.h"
 #include "CDirChecker.h"
 
+#include <algorithm>
+#include <functional>
+
 
 //Thubnail mosaic targeted sizes.
 //Only width are currently in use
@@ -141,7 +144,7 @@ void CGalleryGeneratorFeeder::computeThumbSizes( void )
       sizeList << ( s_thumbMosaicSizes[i] - unavailableSpace.width() ) / nbCols;
   }
   //Downward sorting sizes
-  qSort( sizeList.begin(), sizeList.end(), qGreater<int>() );
+  std::sort( sizeList.begin(), sizeList.end(), std::greater<int>() );
   //returning sizes
   int n = 1;  //folder appendix
   foreach( int size, sizeList ) {

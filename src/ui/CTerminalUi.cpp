@@ -24,7 +24,6 @@
 #include <QFile>
 #include <QMap>
 #include <QStringList>
-#include <QStringListIterator>
 
 #include "CTerminalUi.h"
 #include "GlobalDefinitions.h"
@@ -68,29 +67,29 @@ CTerminalUi::~CTerminalUi( )
 
 void CTerminalUi::onLogMsg( PtrMessage msg  ){
     QString message = msg->message();
-    cout << message << endl;
+    cout << message << Qt::endl;
 }
 
 void CTerminalUi::onForceStoppedFinished( PtrMessageList listMsg )
 {
     if( listMsg.size() > 0){        
         for( PtrMessageList::iterator i = listMsg.begin(); i < listMsg.end(); i++ ){
-            cerr << (*i)->message() << endl;
+            cerr << (*i)->message() << Qt::endl;
         }
     }
-    cout << tr("Generation cancelled.") << endl;
+    cout << tr("Generation cancelled.") << Qt::endl;
     emit done();
 }
 
 void CTerminalUi::onGalleryGenerationFinished( QList<CPhotoProperties> )
 {
-    cout << tr("Generation successfully completed.") << endl;
+    cout << tr("Generation successfully completed.") << Qt::endl;
     emit done();
 }
 
 void CTerminalUi::onProgressBar( int, QString, PtrMessage msg, int )
 {
-    cout << msg->message() << endl;
+    cout << msg->message() << Qt::endl;
 }
 
 void CTerminalUi::information( PtrMessage message )
@@ -116,7 +115,7 @@ void CTerminalUi::error( PtrMessage message )
 void CTerminalUi::run( )
 {
 
-    cout << tr("EZWebGallery started.") << endl;
+    cout << tr("EZWebGallery started.") << Qt::endl;
 
     //Chargement de la dernire session
     QDomDocument projectDoc;
@@ -124,11 +123,11 @@ void CTerminalUi::run( )
     QFile file_xmlprojectDoc( filePath );
     if( QFile( filePath ).exists() && projectDoc.setContent( &file_xmlprojectDoc ) ){
         m_projectParameters.fromDomDocument( projectDoc );
-        cout << m_projectFile << tr(" loaded.") << endl;
+        cout << m_projectFile << tr(" loaded.") << Qt::endl;
     }
     else{
-        cerr << tr("Cannot load the project: ") << m_projectFile << endl;
-        cerr << tr("Usage: ezwebgallery [project file to load]") << endl;
+        cerr << tr("Cannot load the project: ") << m_projectFile << Qt::endl;
+        cerr << tr("Usage: ezwebgallery [project file to load]") << Qt::endl;
         emit done();
         return;
     }
@@ -141,15 +140,15 @@ void CTerminalUi::run( )
 
     }
     else{
-        cout <<  m_projectParameters.m_galleryConfig.skinPath << tr(" loaded.") << endl;
+        cout <<  m_projectParameters.m_galleryConfig.skinPath << tr(" loaded.") << Qt::endl;
     }
 
     //Cration du rpertoire de sortie si il n'existe pas
     QDir outputDir( m_projectParameters.m_galleryConfig.outputDir );
     if( !outputDir.exists() ){
-        cout << tr("Creating the output folder: ") << m_projectParameters.m_galleryConfig.outputDir << endl;
+        cout << tr("Creating the output folder: ") << m_projectParameters.m_galleryConfig.outputDir << Qt::endl;
         if( outputDir.mkpath( m_projectParameters.m_galleryConfig.outputDir )){
-            cout << tr("Output folder successfully created.") << endl;
+            cout << tr("Output folder successfully created.") << Qt::endl;
         }else{
             PtrMessageList errs;
             errs.append( PtrMessage(new CError(CError::DirectoryCreation, m_projectParameters.m_galleryConfig.outputDir)) );
@@ -169,11 +168,11 @@ void CTerminalUi::run( )
     }
 
     //Displaying the project's photo' names
-    cout << endl << tr("Photos to be processed:") << endl;
+    cout << Qt::endl << tr("Photos to be processed:") << Qt::endl;
     foreach( CPhotoProperties* properties, propertiesList ) {
-        cout << properties->fileInfo().absoluteFilePath() << endl;
+        cout << properties->fileInfo().absoluteFilePath() << Qt::endl;
     }
-    cout << endl;
+    cout << Qt::endl;
 
     //Launching generation
     if( !m_galleryGenerator.generateGallery( CGalleryGeneratorFeeder(m_projectParameters, m_skinParameters, propertiesList) ) )  {
@@ -188,7 +187,7 @@ void CTerminalUi::run( )
 void CTerminalUi::keyPressEvent ( QKeyEvent * event )
 {
     if( event->key() == Qt::Key_Escape ){
-        cout << tr("Canceling...") << endl;
+        cout << tr("Canceling...") << Qt::endl;
         m_galleryGenerator.abordGeneration( );
     }
 }

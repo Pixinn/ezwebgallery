@@ -60,7 +60,6 @@ int main(int argc, char *argv[])
     InitializeMagick(*argv);
 
     //Instantiate QApplication
-    QGuiApplication::setAttribute(Qt::AA_EnableHighDpiScaling); //Before instanciating the QApplication!
     QCoreApplication::setOrganizationName("EZWebGallery"); //Utile pour le stockage des QSettings
     QCoreApplication::setOrganizationDomain("ezwebgallery.org");
     QCoreApplication::setApplicationName("EZWebGallery");

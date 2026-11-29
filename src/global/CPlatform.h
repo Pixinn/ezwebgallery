@@ -26,7 +26,7 @@
 #include <QMap>
 #include <QDir>
 #include <QFont>
-#include <QRegExp>
+#include <QRegularExpression>
 #include <QDate>
 
 #include <cstdlib>
@@ -52,7 +52,7 @@ public:
     static QString language();                  //Renvoie la langue de l'ui
     static QStringList languageList();          //Liste de toutes les langues disponibles
     static void setLanguage( const QString &language );       //Indique la langue de l'ui
-    static QRegExp forbiddenCharacters();       //Retourne les caractres interdits (pour un nom de fichier par exemple)
+    static QRegularExpression forbiddenCharacters();       //Retourne les caractres interdits (pour un nom de fichier par exemple)
     static void limitOpenMPThreads(void);
     static void setImageMagickPaths(void);      //Windows: where ImageMagick's coders are (next to the executable)
 
@@ -62,7 +62,7 @@ public:
     static QString readTranslatedTextFile( const QString &baseName ); //Charge la bonne version d'un fichier texte prsent dans les ressources en fonction de la langue de l'ui
 
 private:
-    static const QRegExp m_forbiddenCharacters;
+    static const QRegularExpression m_forbiddenCharacters;
     static const QStringList m_languageList;
     static QString m_language;
     

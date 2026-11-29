@@ -122,11 +122,13 @@ void CLanguageManager::translate( )
     //Si on n'a pas pu charger la langue, on bascule sur l'anglais
     if( !m_p_trAppli->load(QString( LANGUAGE_PREFIX_APPLI ) + langCode) ) { //Cela ne peut arriver que si settings JAMAIS encore configuré et sur un OS dont l langue n'est pas supportée
           langCode = QString("en");
-          m_p_trAppli->load(QString( LANGUAGE_PREFIX_APPLI ) + langCode);
+          // Without a translation, the texts of the source code (English) are displayed
+          static_cast<void>( m_p_trAppli->load(QString( LANGUAGE_PREFIX_APPLI ) + langCode) );
     }
 
     //Chargement du translator pour Qt et installation
-    m_p_trQtLibs->load(QString( LANGUAGE_PREFIX_QT ) + langCode, QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+    // Without Qt's translation, Qt's dialogs stay in English
+    static_cast<void>( m_p_trQtLibs->load(QString( LANGUAGE_PREFIX_QT ) + langCode, QLibraryInfo::path(QLibraryInfo::TranslationsPath)) );
     QApplication::installTranslator(m_p_trAppli);
     QApplication::installTranslator(m_p_trQtLibs);
 

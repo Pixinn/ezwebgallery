@@ -38,7 +38,7 @@
 #include "builddate.h"
 
 /*************************** VARIABLES STATIQUES ****************/
-const QRegExp CPlatform::m_forbiddenCharacters = QRegExp("[ '<>.%/\\*|\"()&:?]"); //Les caractères interdits du filesystem
+const QRegularExpression CPlatform::m_forbiddenCharacters = QRegularExpression("[ '<>.%/\\*|\"()&:?]"); //Les caractères interdits du filesystem
 const QStringList CPlatform::m_languageList = QStringList() << QObject::tr("English")   // !! Entrer ici toutes les langues suportées !!! //
                                                             << QObject::tr("French");   // !! L'ordre ne pas changer d'une version à une autre !! //
 QString CPlatform::m_language = QString();
@@ -191,7 +191,7 @@ QString CPlatform::resourceDirPath( void )
 * Retourne les caractères interdits.
 * ex: pour nommer un nom de fichier
 ***************************/
-QRegExp CPlatform::forbiddenCharacters()
+QRegularExpression CPlatform::forbiddenCharacters()
 {
     return m_forbiddenCharacters;
 }
@@ -332,7 +332,7 @@ QString CPlatform::readTranslatedTextFile( const QString &baseName )
     }
     fileToRead->open(QIODevice::ReadOnly | QIODevice::Text);
     QTextStream textStream( fileToRead );
-    textStream.setCodec("UTF-8");
+    textStream.setEncoding(QStringConverter::Utf8);
     QString returnedValue = textStream.readAll();
     delete fileToRead;
     return returnedValue;

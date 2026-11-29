@@ -600,7 +600,7 @@ bool CProjectParameters::save( const QString &fileToSave )
     QDomDocument docToSave;
     QFile fileXml( fileToSave );
     QTextStream xmlFileStream( &fileXml );
-    xmlFileStream.setCodec( "UTF-8" );
+    xmlFileStream.setEncoding(QStringConverter::Utf8);
     xmlFileStream.setGenerateByteOrderMark (true);
     if ( fileXml.open(QIODevice::WriteOnly | QIODevice::Text) ){
         docToSave = toDomDocument( );

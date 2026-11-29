@@ -23,7 +23,7 @@
 
 #include <QDomDocument>
 #include <QString>
-#include <QRegExp>
+#include <QRegularExpression>
 #include <QMap>
 #include <QFileInfo>
 #include <QDateTime>

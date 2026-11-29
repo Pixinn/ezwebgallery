@@ -28,7 +28,7 @@
 #include <QTextStream>
 #include <QDateTime>
 #include <QStringList>
-#include <QStringListIterator>
+#include <QStringList>
 #include <QVariant>
 #include <QImageReader>
 #include <QImage>
@@ -106,12 +106,8 @@ void MainWin::watermarkTypeChanged( int type )
     if( m_ui->groupBox_Watermark->isChecked() ) //Ne pas activer des widgets alors que le groupbox n'est pas sélectionné !
     {
         QWidget* widget;                
-        QRegExp selectorImage;
-        QRegExp selectorText;
-        selectorImage.setPatternSyntax( QRegExp::Wildcard );
-        selectorImage.setPattern( "*WatermarkImage*" );        
-        selectorText.setPatternSyntax( QRegExp::Wildcard );
-        selectorText.setPattern( "*WatermarkText*" );
+        const QRegularExpression selectorImage( QRegularExpression::wildcardToRegularExpression( "*WatermarkImage*" ) );
+        const QRegularExpression selectorText( QRegularExpression::wildcardToRegularExpression( "*WatermarkText*" ) );
     
         if( type == t_watermark::IMAGE )
         {
@@ -765,7 +761,7 @@ void MainWin::aboutImageMagick( )
     QFile fileToRead( ":/text/aboutImageMagick.html" );
     fileToRead.open(QIODevice::ReadOnly | QIODevice::Text);
     QTextStream textStream( &fileToRead );
-    textStream.setCodec("UTF-8");
+    textStream.setEncoding(QStringConverter::Utf8);
     QMessageBox::about(this, tr("About ImageMagick"),
                        textStream.readAll() );
 }
@@ -775,7 +771,7 @@ void MainWin::aboutEasyExif()
   QFile fileToRead(":/text/aboutEasyExif.html");
   fileToRead.open(QIODevice::ReadOnly | QIODevice::Text);
   QTextStream textStream(&fileToRead);
-  textStream.setCodec("UTF-8");
+  textStream.setEncoding(QStringConverter::Utf8);
   QMessageBox::about(this, tr("About easyexif"), 
                       textStream.readAll());
 }

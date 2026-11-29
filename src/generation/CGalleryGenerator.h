@@ -21,6 +21,7 @@
 #ifndef CGalleryGenerator_H
 #define CGalleryGenerator_H
 
+#include <deque>
 #include <memory>
 
 #include <QString>
@@ -29,8 +30,6 @@
 #include <QMutex>
 #include <QMap>
 #include <QStringList>
-#include <QStateMachine>
-#include <QState>
 
 #include "CGalleryGeneratorFeeder.h"
 #include "CPhotoProcessor.h"
@@ -47,7 +46,7 @@
 /*****************************
  * CGalleryGenerator
  * ----------------------
- * Classe permettant de générer la galerie
+ * Classe permettant de gÃ©nÃ©rer la galerie
  ******************************/
 
 class CGalleryGenerator : public QThread
@@ -64,7 +63,7 @@ signals:
     void jobDone( );
 
 public slots:
-    //La génération des photos se droule dans des tches spares
+    //La gÃ©nÃ©ration des photos se droule dans des tches spares
     void onPhotoProcessDone( CGeneratedPhotoSetParameters photoGeneratedSizes ); //Un process photo termin
     void onAbordGeneration( );
     //Les "tches"
@@ -75,8 +74,14 @@ public slots:
     bool optionnalBehaviors();
     bool skinning( );
 
+private slots:
+    //State machine's transitions
+    void onStartGenerationSignal( );
+    void onJobDone( );
+    void onAbordGenerationSignal( );
 
-    ///// Opérations /////
+
+    ///// OpÃ©rations /////
 
 public:
     CGalleryGenerator( void );
@@ -90,7 +95,7 @@ protected:
     void run( );
 
 private:
-    //-- interfaçage UI
+    //-- interfaÃ§age UI
     void debugDisplay( QString );		//Affichage d'un message de debug
     void displayProgressBar( int completion, QString color, const PtrMessage &message ); //Affiche un % d'avancement sur la progressBar
 
@@ -98,18 +103,28 @@ private:
     std::unique_ptr<QTextStream> readHtml(QFile& input) const; ///< Reads an html file. **Throws** an error if not possible.
 
     ///// Attributs //////
-    //Machine Etat
-    QStateMachine m_stateMachine;
-    std::unique_ptr<QState> m_p_waitingForOrders;
-    std::unique_ptr<QState> m_p_galleryGeneration;
-    std::unique_ptr<QState> m_p_init;
-    std::unique_ptr<QState> m_p_generatingFileStructure;
-    std::unique_ptr<QState> m_p_generatingPhotos;
-    std::unique_ptr<QState> m_p_generatingJSFiles;
-    std::unique_ptr<QState> m_p_optionalBehaviors;
-    std::unique_ptr<QState> m_p_skinning;
-    std::unique_ptr<QState> m_p_abording;
-    //Paramètres de la galerie
+    //State machine: the generation steps, in order. startGenerationSignal() starts the first one,
+    //jobDone() goes to the next one, abordGenerationSignal() aborts the generation.
+    enum class State {
+        WaitingForOrders,
+        Init,
+        GeneratingFileStructure,
+        GeneratingPhotos,
+        GeneratingJSFiles,
+        OptionalBehaviors,
+        Skinning,
+        Abording
+    };
+    enum class Event { Start, JobDone, Abord };
+    //As QStateMachine did: an event is handled at once, unless it is emitted while another one is
+    //being handled (by a step's code); it is then handled when that one is done, in order.
+    void postEvent( Event event );
+    void handleEvent( Event event );
+    void enterState( State state );
+    State m_state = State::WaitingForOrders;
+    std::deque<Event> m_pendingEvents;
+    bool m_f_handlingEvents = false;
+    //ParamÃ¨tres de la galerie
     CGalleryGeneratorFeeder m_feeder;
     QStringList m_captionsList;
     JSON::Root m_jsonRoot;

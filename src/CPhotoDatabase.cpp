@@ -693,7 +693,7 @@ void CPhotoDatabase::swap( const QString & filename1, const QString & filename2 
         elem2->setCaption( caption );
         //Swaping in model
         QStringList orderedKeys = m_model.stringList();
-        orderedKeys.swap( id1, id2 );
+        orderedKeys.swapItemsAt( id1, id2 );
         m_model.setStringList( orderedKeys );
 
      }
@@ -727,7 +727,7 @@ void CPhotoDatabase::swap( int id1, int id2 )
         caption.setId( id1 + 1);
         elem2->setCaption( caption );
         //Swaping in keylist
-        orderedKeys.swap( id1, id2 );
+        orderedKeys.swapItemsAt( id1, id2 );
         m_model.setStringList( orderedKeys );
      }
      //emit updatedProperties( propertiesList() );

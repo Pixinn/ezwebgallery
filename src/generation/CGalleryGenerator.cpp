@@ -66,44 +66,10 @@ CGalleryGenerator::CGalleryGenerator( ) :
 {
     qRegisterMetaType<CGeneratedPhotoSetParameters> ( "CGeneratedPhotoSetParameters" );
 
-    //--- Init de la machine Etat
-    //Etats
-    m_p_waitingForOrders = std::make_unique<QState>();
-    m_p_galleryGeneration = std::make_unique<QState>();
-    m_p_abording = std::make_unique<QState>();
-    m_p_init = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_generatingFileStructure = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_generatingPhotos = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_generatingJSFiles = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_optionalBehaviors = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_skinning = std::make_unique<QState>(m_p_galleryGeneration.get());
-    m_p_galleryGeneration->setInitialState( m_p_init.get() );
-    //Transitions
-    m_p_galleryGeneration->addTransition( this, SIGNAL( abordGenerationSignal( )), m_p_abording.get());
-    m_p_waitingForOrders->addTransition( this, SIGNAL(startGenerationSignal()), m_p_galleryGeneration.get());
-    m_p_init->addTransition( this, SIGNAL(jobDone()), m_p_generatingFileStructure.get());
-    m_p_generatingFileStructure->addTransition( this, SIGNAL(jobDone()), m_p_generatingPhotos.get());
-    m_p_generatingPhotos->addTransition( this, SIGNAL(jobDone()), m_p_generatingJSFiles.get());
-    m_p_generatingJSFiles->addTransition( this, SIGNAL(jobDone()), m_p_optionalBehaviors.get());
-    m_p_optionalBehaviors->addTransition(this, SIGNAL(jobDone()), m_p_skinning.get());
-    m_p_skinning->addTransition( this, SIGNAL(jobDone()), m_p_waitingForOrders.get());
-    m_p_abording->addTransition( this, SIGNAL(abordGenerationSignal( )), m_p_abording.get());
-    m_p_abording->addTransition( this, SIGNAL(jobDone()), m_p_waitingForOrders.get());
-    //Connections Etats<->Traitements
-    connect( m_p_init.get(), SIGNAL(entered()), this, SLOT( initGeneration() ) );
-    connect( m_p_generatingFileStructure.get(), SIGNAL(entered()), this, SLOT( generateFileStructure() ) );
-    connect( m_p_generatingPhotos.get(), SIGNAL(entered()), this, SLOT( generatePhotos() ) );
-    connect( m_p_generatingJSFiles.get(), SIGNAL(entered()), this, SLOT( generateJsFiles() ) );
-    connect(m_p_optionalBehaviors.get(), SIGNAL(entered()), this, SLOT(optionnalBehaviors()));
-    connect( m_p_skinning.get(), SIGNAL(entered()), this, SLOT( skinning() ) );
-    connect( m_p_abording.get(), SIGNAL(entered()), this, SLOT( onAbordGeneration() ) );
-    //Finalisation
-    m_stateMachine.addState( m_p_waitingForOrders.get() );
-    m_stateMachine.addState( m_p_galleryGeneration.get());
-    m_stateMachine.addState( m_p_abording.get());
-    m_stateMachine.setInitialState( m_p_waitingForOrders.get());
-    //---
-
+    //--- State machine: see postEvent()
+    connect( this, &CGalleryGenerator::startGenerationSignal, this, &CGalleryGenerator::onStartGenerationSignal );
+    connect( this, &CGalleryGenerator::jobDone, this, &CGalleryGenerator::onJobDone );
+    connect( this, &CGalleryGenerator::abordGenerationSignal, this, &CGalleryGenerator::onAbordGenerationSignal );
     m_nbPhotosToProcess = 0;
     m_nbPhotosProcessed = 0;
     m_nbPhotoProcessFailed = 0;
@@ -119,7 +85,6 @@ CGalleryGenerator::CGalleryGenerator( ) :
 
 CGalleryGenerator::~CGalleryGenerator( )
 {
-	m_stateMachine.stop();
     delete m_p_photoProcessorPool;
 }
 
@@ -190,7 +155,7 @@ std::unique_ptr<QTextStream> CGalleryGenerator::readHtml(QFile& input) const
     if (input.open(QIODevice::Text | QIODevice::ReadWrite))
     {
         std::unique_ptr<QTextStream> htmlTextStream = std::make_unique<QTextStream>(&input);
-        htmlTextStream->setCodec("UTF-8");
+        htmlTextStream->setEncoding(QStringConverter::Utf8);
         htmlTextStream->setGenerateByteOrderMark(false); //False sinon pb avec ie6 car les premiers caractres ne sont pas le doctype...
         return htmlTextStream;
     }
@@ -210,10 +175,93 @@ std::unique_ptr<QTextStream> CGalleryGenerator::readHtml(QFile& input) const
 //////////////////////////////////////////////////////////
 void CGalleryGenerator::run( )
 {
-    m_stateMachine.start();
     exec();
 }
 
+
+//////////////////////////////////////////////////////////
+////////////////////// State machine /////////////////////
+//////////////////////////////////////////////////////////
+void CGalleryGenerator::onStartGenerationSignal( )
+{
+    postEvent( Event::Start );
+}
+
+void CGalleryGenerator::onJobDone( )
+{
+    postEvent( Event::JobDone );
+}
+
+void CGalleryGenerator::onAbordGenerationSignal( )
+{
+    postEvent( Event::Abord );
+}
+
+void CGalleryGenerator::postEvent( Event event )
+{
+    m_pendingEvents.push_back( event );
+    if( m_f_handlingEvents ) {
+        return; // Emitted by the code of a step: handled when that step's code returns
+    }
+    m_f_handlingEvents = true;
+    while( !m_pendingEvents.empty() ) {
+        const Event next = m_pendingEvents.front();
+        m_pendingEvents.pop_front();
+        handleEvent( next );
+    }
+    m_f_handlingEvents = false;
+}
+
+void CGalleryGenerator::handleEvent( Event event )
+{
+    switch( m_state )
+    {
+    case State::WaitingForOrders:
+        if( event == Event::Start ) {
+            enterState( State::Init );
+        }
+        break;
+    case State::Abording:
+        if( event == Event::Abord ) {
+            enterState( State::Abording );
+        }
+        else if( event == Event::JobDone ) {
+            enterState( State::WaitingForOrders );
+        }
+        break;
+    default: // One of the generation steps
+        if( event == Event::Abord ) {
+            enterState( State::Abording );
+        }
+        else if( event == Event::JobDone ) {
+            switch( m_state ) {
+            case State::Init:                    enterState( State::GeneratingFileStructure ); break;
+            case State::GeneratingFileStructure: enterState( State::GeneratingPhotos ); break;
+            case State::GeneratingPhotos:        enterState( State::GeneratingJSFiles ); break;
+            case State::GeneratingJSFiles:       enterState( State::OptionalBehaviors ); break;
+            case State::OptionalBehaviors:       enterState( State::Skinning ); break;
+            default:                             enterState( State::WaitingForOrders ); break; // Skinning
+            }
+        }
+        break;
+    }
+}
+
+void CGalleryGenerator::enterState( State state )
+{
+    m_state = state;
+    switch( state )
+    {
+    case State::Init:                    initGeneration(); break;
+    case State::GeneratingFileStructure: generateFileStructure(); break;
+    case State::GeneratingPhotos:        generatePhotos(); break;
+    case State::GeneratingJSFiles:       generateJsFiles(); break;
+    case State::OptionalBehaviors:       optionnalBehaviors(); break;
+    case State::Skinning:                skinning(); break;
+    case State::Abording:                onAbordGeneration(); break;
+    case State::WaitingForOrders:        break;
+    }
+}
 
 //////////////////////////////////////////////////////////
 //////////////// initGeneration  /////////////////////////
@@ -496,7 +544,7 @@ bool CGalleryGenerator::generateJsFiles( )
     }
     jsonFile.setPermissions( QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser | QFile::ReadGroup | QFile::ReadOther );
     QTextStream jsonStream( &jsonFile );
-    jsonStream.setCodec( "UTF-8" );
+    jsonStream.setEncoding(QStringConverter::Utf8);
     jsonStream.setGenerateByteOrderMark (true);
     jsonStream << m_jsonRoot.serialize( "g_properties" );
     jsonFile.close();
@@ -589,7 +637,7 @@ bool CGalleryGenerator::skinning( )
     }
     skinCssFile.setPermissions( QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser | QFile::ReadGroup | QFile::ReadOther );
     QTextStream cssSkinStream( &skinCssFile );
-    cssSkinStream.setCodec( "UTF-8" );
+    cssSkinStream.setEncoding(QStringConverter::Utf8);
     cssSkinStream.setGenerateByteOrderMark (true);
 
     //--- Récupration des paramtres de la skin
@@ -617,7 +665,7 @@ bool CGalleryGenerator::skinning( )
     }
     toolbarJsFile.setPermissions( QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser | QFile::ReadGroup | QFile::ReadOther );
     QTextStream toolbarJsStream( &toolbarJsFile );
-    toolbarJsStream.setCodec( "UTF-8" );
+    toolbarJsStream.setEncoding(QStringConverter::Utf8);
     toolbarJsStream.setGenerateByteOrderMark (true);
     CToolbarBehavior toolbar( m_toolbarButtons );
     toolbarJsStream << toolbar.getJavascript();

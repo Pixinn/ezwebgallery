@@ -156,7 +156,7 @@ void WinConfigure::onEnablePreview(int state)
         : Qt::ItemIsSelectable | Qt::ItemIsEnabled);
     item->setData(!enabled ? m_ui->comboBox_AfterProduction->palette().color(QPalette::Disabled, QPalette::Text) \
         : QVariant(), // clear item data in order to use default color
-        Qt::TextColorRole);
+        Qt::ForegroundRole);
     //Change the choice if necessary
     if (!enabled &&
         m_ui->comboBox_AfterProduction->currentIndex() == OPEN_PREVIEW

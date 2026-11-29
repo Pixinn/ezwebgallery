@@ -105,13 +105,13 @@ CToolbarBehavior::CToolbarBehavior(  const t_Buttons& buttons ) :
     QFile jsFile( ":/web/Toolbar.js" ); 
     jsFile.open( QIODevice::Text|QIODevice::ReadOnly );
     QTextStream jsTextStream( &jsFile );
-    jsTextStream.setCodec( "UTF-8" );
+    jsTextStream.setEncoding(QStringConverter::Utf8);
     m_toolbarJs = jsTextStream.readAll();
 
     QFile fullscreenButtonJsFile(":/web/FullscreenButton.js");
     fullscreenButtonJsFile.open(QIODevice::Text | QIODevice::ReadOnly);
     QTextStream fullscreenButtonJsTextStream(&fullscreenButtonJsFile);
-    fullscreenButtonJsTextStream.setCodec("UTF-8");
+    fullscreenButtonJsTextStream.setEncoding(QStringConverter::Utf8);
     m_fullscreenButtonJs = fullscreenButtonJsTextStream.readAll();
 }
 
