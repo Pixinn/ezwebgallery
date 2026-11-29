@@ -4,8 +4,9 @@
 #
 # The first run builds Qt 6 with QtWebEngine: it takes hours and needs Python 3 with html5lib,
 # which is installed in a virtual environment (build/<platform>/venv) put first in the PATH.
-# ImageMagick 6 is the system one: its development package is installed through the system
-# package manager (sudo).
+# ImageMagick 7 comes from Conan Center, prebuilt for gcc 13 (Linux) and apple-clang 17 (macOS);
+# with another compiler, Conan builds it. Qt's system requirements (X11, D-Bus... development
+# packages) are installed through the system package manager (sudo).
 set -euo pipefail
 
 case "$(uname -s)" in
@@ -30,8 +31,6 @@ fi
     || "$VENV/bin/python" -m pip install html5lib || { echo "Cannot install html5lib"; exit 1; }
 export PATH="$(cd "$VENV/bin" && pwd):$PATH"
 
-# ImageMagick 6 is not on Conan Center: its recipe is in this repository
-conan export recipes/imagemagick6 || { echo "conan export (imagemagick6) failed"; exit 1; }
 
 COMMON=(--output-folder="$BUILD_DIR" --build=missing
         -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True)

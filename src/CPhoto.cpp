@@ -29,6 +29,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <cassert>
+#include <vector>
 
 #include <off-the-shelf/easyexif-1.0/exif.h>
 
@@ -352,37 +353,14 @@ void CWatermark::setTaggedString( CTaggedString inText, QFont inFont, QColor inC
 ********************************************************************/
 void CWatermark::setOpacity( const unsigned int opacity )
 {
-    PixelPacket* pixel;
-    size_t nbCols;
-    size_t nbRows;
-    
     if( opacity != 100 )
     {
         try{
             this->modifyImage( );
-            this->matte( MagickTrue );  //A appeler imprativement avant de toucher  l'opacit des pixels.
-                                        //sinon, l'alpha channel rique d'tre ignor !
-    
-            //Rcupration des pixels de l'image
-            nbCols = this->size().width();
-            nbRows = this->size().height();
-            pixel = this->getPixels( 0, 0, nbCols , nbRows ); //Rcupration d'une COPIE des pixels
-        
-            //Changement de l'opacit
-            for( int col = 0; col < nbCols; col++ ) {
-                for( int row = 0; row < nbRows; row++ ){
-                    //NB: pixel->opacity reprsente en ralit la TRANSPARENCE. ie: 0 = opaque...
-                    Quantum pixelOpacity;
-                    Quantum newPixelOpacity;
-                    pixelOpacity = QuantumRange - pixel->opacity;
-                    newPixelOpacity = ( pixelOpacity * opacity ) / 100; //Un peu lourd comme calcul...
-                    pixel->opacity = QuantumRange - newPixelOpacity;
-                    pixel++;
-                }
-            }
-
-            //Mise  jour de l'image
-            this->syncPixels();
+            //The alpha channel must exist (an opaque image may have none) before it is scaled.
+            //ImageMagick 7: alpha is the opacity (0 = transparent), whatever the pixel storage.
+            this->alpha( true );
+            this->evaluate( AlphaChannel, MultiplyEvaluateOperator, static_cast<double>( opacity ) / 100.0 );
         }
         catch( Magick::Error &error ){
             m_errors << QString( error.what() );
@@ -390,7 +368,6 @@ void CWatermark::setOpacity( const unsigned int opacity )
     }
 
 }
-
 
 /*******************************************************************
 * isValid( )
@@ -666,20 +643,16 @@ void CPhoto::zoom( const QSize &size, Qt::TransformationMode filter )
 ********************************************************************/
 double CPhoto::meanLightness(const QRect &rect)
 {
-    const PixelPacket* pixels;
-    ColorRGB rgb;
     int rectX, rectY;
     int rectWidth, rectHeight;
     int nbPixels;
-    double accumulatedLuma = 0.0;
-    double meanLuma;
 
     rectX = rect.left();
     rectY = rect.top();
     rectWidth = rect.width();
     rectHeight = rect.height();        
 
-    //Si le rectangle dborde de la photo
+    //Si le rectangle deborde de la photo
     if(     (size_t)(rectY + rectHeight) > this->rows() || rectY < 0
         ||  (size_t)(rectX + rectWidth ) > this->columns() ||  rectX < 0 )
     {
@@ -688,32 +661,33 @@ double CPhoto::meanLightness(const QRect &rect)
     }
 
     nbPixels = rectWidth * rectHeight;
+    if( nbPixels <= 0 ) {
+        m_errors << QObject::tr("Wrong rectangle dimension.");
+        return -1.0;
+    }
 
     try{
-            pixels = this->getConstPixels( rectX, rectY, rectWidth, rectHeight); //Rcupration des pixels
+            //The pixels' RGB values, between 0.0 and 1.0, whatever the pixel storage (ImageMagick 7)
+            std::vector<double> rgb( static_cast<size_t>( nbPixels ) * 3 );
+            this->write( rectX, rectY, rectWidth, rectHeight, "RGB", DoublePixel, rgb.data() );
             //Acummulation des canaux
             double accRed = 0.0;
             double accGreen = 0.0;
             double accBlue = 0.0;
-            for( int i = 0; i < nbPixels; i++ )
+            for( size_t i = 0; i < rgb.size(); i += 3 )
             {
-                rgb = ( *pixels++ );
-                accRed += rgb.red();
-                accGreen += rgb.green();
-                accBlue += rgb.blue(); 
+                accRed += rgb[i];
+                accGreen += rgb[i + 1];
+                accBlue += rgb[i + 2];
             }
-            accumulatedLuma += ( 0.299*accRed + 0.587*accGreen + +0.114*accBlue ); //http://en.wikipedia.org/wiki/Luminosity
-            meanLuma = (accumulatedLuma / (double)nbPixels);
+            const double accumulatedLuma = 0.299*accRed + 0.587*accGreen + 0.114*accBlue; //http://en.wikipedia.org/wiki/Luminosity
+            return accumulatedLuma / (double)nbPixels;
     }
     catch( Magick::Error &error ){
         m_errors << QString( error.what() );
         return -1.0;
     }
-
-    return meanLuma;
-
 }
-
 /*******************************************************************
 * orientationExif( )
 * ---------
@@ -820,28 +794,28 @@ QSize CPhoto::size()
 * Return : (QImage) Photo convertie en QImage
 ********************************************************************/
 QImage CPhoto::qimage(  )
-{   
+{
+    const int width = static_cast<int>( this->columns() );
+    const int height = static_cast<int>( this->rows() );
+    QImage newQImage( width, height, QImage::Format_ARGB32 );
+    if( newQImage.isNull() ) {
+        return QImage();
+    }
 
-    const PixelPacket* pixels;
-    ColorRGB rgb;
-    QImage newQImage = QImage(static_cast<int>(this->columns()), static_cast<int>(this->rows()), QImage::Format_RGB32);
+    try{
+        //Format_ARGB32 stores each pixel as a 32 bit 0xAARRGGBB value: B, G, R, A bytes on the
+        //little endian machines EZWebGallery runs on. Its lines are contiguous (4 bytes per pixel).
+        static_assert( Q_BYTE_ORDER == Q_LITTLE_ENDIAN, "the BGRA export assumes a little endian machine" );
+        this->write( 0, 0, static_cast<size_t>( width ), static_cast<size_t>( height ), "BGRA", CharPixel, newQImage.bits() );
+    }
+    catch( Magick::Error &error ){
+        m_errors << QString( error.what() );
+        return QImage();
+    }
 
-    for( int y = 0; y < newQImage.height(); y++ ) //Pour chaque ligne
-    {
-        pixels = this->getConstPixels(0, y, newQImage.width(), 1); //Rcupration d'une ligne
-
-        for (int x = 0; x < newQImage.width(); x++) //Pour chaque pixel de la ligne
-        {
-            rgb = ( *(pixels + x) );
-            QColor qcolor = QColor( (int) (255 * rgb.red()), (int) (255 * rgb.green()), (int) (255 * rgb.blue()) );
-            newQImage.setPixel( x, y, qcolor.rgb() );
-         }
-      }
-
-    return newQImage;
-
+    //As before: an opaque RGB image, the alpha channel (if any) is ignored
+    return newQImage.convertToFormat( QImage::Format_RGB32 );
 }
-
 /*******************************************************************
 * readExifTags( )
 * ---------

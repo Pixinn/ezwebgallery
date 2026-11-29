@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Dependencies, installed by Conan (see conanfile.py and configure.ps1 / configure.sh)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Xml Svg WebEngineWidgets)
-find_package(ImageMagick6 REQUIRED CONFIG)
+find_package(imagemagick REQUIRED CONFIG)  # Conan Center's, or recipes/imagemagick-windows
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
@@ -123,7 +123,7 @@ target_include_directories(EZWebGallery PRIVATE
 
 target_link_libraries(EZWebGallery PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Xml Qt6::Svg Qt6::WebEngineWidgets
-    ImageMagick6::Magick++
+    imagemagick::Magick++
 )
 
 if(MSVC)

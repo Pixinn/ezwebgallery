@@ -24,8 +24,8 @@ param([string]$WorkDir = "C:\qt6b", [switch]$ExportOnly)
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 
 # The qt reference and options this project uses (the Release dependencies, see conanfile.py)
-conan export (Join-Path $root "recipes/imagemagick6") 2>&1 | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "conan export (imagemagick6) failed" }
+conan export (Join-Path $root "recipes/imagemagick-windows") 2>&1 | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "conan export (imagemagick-windows) failed" }
 $graphJson = conan graph info $root --settings build_type=Release --format=json 2>$null
 if ($LASTEXITCODE -ne 0) { throw "conan graph info failed" }
 $graph = $graphJson | ConvertFrom-Json

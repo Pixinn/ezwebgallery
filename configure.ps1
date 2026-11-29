@@ -14,9 +14,9 @@ New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 
 if (Test-Path CMakeUserPresets.json) { Remove-Item CMakeUserPresets.json }
 
-# ImageMagick 6 is not on Conan Center: its recipe is in this repository
-conan export recipes/imagemagick6
-if ($LASTEXITCODE -ne 0) { Write-Error "conan export (imagemagick6) failed"; exit 1 }
+# Conan Center's ImageMagick does not support Windows: this recipe repackages the official build
+conan export recipes/imagemagick-windows
+if ($LASTEXITCODE -ne 0) { Write-Error "conan export (imagemagick-windows) failed"; exit 1 }
 
 # innoextract, used to unpack ImageMagick's installer, only builds in C++14
 $common = @("--output-folder=$buildDir", "--build=missing", "-s:b", "innoextract/*:compiler.cppstd=14")

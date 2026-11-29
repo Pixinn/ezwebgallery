@@ -1,11 +1,14 @@
-# Dependencies of EZWebGallery: Qt 6 and ImageMagick 6 (Magick++).
+# Dependencies of EZWebGallery: Qt 6 and ImageMagick 7 (Magick++).
 #
 # - Qt 6.8 (LTS) comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
 #   is built, which requires QtDeclarative, QtShaderTools and QtWebChannel. Building it takes hours
 #   the first time and requires Python 3 with html5lib first in the PATH (see the configure scripts:
 #   a virtual environment). Node.js, gperf, bison and flex come from Conan.
-# - ImageMagick 6 comes from the local recipe recipes/imagemagick6: Conan Center only has 7.x.
-#   The configure scripts create it in the Conan cache before installing.
+# - ImageMagick 7 (Q16, HDRI): on Linux and macOS, Conan Center's imagemagick, used with its default
+#   options because only those are prebuilt (for gcc 13 and apple-clang 17: with another compiler,
+#   Conan builds it). Its recipe does not support Windows: there, the local recipe
+#   recipes/imagemagick-windows repackages the official prebuilt binaries of the same version.
+#   The configure script exports it to the Conan cache before installing.
 #
 # Only EZWebGallery itself is ever built in Debug: its dependencies are always Release builds,
 # so the Debug configuration reuses them instead of building Qt WebEngine a second time. The
@@ -50,7 +53,10 @@ class EZWebGallery(ConanFile):
 
     def requirements(self):
         self.requires("qt/[~6.8]")
-        self.requires("imagemagick6/6.9.13-61")
+        if self.settings.os == "Windows":
+            self.requires("imagemagick-windows/7.1.2-35")
+        else:
+            self.requires("imagemagick/7.1.2.35")
 
     def layout(self):
         cmake_layout(self)
@@ -72,6 +78,6 @@ class EZWebGallery(ConanFile):
                         dll_dirs.append(bindir)
             toolchain.cache_variables["EZWG_RUNTIME_DLL_DIRS"] = "|".join(d.replace("\\", "/") for d in dll_dirs)
             # ImageMagick's configuration files are copied next to the exe as well
-            im_folder = self.dependencies["imagemagick6"].package_folder
+            im_folder = self.dependencies["imagemagick-windows"].package_folder
             toolchain.cache_variables["EZWG_MAGICK_BIN_DIR"] = os.path.join(im_folder, "bin").replace("\\", "/")
         toolchain.generate()
