@@ -128,11 +128,11 @@
              </item>
              <item row="1" column="1">
               <widget class="QDoubleSpinBox" name="doubleSpinBox_VTitle_FontSize">
-               <property name="maximumSize">
-                <size>
-                 <width>50</width>
-                 <height>16777215</height>
-                </size>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
                </property>
                <property name="decimals">
                 <number>1</number>
@@ -273,11 +273,11 @@
                </item>
                <item row="3" column="1">
                 <widget class="QSpinBox" name="spinBox_Mosaic_SpacingWidth">
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="minimum">
                   <number>0</number>
@@ -333,11 +333,11 @@
                </item>
                <item row="6" column="1">
                 <widget class="QSpinBox" name="spinBox_Mosaic_BorderWidth">
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="minimum">
                   <number>1</number>
@@ -392,11 +392,11 @@
                </item>
                <item row="0" column="1">
                 <widget class="QSpinBox" name="spinBox_Thumbnail_BorderWidth">
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="minimum">
                   <number>1</number>
@@ -613,17 +613,11 @@
                </item>
                <item row="0" column="1">
                 <widget class="QSpinBox" name="spinBox_PhotoFraming_Width">
-                 <property name="minimumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="minimum">
                   <number>0</number>
@@ -644,17 +638,11 @@
                </item>
                <item row="3" column="1">
                 <widget class="QSpinBox" name="spinBox_PhotoFraming_PaddingWidth">
-                 <property name="minimumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="minimum">
                   <number>0</number>
@@ -726,17 +714,11 @@
                </item>
                <item row="1" column="1">
                 <widget class="QDoubleSpinBox" name="doubleSpinBox_PhotoCaption_FontSize">
-                 <property name="minimumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                 <property name="maximumSize">
-                  <size>
-                   <width>50</width>
-                   <height>20</height>
-                  </size>
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
                  </property>
                  <property name="decimals">
                   <number>1</number>
@@ -812,11 +794,11 @@
              </item>
              <item row="3" column="1">
               <widget class="QSpinBox" name="spinBox_Box_BorderWidth">
-               <property name="maximumSize">
-                <size>
-                 <width>50</width>
-                 <height>20</height>
-                </size>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
                </property>
                <property name="minimum">
                 <number>1</number>
@@ -923,11 +905,11 @@
              </item>
              <item row="4" column="1">
               <widget class="QSpinBox" name="spinBox_ProgressBar_BorderWidth">
-               <property name="maximumSize">
-                <size>
-                 <width>50</width>
-                 <height>20</height>
-                </size>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
                </property>
                <property name="minimum">
                 <number>1</number>

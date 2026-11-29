@@ -410,6 +410,9 @@ void MainWin::changeEvent(QEvent *e)
 {
     QMainWindow::changeEvent(e);
     switch (e->type()) {
+    case QEvent::DevicePixelRatioChange: //Moved to a screen with another scale (e.g. from a Retina screen)
+        updateThumbnailPixmap();
+        break;
     case QEvent::LanguageChange:
         //Il faut sauver / recharger les paramètres, car les combobox reviennent sur les valeurs par défaut
         if( m_projectParameters.initialized() ) {
@@ -506,6 +509,7 @@ void MainWin::newSession( )
         m_photoDatabase.saveState();
         //UI
         m_ui->action_SaveSession->setDisabled( true );    //Il *faut* désactiver l'option save pour ne pas écraser le fichier le plus récent
+        m_displayedThumbnail = QPersistentModelIndex();
         m_ui->label_thumbPhoto->clear();                  //Clearing the photo preview
         //Using settings
         const auto id_google_analytics = m_p_configureWindow->defaultGaId();
@@ -1001,12 +1005,11 @@ void MainWin::displayThumbnail( QModelIndex indexPhotoName )
    
     if( m_photoDatabase.contains( photoFilename ) )
     {
-        const QSize size{ m_ui->label_thumbPhoto->width(), m_ui->label_thumbPhoto->height() };
-        const QImage& photoToDisplay = m_photoDatabase.thumbnail( indexPhotoName.row() );
-        QPixmap photoPxMap = QPixmap::fromImage(photoToDisplay.scaled(size, Qt::AspectRatioMode::KeepAspectRatio));
-        m_ui->label_thumbPhoto->setPixmap( photoPxMap ); //Displaying the thumb
+        m_displayedThumbnail = indexPhotoName;
+        updateThumbnailPixmap(); //Displaying the thumb
     }
     else{
+       m_displayedThumbnail = QPersistentModelIndex();
        m_ui->label_thumbPhoto->setText( tr("No preview available.") ); //Displaying a default text
     }
 
@@ -1020,11 +1023,30 @@ void MainWin::displayThumbnail( QModelIndex indexPhotoName )
 
 
 //--------------------------------
+//--------- Displays the photo of the captions tab, sharp on high DPI screens (Windows scaling,
+//--------- macOS Retina): scaled to the label's size in device pixels
+//--------------------------------
+void MainWin::updateThumbnailPixmap( void )
+{
+    if( !m_displayedThumbnail.isValid() ) {
+        return;
+    }
+    const qreal ratio = m_ui->label_thumbPhoto->devicePixelRatioF();
+    const QImage& photoToDisplay = m_photoDatabase.thumbnail( m_displayedThumbnail.row() );
+    QPixmap photoPxMap = QPixmap::fromImage( photoToDisplay.scaled( m_ui->label_thumbPhoto->size() * ratio,
+                                                                    Qt::KeepAspectRatio,
+                                                                    Qt::SmoothTransformation ) );
+    photoPxMap.setDevicePixelRatio( ratio );
+    m_ui->label_thumbPhoto->setPixmap( photoPxMap );
+}
+
+//--------------------------------
 //--------- Clearing the fields of the thumbnail tab
 //--------------------------------
 void MainWin::clearThumbnailTab( void )
 {
     CLogger::getInstance().log( PtrMessage( new CMessage(tr("Clearing thumbnails"))) );
+    m_displayedThumbnail = QPersistentModelIndex();
     m_ui->label_thumbPhoto->clear();
     m_ui->textEdit_captionPreview->clear();
     m_ui->lineEdit_Caption->clear();

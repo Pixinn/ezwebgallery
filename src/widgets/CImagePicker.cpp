@@ -23,6 +23,7 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QImage>
+#include <QEvent>
 #include <QPixmap>
 #include <QApplication>
 
@@ -78,17 +79,10 @@ void CImagePicker::chooseImage( )
             QImage image;
             QApplication::setOverrideCursor ( Qt::WaitCursor ); //Affichage d'un sablier si c'est un peu long
 
-            if( image.load( fileName ) )
+            if( loadImage( fileName ) )
             {
-                m_imageSize = image.size();
                 QFileInfo fileInfo( fileName );
                 setDirToBrowse( fileInfo.absolutePath() );
-                m_thumbnail = image.scaled( this->size(), //Taille du widget
-                                            Qt::KeepAspectRatio,
-                                            Qt::SmoothTransformation);
-
-                QPixmap imagePxMap =  QPixmap::fromImage ( m_thumbnail );
-                this->setPixmap( imagePxMap );
                 m_fileName = fileInfo.absoluteFilePath();
                 emit imageSet();
             }
@@ -103,18 +97,10 @@ void CImagePicker::chooseImage( )
 
 bool CImagePicker::setImage( const QString &fileName )
 {
-    QImage image;
     QApplication::setOverrideCursor ( Qt::WaitCursor ); //Affichage d'un sablier si c'est un peu long
 
-    if( image.load( fileName ) )
+    if( loadImage( fileName ) )
     {
-        m_imageSize = image.size();
-        m_thumbnail = image.scaled( this->size(), //Taille du widget
-                              Qt::KeepAspectRatio,
-                              Qt::SmoothTransformation);
-
-        QPixmap imagePxMap =  QPixmap::fromImage ( m_thumbnail );
-        this->setPixmap( imagePxMap );
         m_fileName = fileName;
         emit imageSet();
         QApplication::restoreOverrideCursor ();
@@ -124,6 +110,45 @@ bool CImagePicker::setImage( const QString &fileName )
         QApplication::restoreOverrideCursor ();
         clearImage( );
         return false;
+    }
+}
+
+//Loads the image, keeps it and displays it. Returns false if it cannot be loaded.
+bool CImagePicker::loadImage( const QString &fileName )
+{
+    QImage image;
+    if( !image.load( fileName ) ) {
+        return false;
+    }
+    m_image = image;
+    m_imageSize = image.size();
+    //For the average color: at the widget's size, in logical pixels, whatever the screen
+    m_thumbnail = image.scaled( this->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation );
+    updatePixmap();
+    return true;
+}
+
+//Displays the image in the frame, in device pixels: sharp on high DPI screens (Windows scaling,
+//macOS Retina). The pixmap's logical size is the frame's.
+void CImagePicker::updatePixmap( )
+{
+    if( m_image.isNull() ) {
+        return;
+    }
+    const qreal ratio = devicePixelRatioF();
+    QPixmap pixmap = QPixmap::fromImage( m_image.scaled( contentsRect().size() * ratio,
+                                                         Qt::KeepAspectRatio,
+                                                         Qt::SmoothTransformation ) );
+    pixmap.setDevicePixelRatio( ratio );
+    setPixmap( pixmap );
+}
+
+//The window moved to a screen with another device pixel ratio (e.g. from a Retina screen)
+void CImagePicker::changeEvent( QEvent *e )
+{
+    QLabel::changeEvent( e );
+    if( e->type() == QEvent::DevicePixelRatioChange ) {
+        updatePixmap();
     }
 }
 
@@ -144,6 +169,8 @@ void CImagePicker::clearImage( )
 {
     clear( );
     setText( NO_IMAGE );
+    m_image = QImage();
+    m_thumbnail = QImage();
     m_fileName.clear();
     m_imageSize.setHeight( 0 );
     m_imageSize.setWidth( 0 );

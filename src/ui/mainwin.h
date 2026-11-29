@@ -24,6 +24,7 @@
 #define DEBUG_MODE
 
 #include <QMainWindow>
+#include <QPersistentModelIndex>
 #include <QAction>
 #include <QTranslator>
 #include <QCloseEvent>
@@ -177,6 +178,9 @@ private:
     CPhotoDatabase &m_photoDatabase;
     //Generation
     CGalleryGenerator& m_galleryGenerator;
+    //Photo displayed in the captions tab, to display it again when the device pixel ratio changes
+    QPersistentModelIndex m_displayedThumbnail;
+    void updateThumbnailPixmap( void );    //Displays it, sharp at the screen's device pixel ratio
 
 };
 

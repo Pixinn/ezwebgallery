@@ -43,9 +43,12 @@ public:
 public slots:
     void computeAverageColor( );
 protected:
-    void mousePressEvent(QMouseEvent *);	
+    void mousePressEvent(QMouseEvent *);
+    void changeEvent(QEvent *) override;	
 private:
     void chooseImage( );    
+    bool loadImage( const QString & );  //Loads, displays and keeps the image
+    void updatePixmap( );               //Displays the image, sharp at the screen's device pixel ratio
 signals:
     void clicked( );
     void imageSet( );           //Emit when image is set
@@ -59,7 +62,8 @@ private:
     static QString m_dirToBrowse;//Rpertoire  ouvrir lorsqu'on clique sur le widget
                                  //static car pratique de partager entre toutes les instances !
     QColor m_averageColor;       //Couleur moyenne de l'image choisie;
-    QImage m_thumbnail;          //Vignette de la taille du widget
+    QImage m_thumbnail;          //Vignette de la taille du widget (logical pixels: average color)
+    QImage m_image;              //The image, to display it again when the device pixel ratio changes
     QSize m_imageSize;           //Taille de l'image
     
 };
