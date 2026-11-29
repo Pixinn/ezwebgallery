@@ -1,21 +1,24 @@
 ﻿# Builds Conan Center's qt package, with QtWebEngine, OUTSIDE the Conan cache, then puts it in the
 # cache: configure.ps1 then finds it there instead of building it.
 #
-# Why: QtWebEngine (Chromium) cannot be built in the Conan 2 cache on Windows. The compiler is
-# given paths made of its working directory, many "../" and the Chromium source path, which
-# exceed MAX_PATH (260) inside the cache's deep folders, and cl.exe does not support long paths:
-#   fatal error C1083: Cannot open source file: '../../../../../../../../qt.../s/qt5/qtwebengine/...'
-# Built from a short folder (C:\qtb by default) with Conan's local flow (conan source / build /
-# export-pkg), the paths stay short. The recipe is Conan Center's, unchanged: it is copied from
-# the cache, so the package has the same recipe revision and the same package id as the one
-# configure.ps1 asks for (the options are read from this project's dependency graph).
+# Why: QtWebEngine (Chromium) cannot be reliably built in the Conan 2 cache on Windows. The
+# compiler is given paths made of its working directory, many "../" and the Chromium source path,
+# which exceed MAX_PATH (260) inside the cache's deep folders, and cl.exe does not support long
+# paths (fatal error C1083: Cannot open source file). Built from a short folder (C:\qt6b by default)
+# with Conan's local flow (conan source / build / export-pkg), the paths stay short. The recipe is
+# Conan Center's, unchanged: it is copied from the cache, so the package has the same recipe
+# revision and the same package id as the one configure.ps1 asks for (the options are read from
+# this project's dependency graph).
 #
-# Requirements: Python 2.7 in the PATH as python2.exe. Takes hours.
-# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qtb] [-ExportOnly]
+# Requirements: Python 3 in the PATH (as python.exe). Its html5lib module, which Chromium's build
+# scripts need, is installed in a virtual environment (<WorkDir>\venv), not in that Python.
+# Node.js, gperf, bison and flex come from Conan. Takes hours.
+#
+# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qt6b] [-ExportOnly]
 # -ExportOnly: only puts an already built Qt (in <WorkDir>\b) in the Conan cache.
 # The work folder can be deleted afterwards.
 
-param([string]$WorkDir = "C:\qtb", [switch]$ExportOnly)
+param([string]$WorkDir = "C:\qt6b", [switch]$ExportOnly)
 
 # Exit codes are checked: with "Stop", Windows PowerShell 5.1 aborts on anything conan writes to stderr
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
@@ -47,51 +50,34 @@ New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 Copy-Item -Force (Join-Path $exportDir "*") $WorkDir -Exclude "conanmanifest.txt"
 if (Test-Path $sourcesDir) { Copy-Item -Recurse -Force (Join-Path $sourcesDir "*") $WorkDir }
 
-# QtWebEngine's configure takes the first "python" of the PATH to run Chromium's build scripts, and
-# some of them only work with Python 2. Python 2 installers only provide python2.exe beside
-# Python 3's python.exe: a python.exe copy of python2.exe goes first in the PATH. Its folder has
-# no space, as the path ends up in ninja command lines.
-$python2 = Get-Command python2 -ErrorAction SilentlyContinue
-if (-not $python2) { throw "Python 2.7 must be in the PATH as python2.exe" }
-$shimDir = Join-Path $WorkDir "py2"
-New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
-Copy-Item -Force $python2.Source (Join-Path $shimDir "python.exe")
-$env:PATH = "$shimDir;$(Split-Path $python2.Source);$env:PATH"
-
-# qmake installs in the prefix given at configure time. In the cache that is the package folder; in
-# the local flow it is the build output folder ($WorkDir\b): when export-pkg then calls package(),
-# Qt is installed there instead of in the package folder, where the recipe looks for it. The
-# recipe copy is patched to also copy the installed files into the package folder, right after
-# installing them; the rest of package() is unchanged. This gives the package its own recipe
-# revision, which the version range of conanfile.py resolves to as the newest one in the cache.
-$recipe = Join-Path $WorkDir "conanfile.py"
-$recipeText = [IO.File]::ReadAllText($recipe)
-$installLine = '            self.run(f"{self._make_program()} install")'
-$patchMarker = "# build_qt_windows.ps1:"
-if (-not $recipeText.Contains($patchMarker)) {
-    if (-not $recipeText.Contains($installLine)) { throw "The qt recipe changed: cannot patch its package() method" }
-    $patch = $installLine + @"
-
-        $patchMarker built in the local flow, Qt was installed in the build output folder (its prefix)
-        if os.path.normcase(os.path.abspath(self.build_folder)) != os.path.normcase(os.path.abspath(self.package_folder)):
-            for folder in os.listdir(self.build_folder):
-                if os.path.isdir(os.path.join(self.build_folder, folder)) and folder != "build_folder":
-                    copy(self, "*", os.path.join(self.build_folder, folder), os.path.join(self.package_folder, folder))
-"@
-    [IO.File]::WriteAllText($recipe, $recipeText.Replace($installLine, $patch.Replace("`r`n", "`n")))
+# Python 3 with html5lib, first in the PATH: QtWebEngine's configure takes the first "python" of
+# the PATH to run Chromium's build scripts. html5lib is installed in a virtual environment only.
+# Its folder has no space, as the path ends up in ninja command lines.
+$venv = Join-Path $WorkDir "venv"
+$venvPython = Join-Path $venv "Scripts\python.exe"
+if (-not (Test-Path $venvPython)) {
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if (-not $python) { throw "Python 3 must be in the PATH as python.exe" }
+    & $python.Source -m venv $venv
+    if ($LASTEXITCODE -ne 0) { throw "Cannot create the Python virtual environment $venv" }
 }
+& $venvPython -c "import html5lib" 2>$null
+if ($LASTEXITCODE -ne 0) {
+    & $venvPython -m pip install --disable-pip-version-check html5lib
+    if ($LASTEXITCODE -ne 0) { throw "Cannot install html5lib in $venv" }
+}
+$env:PATH = "$(Join-Path $venv 'Scripts');$env:PATH"
+$env:VIRTUAL_ENV = $venv
 
 $buildDir = Join-Path $WorkDir "b"
-if (-not $ExportOnly -and (Test-Path (Join-Path $buildDir "build_folder"))) {
-    throw "$buildDir already holds a build: the qt recipe cannot build over it. Delete it to start over."
-}
 $common = @("--version", $version, "--output-folder", $buildDir, "--settings", "build_type=Release") + $optionArgs
 
 if (-not $ExportOnly) {
-    if (-not (Test-Path (Join-Path $WorkDir "qt5"))) {
+    if (-not (Test-Path (Join-Path $WorkDir "src\qtbase"))) {
         conan source $WorkDir --version $version
         if ($LASTEXITCODE -ne 0) { throw "conan source failed" }
     }
+    # Resumes an interrupted build: CMake and ninja only redo what is missing
     conan build $WorkDir @common --build=missing
     if ($LASTEXITCODE -ne 0) { throw "conan build failed" }
 }
@@ -100,4 +86,3 @@ conan export-pkg $WorkDir @common
 if ($LASTEXITCODE -ne 0) { throw "conan export-pkg failed" }
 
 Write-Host "Done: qt/$version is in the Conan cache. Run ./configure.ps1"
-

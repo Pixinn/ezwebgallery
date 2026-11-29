@@ -1,8 +1,9 @@
-# Dependencies of EZWebGallery: Qt 5 and ImageMagick 6 (Magick++).
+# Dependencies of EZWebGallery: Qt 6 and ImageMagick 6 (Magick++).
 #
-# - Qt 5.15 comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
-#   is built, which requires QtDeclarative, QtLocation and QtWebChannel. Building it takes hours
-#   the first time and requires Python 2.7 in the PATH as python2(.exe) (checked by the qt recipe).
+# - Qt 6.8 (LTS) comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
+#   is built, which requires QtDeclarative, QtShaderTools and QtWebChannel. Building it takes hours
+#   the first time and requires Python 3 with html5lib first in the PATH (see the configure scripts:
+#   a virtual environment). Node.js, gperf, bison and flex come from Conan.
 # - ImageMagick 6 comes from the local recipe recipes/imagemagick6: Conan Center only has 7.x.
 #   The configure scripts create it in the Conan cache before installing.
 #
@@ -31,8 +32,9 @@ class EZWebGallery(ConanFile):
         "qt/*:qttranslations": True, # Qt's own translations, deployed by windeployqt
         "qt/*:qtwebengine": True,    # Gallery preview
         "qt/*:qtdeclarative": True,  # Required by qtwebengine
-        "qt/*:qtlocation": True,     # Required by qtwebengine
+        "qt/*:qtshadertools": True,  # Required by qtwebengine (Qt Quick)
         "qt/*:qtwebchannel": True,   # Required by qtwebengine
+        "qt/*:qtpositioning": False, # Optional for qtwebengine: geolocation is not used
         # Not used by EZWebGallery: not built
         "qt/*:with_mysql": False,
         "qt/*:with_pq": False,
@@ -41,8 +43,12 @@ class EZWebGallery(ConanFile):
         "qt/*:openssl": True,        # Kept: QtNetwork / WebEngine use it for HTTPS
     }
 
+    def configure(self):
+        if self.settings.os == "Linux":
+            self.options["qt"].with_dbus = True  # Required by qtwebengine on Linux
+
     def requirements(self):
-        self.requires("qt/[~5.15]")
+        self.requires("qt/[~6.8]")
         self.requires("imagemagick6/6.9.13-61")
 
     def layout(self):
