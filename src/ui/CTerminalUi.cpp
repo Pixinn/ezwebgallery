@@ -121,7 +121,7 @@ void CTerminalUi::run( )
     QDomDocument projectDoc;
     QString filePath =  QDir::current().filePath( m_projectFile ); //can manage absolute and relative paths
     QFile file_xmlprojectDoc( filePath );
-    if( QFile( filePath ).exists() && projectDoc.setContent( &file_xmlprojectDoc ) ){
+    if( file_xmlprojectDoc.open( QIODevice::ReadOnly ) && projectDoc.setContent( &file_xmlprojectDoc ) ){
         m_projectParameters.fromDomDocument( projectDoc );
         cout << m_projectFile << tr(" loaded.") << Qt::endl;
     }

@@ -714,7 +714,7 @@ bool CSkinParameters::load( const QString &skinFileName )
         return false;
     }
 
-    if( skinDoc.setContent( &skinFile, false, errorMsg, &ln, &col ) )
+    if( skinFile.open( QIODevice::ReadOnly ) && skinDoc.setContent( &skinFile, false, errorMsg, &ln, &col ) )
     {
         m_resourcesPath = skinFileNameCopy.remove(SKINSESSIONEXTENSION) + QString("_files/");
         m_filePath = skinFileName;

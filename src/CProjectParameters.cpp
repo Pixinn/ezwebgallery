@@ -17,6 +17,8 @@
 */
 
 
+#include <QFont>
+#include <QFontInfo>
 #include <QMapIterator>
 
 #include "CProjectParameters.h"
@@ -252,7 +254,13 @@ void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
     m_photosConfig.sharpeningRadius = m_p_ui->doubleSpinBox_PhotoSharpeningRadius->value();
     m_photosConfig.quality = m_p_ui->spinBox_PhotoJpegQuality->value();
     m_photosConfig.watermark.text = m_p_ui->lineEdit_WatermarkText->text();
-    m_photosConfig.watermark.fontName = m_p_ui->fontComboBox_WatermarkText->currentFont().family();
+    // The font combo box lists actual font families: a font alias saved in the project (such as
+    // Windows' "MS Shell Dlg 2", which is Tahoma) comes back as the family it stands for. The
+    // project's name is kept as long as the user does not choose another font.
+    const QString uiFontFamily = m_p_ui->fontComboBox_WatermarkText->currentFont().family();
+    if( uiFontFamily != QFontInfo( QFont( m_photosConfig.watermark.fontName ) ).family() ) {
+        m_photosConfig.watermark.fontName = uiFontFamily;
+    }
     m_photosConfig.watermark.colorName = m_p_ui->cColorPicker_WatermarkText->color().name();
     m_photosConfig.watermark.f_autocolor = m_p_ui->checkBox_WatermarkTextColorAuto->isChecked();
     m_photosConfig.watermark.imageFile = m_p_ui->CImagePicker_WatermarkImage->fileName();
@@ -577,7 +585,7 @@ bool CProjectParameters::load( const QString &fileToLoad )
     QFile file_xml( fileToLoad );
     bool f_success = false;
     //Est-ce un fichier xml
-    if( document.setContent( &file_xml ) )
+    if( file_xml.open( QIODevice::ReadOnly ) && document.setContent( &file_xml ) )
     {
         fromDomDocument( document );
         //Est-ce un fichier EZWebGallery ?
