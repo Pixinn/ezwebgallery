@@ -28,6 +28,7 @@ class EZWebGallery(ConanFile):
         "qt/*:gui": True,
         "qt/*:widgets": True,
         "qt/*:qtsvg": True,          # The application icon is an SVG
+        "qt/*:with_libjpeg": "libjpeg", # JPEG image plugin: QImage loads/saves photos (off by default in Qt 6)
         "qt/*:qttools": True,        # windeployqt, Qt Designer library for the optional plugin, lrelease
         "qt/*:qttranslations": True, # Qt's own translations, deployed by windeployqt
         "qt/*:qtwebengine": True,    # Gallery preview

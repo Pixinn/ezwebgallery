@@ -103,7 +103,11 @@ if (-not $ExportOnly) {
     } elseif (-not $commonText.Contains("universal_newlines=True, errors='replace')")) {
         throw "Chromium's testing/scripts/common.py changed: cannot patch its icacls call"
     }
-    # Resumes an interrupted build: CMake and ninja only redo what is missing
+    # Resumes an interrupted build: CMake and ninja only redo what is missing. The CMake cache is
+    # deleted first: the recipe's toolchain sets the options as non-forced cache variables, which
+    # the values cached by a former configure would override (a changed option would be ignored).
+    $cmakeCache = Join-Path $buildDir "build\CMakeCache.txt"
+    if (Test-Path $cmakeCache) { Remove-Item -Force $cmakeCache }
     conan build $WorkDir @common --build=missing
     if ($LASTEXITCODE -ne 0) { throw "conan build failed" }
 }
