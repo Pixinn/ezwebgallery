@@ -678,6 +678,7 @@ bool CGalleryGenerator::skinning( )
     toolbarJsStream.setGenerateByteOrderMark (true);
     CToolbarBehavior toolbar( m_toolbarButtons );
     toolbarJsStream << toolbar.getJavascript();
+    toolbarJsFile.close(); //Flushes the stream: complete on disk before the end of the generation is announced
 
 //-------- MODIFICATIONS HTML -------//
     QDir outPath( m_feeder.getProjectParams().m_galleryConfig.outputDir );
@@ -751,10 +752,13 @@ bool CGalleryGenerator::skinning( )
     //------- OPTIONNAL BEHAVIORS ---------//
 
     rewriteHtml( htmlFile, *htmlTextStream, htmlString );
+    htmlFile.close();
 
 
 
     //-- FIN DE LA GENERATION --//
+    //Every file is closed, so complete on disk: the preview window loads the gallery as soon as
+    //generationFinishedSignal is received, while this function has not returned yet.
     m_mutex.lock();
     m_f_WorkInProgress = false;
     emit generationFinishedSignal( m_feeder.getPhotoProperties() ); //Information de l'UI
