@@ -1,0 +1,8 @@
+# Official prebuilt Windows binaries (Inno Setup installer, which also carries the C/C++ headers
+# and the import libraries). From the GitHub release: download.imagemagick.org/archive only keeps
+# the latest release, so a version pinned there disappears with the next one.
+sources:
+  "7.1.2-35":
+    Q16-HDRI:
+      url: "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-35/ImageMagick-7.1.2-35-Q16-HDRI-x64-dll.exe"
+      sha256: "32cc21fe23f7d7b7d9133905a2dc5aac94f574a07740911d948eb88b09a0b432"
