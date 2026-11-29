@@ -1,4 +1,4 @@
-﻿# Builds Conan Center's qt package, with QtWebEngine, OUTSIDE the Conan cache, then puts it in the
+# Builds Conan Center's qt package, with QtWebEngine, OUTSIDE the Conan cache, then puts it in the
 # cache: configure.ps1 then finds it there instead of building it.
 #
 # Why: QtWebEngine (Chromium) cannot be reliably built in the Conan 2 cache on Windows. The
@@ -44,6 +44,9 @@ foreach ($option in $qtNode.options.PSObject.Properties) {
 
 # The recipe, copied from the cache
 conan download $recipeRef -r conancenter --only-recipe 2>$null | Out-Null
+# Its export sources (patches) too: Conan only downloads them to build in the cache
+python (Join-Path $PSScriptRoot "conan_download_sources.py") $recipeRef conancenter | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Cannot download the export sources of $recipeRef" }
 $exportDir  = conan cache path $recipeRef
 $sourcesDir = conan cache path $recipeRef --folder export_source
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
@@ -70,12 +73,22 @@ $env:PATH = "$(Join-Path $venv 'Scripts');$env:PATH"
 $env:VIRTUAL_ENV = $venv
 
 $buildDir = Join-Path $WorkDir "b"
-$common = @("--version", $version, "--output-folder", $buildDir, "--settings", "build_type=Release") + $optionArgs
+# Qt's CMake looks for Python with FindPython3, which prefers the registered Pythons to the PATH:
+# it is given the virtual environment's
+$venvPythonCMake = $venvPython.Replace("\", "/")
+$common = @("--version", $version, "--output-folder", $buildDir, "--settings", "build_type=Release",
+            "-c", "tools.cmake.cmaketoolchain:extra_variables={'Python3_EXECUTABLE': '$venvPythonCMake'}") + $optionArgs
 
 if (-not $ExportOnly) {
-    if (-not (Test-Path (Join-Path $WorkDir "src\qtbase"))) {
+    # Qt's sources, downloaded and patched once
+    $sourceDone = Join-Path $WorkDir "src\.ezwg_source_done"
+    if (-not (Test-Path $sourceDone)) {
+        if (Test-Path (Join-Path $WorkDir "src")) {
+            throw "$WorkDir\src holds incomplete sources (an interrupted conan source): delete it and run again"
+        }
         conan source $WorkDir --version $version
         if ($LASTEXITCODE -ne 0) { throw "conan source failed" }
+        New-Item -ItemType File -Path $sourceDone | Out-Null
     }
     # Resumes an interrupted build: CMake and ninja only redo what is missing
     conan build $WorkDir @common --build=missing
