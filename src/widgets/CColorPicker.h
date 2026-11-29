@@ -70,6 +70,12 @@ public:
 
 public slots:
     void setColor(const QColor &);
+
+protected:
+    void changeEvent( QEvent * ) override;
+
+private:
+    void updateWidth( );    //Wide enough for 6 hex digits in the current font and style
 };
 
 
@@ -88,6 +94,8 @@ public:
 public slots:
     void setColor( QColor );
     void setColor( QString );
+signals:
+    void colorChanged( const QColor & );    //Emitted when the color changes (picked, typed or set)
 protected slots:
     void onTextEdited( QString );
     void onColorBoxClicked( );

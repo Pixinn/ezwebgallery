@@ -22,6 +22,10 @@
 #include <QPainter>
 #include <QColorDialog>
 #include <QSizePolicy>
+#include <QEvent>
+#include <QMargins>
+#include <QStyle>
+#include <QStyleOptionFrame>
 
 #include "CColorPicker.h"
 
@@ -75,8 +79,28 @@ void CColorButton::mousePressEvent(QMouseEvent *e)
 CColorHexText::CColorHexText( QWidget * parent ) : QLineEdit(parent)
 {
     setInputMask("HHHHHH");
-    setFixedSize( 42, 18 ); //Nul -> devrait dpendre de la taille de la police !
-    //Il faudrait rendre le curseur moins moche...
+    updateWidth();
+}
+
+void CColorHexText::changeEvent( QEvent *e )
+{
+    QLineEdit::changeEvent( e );
+    if( e->type() == QEvent::FontChange || e->type() == QEvent::StyleChange ) {
+        updateWidth();
+    }
+}
+
+void CColorHexText::updateWidth( )
+{
+    //As QLineEdit::sizeHint() does, for 6 hex digits ("D" is one of the widest) and the cursor
+    QStyleOptionFrame option;
+    initStyleOption( &option );
+    const QFontMetrics metrics( font() );
+    const QMargins margins = textMargins();
+    const QSize textSize( metrics.horizontalAdvance( QStringLiteral("DDDDDD") ) + metrics.averageCharWidth()
+                              + margins.left() + margins.right(),
+                          metrics.height() + margins.top() + margins.bottom() );
+    setFixedWidth( style()->sizeFromContents( QStyle::CT_LineEdit, &option, textSize, this ).width() );
 }
 
 
@@ -132,16 +156,19 @@ void CColorPicker::init( )
 
 void CColorPicker::setColor( QColor color )
 {
+    //Updating the hex text calls this again (onTextEdited) with the same color: nothing to do then
+    const bool f_changed = ( color != m_color );
     m_color = color;
     m_p_colorBox->setColor( m_color );
     m_p_colorText->setColor( m_color );
+    if( f_changed ) {
+        emit colorChanged( m_color );
+    }
 }
 
 void CColorPicker::setColor( QString colorName )
 {
-    m_color = QColor(colorName);
-    m_p_colorBox->setColor( m_color );
-    m_p_colorText->setColor( QColor(colorName) );
+    setColor( QColor(colorName) );
 }
 
 QColor CColorPicker::color()
@@ -156,11 +183,11 @@ QString CColorPicker::value()
 
 void CColorPicker::onColorBoxClicked()
 {
-    QColorDialog* colorDialog = new QColorDialog( );
-    connect(colorDialog,SIGNAL(colorSelected(QColor)),this,SLOT(setColor(QColor)));
-    colorDialog->setCurrentColor(m_color);
-    colorDialog->exec();
-    delete colorDialog;
+    //Parented: the dialog opens over the window holding the picker. Invalid if cancelled.
+    const QColor color = QColorDialog::getColor( m_color, this );
+    if( color.isValid() ) {
+        setColor( color );
+    }
 }
 
 void CColorPicker::onTextEdited(QString colorString )
