@@ -101,6 +101,7 @@ private:
 
     //-- tools
     std::unique_ptr<QTextStream> readHtml(QFile& input) const; ///< Reads an html file. **Throws** an error if not possible.
+    void rewriteHtml(QFile& file, QTextStream& stream, const QString& html) const; ///< Replaces the content of a file opened by readHtml()
 
     ///// Attributs //////
     //State machine: the generation steps, in order. startGenerationSignal() starts the first one,

@@ -164,6 +164,16 @@ std::unique_ptr<QTextStream> CGalleryGenerator::readHtml(QFile& input) const
     }
 }
 
+void CGalleryGenerator::rewriteHtml(QFile& file, QTextStream& stream, const QString& html) const
+{
+    //Written over the former content, from its start: when the new content is shorter, the end of
+    //the former one must be cut off, or it would remain after </html>
+    stream.seek(0);
+    stream << html;
+    stream.flush();
+    file.resize(file.pos());
+}
+
 /***********************************************************************/
 
 
@@ -575,8 +585,7 @@ bool CGalleryGenerator::optionnalBehaviors()
         for (const auto& behavior : behaviors) {
             behavior->embedInHtml(html);
         }
-        streamHtml->seek(0); //Reposition  0 pour remplacer le fichier et pas faire un append
-        *streamHtml << html;
+        rewriteHtml(htmlFile, *streamHtml, html);
     }
     catch (const std::runtime_error&) {
         m_msgErrorList.append(PtrMessage(new CError(CError::FileOpening, htmlFile.fileName())));
@@ -741,8 +750,7 @@ bool CGalleryGenerator::skinning( )
 
     //------- OPTIONNAL BEHAVIORS ---------//
 
-    htmlTextStream->seek( 0 ); //Reposition  0 pour remplacer le fichier et pas faire un append
-    *htmlTextStream << htmlString;
+    rewriteHtml( htmlFile, *htmlTextStream, htmlString );
 
 
 
