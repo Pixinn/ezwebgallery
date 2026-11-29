@@ -2,11 +2,11 @@
 # Building EZWebGallery
 
 EZWebGallery is built with **CMake**. Its dependencies, **Qt 6.8** (with QtWebEngine) and
-**ImageMagick 6** (Magick++), are installed with **Conan 2**.
+**ImageMagick 7** (Magick++), are installed with **Conan 2**.
 
 ## Prerequisites
 
-* Conan 2 and CMake ≥ 3.26
+* Conan 2 (≥ 2.18 on Linux and macOS, for Conan Center's current recipes) and CMake ≥ 3.26
 * A C++17 compiler: Visual Studio 2022 on Windows, GCC or Clang on Linux
 * Java, to minify the gallery's javascript (Closure Compiler, in `tools/closure`)
 * **Python 3** in the PATH (`python` on Windows, `python3` on Linux): Qt's WebEngine build scripts
@@ -14,11 +14,14 @@ EZWebGallery is built with **CMake**. Its dependencies, **Qt 6.8** (with QtWebEn
   virtual environment: nothing is installed in your Python. Node.js, gperf, bison and flex come
   from Conan. Only the first build of Qt takes several hours.
 
-ImageMagick 6 is no longer on Conan Center; its recipe is in `recipes/imagemagick6`:
+ImageMagick 7.1.2 (Q16, HDRI):
 
-* on Windows it repackages the official prebuilt binaries (6.9.13, Q16, x64);
-* on Linux it uses the system Magick++ 6, whose development package (`libmagick++-6.q16-dev`) is
-  installed by `configure.sh` with sudo.
+* on Linux and macOS it is Conan Center's `imagemagick`. Its dependencies are prebuilt; Conan
+  builds ImageMagick itself once (a few minutes) when its prebuilt binaries no longer match
+  Conan Center's current dependency versions;
+* on Windows, which Conan Center's recipe does not support, `recipes/imagemagick-windows`
+  repackages the official prebuilt binaries of the same version (x64 DLLs, from ImageMagick's
+  GitHub release). Nothing is compiled.
 
 ## Windows
 

@@ -4,11 +4,12 @@
 #   is built, which requires QtDeclarative, QtShaderTools and QtWebChannel. Building it takes hours
 #   the first time and requires Python 3 with html5lib first in the PATH (see the configure scripts:
 #   a virtual environment). Node.js, gperf, bison and flex come from Conan.
-# - ImageMagick 7 (Q16, HDRI): on Linux and macOS, Conan Center's imagemagick, used with its default
-#   options because only those are prebuilt (for gcc 13 and apple-clang 17: with another compiler,
-#   Conan builds it). Its recipe does not support Windows: there, the local recipe
-#   recipes/imagemagick-windows repackages the official prebuilt binaries of the same version.
-#   The configure script exports it to the Conan cache before installing.
+# - ImageMagick 7 (Q16, HDRI): on Linux and macOS, Conan Center's imagemagick with its default
+#   options. Its dependencies are prebuilt; ImageMagick itself is built once by Conan when its
+#   prebuilt binaries do not match the current dependency versions (--build=missing). Requires
+#   Conan >= 2.18 (Conan Center's current recipes). Its recipe does not support Windows: there, the
+#   local recipe recipes/imagemagick-windows repackages the official prebuilt binaries of the same
+#   version. The configure script exports it to the Conan cache before installing.
 #
 # Only EZWebGallery itself is ever built in Debug: its dependencies are always Release builds,
 # so the Debug configuration reuses them instead of building Qt WebEngine a second time. The
