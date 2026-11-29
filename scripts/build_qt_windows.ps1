@@ -90,6 +90,19 @@ if (-not $ExportOnly) {
         if ($LASTEXITCODE -ne 0) { throw "conan source failed" }
         New-Item -ItemType File -Path $sourceDone | Out-Null
     }
+    # Chromium reads the output of icacls as UTF-8 (the recipe sets PYTHONUTF8=1). On a non-English
+    # Windows, icacls writes accented characters in the OEM code page and the build stops with a
+    # UnicodeDecodeError: undecodable bytes are replaced instead. The script only looks for ACL
+    # names in that output; when they are not found (localized), it sets the ACL again: harmless.
+    $chromiumCommon = Join-Path $WorkDir "src\qtwebengine\src\3rdparty\chromium\testing\scripts\common.py"
+    $commonText = [IO.File]::ReadAllText($chromiumCommon)
+    $icaclsCall = "stderr=subprocess.STDOUT,`n                                            universal_newlines=True)"
+    if ($commonText.Contains($icaclsCall)) {
+        $commonText = $commonText.Replace($icaclsCall, "stderr=subprocess.STDOUT,`n                                            universal_newlines=True, errors='replace')")
+        [IO.File]::WriteAllText($chromiumCommon, $commonText)
+    } elseif (-not $commonText.Contains("universal_newlines=True, errors='replace')")) {
+        throw "Chromium's testing/scripts/common.py changed: cannot patch its icacls call"
+    }
     # Resumes an interrupted build: CMake and ninja only redo what is missing
     conan build $WorkDir @common --build=missing
     if ($LASTEXITCODE -ne 0) { throw "conan build failed" }
