@@ -1,7 +1,7 @@
 # Installs the dependencies of EZWebGallery with Conan (see conanfile.py), for Debug and Release.
 # Then: cmake --preset conan-default ; cmake --build --preset conan-release (or conan-debug)
 #
-# Qt 5.15 with QtWebEngine cannot be built here, inside the Conan cache (paths too long for the
+# Qt 6 with QtWebEngine cannot be built here, inside the Conan cache (paths too long for the
 # compiler): build it once with scripts/build_qt_windows.ps1 before running this script.
 
 $platform = "windows"

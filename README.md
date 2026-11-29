@@ -1,7 +1,7 @@
-﻿
+
 # Building EZWebGallery
 
-EZWebGallery is built with **CMake**. Its dependencies, **Qt 5.15** (with QtWebEngine) and
+EZWebGallery is built with **CMake**. Its dependencies, **Qt 6.8** (with QtWebEngine) and
 **ImageMagick 6** (Magick++), are installed with **Conan 2**.
 
 ## Prerequisites
@@ -9,8 +9,10 @@ EZWebGallery is built with **CMake**. Its dependencies, **Qt 5.15** (with QtWebE
 * Conan 2 and CMake ≥ 3.26
 * A C++17 compiler: Visual Studio 2022 on Windows, GCC or Clang on Linux
 * Java, to minify the gallery's javascript (Closure Compiler, in `tools/closure`)
-* **Python 2.7 in the PATH as `python2`** (`python2.exe` on Windows): Qt 5.15's WebEngine cannot be
-  built without it. Only the first `configure` builds Qt, which takes several hours.
+* **Python 3** in the PATH (`python` on Windows, `python3` on Linux): Qt's WebEngine build scripts
+  need it, with the `html5lib` module. The build scripts install html5lib themselves, in a
+  virtual environment: nothing is installed in your Python. Node.js, gperf, bison and flex come
+  from Conan. Only the first build of Qt takes several hours.
 
 ImageMagick 6 is no longer on Conan Center; its recipe is in `recipes/imagemagick6`:
 
@@ -33,8 +35,8 @@ including from Visual Studio.
 
 Qt WebEngine cannot be built inside the Conan cache on Windows: the paths of Chromium's sources get
 longer than the compiler accepts (260 characters). `scripts/build_qt_windows.ps1` builds Conan Center's
-qt package, unchanged, from a short folder (`C:\qtb`, which can be deleted afterwards) and puts it in
-the Conan cache, where `configure.ps1` finds it.
+qt package, unchanged, from a short folder (`C:\qt6b`, which can be deleted afterwards) and puts it in
+the Conan cache, where `configure.ps1` finds it. Its Python virtual environment is in `C:\qt6b\venv`.
 
 The Debug configuration only builds EZWebGallery itself in Debug: it uses the Release builds of Qt
 and ImageMagick, and the release C runtime.
@@ -59,9 +61,8 @@ cmake --build --preset conan-release
 sudo cmake --install build/linux/build/Release --prefix /usr
 ```
 
-Recent distributions (Ubuntu 24.04...) no longer package Python 2, which Qt WebEngine 5.15 needs:
-install it by other means (pyenv, from source...) so that `python2` is in the PATH. This Linux build
-has not been tested yet.
+`configure.sh` creates the Python virtual environment in `build/linux/venv`. This Linux build has
+not been tested yet.
 
 On Linux, EZWebGallery reads its `data` and `skins` from `/usr/share/ezwebgallery`, so it has to be
 installed (with the `/usr` prefix) to run, even a Debug build. `scripts/remove.sh` uninstalls it.
