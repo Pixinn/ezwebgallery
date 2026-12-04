@@ -14,11 +14,12 @@
 # scripts need, is installed in a virtual environment (<WorkDir>\venv), not in that Python.
 # Node.js, gperf, bison and flex come from Conan. Takes hours.
 #
-# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qt6b] [-ExportOnly]
+# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qt6b] [-ExportOnly] [-Force]
 # -ExportOnly: only puts an already built Qt (in <WorkDir>\b) in the Conan cache.
+# -Force: builds Qt even if the package is already in the Conan cache.
 # The work folder can be deleted afterwards.
 
-param([string]$WorkDir = "C:\qt6b", [switch]$ExportOnly)
+param([string]$WorkDir = "C:\qt6b", [switch]$ExportOnly, [switch]$Force)
 
 # Exit codes are checked: with "Stop", Windows PowerShell 5.1 aborts on anything conan writes to stderr
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
@@ -34,6 +35,14 @@ if (-not $qtNode) { throw "qt is not in the dependency graph" }
 $version = $qtNode.version
 $recipeRef = $qtNode.ref   # name/version#revision
 Write-Host "Qt recipe: $recipeRef"
+
+# Nothing to do when the package this project asks for (same recipe revision, same package id) is
+# already in the Conan cache
+if ($qtNode.binary -eq "Cache" -and -not $Force -and -not $ExportOnly) {
+    Write-Host "qt/$version (package $($qtNode.package_id)) is already in the Conan cache: nothing to build."
+    Write-Host "Run ./configure.ps1, or pass -Force to build it again."
+    exit 0
+}
 
 $optionArgs = @()
 foreach ($option in $qtNode.options.PSObject.Properties) {
