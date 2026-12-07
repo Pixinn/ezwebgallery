@@ -1,0 +1,26 @@
+# Conan profile for macOS (Apple Silicon), used by configure.sh as host and build profile.
+#
+# The dependencies (Qt, ImageMagick and theirs) are built with Apple Clang, like Conan Center's
+# prebuilt macOS binaries: most are downloaded, and Qt WebEngine's Chromium is built with the
+# compiler it is tested with. EZWebGallery itself ("&", the consumer) is compiled with Homebrew's
+# LLVM clang (brew install llvm). Both use the system's libc++ at run time.
+
+[settings]
+os=Macos
+arch=armv8
+build_type=Release
+compiler=apple-clang
+compiler.version=17
+compiler.cppstd=gnu17
+compiler.libcxx=libc++
+&:compiler=clang
+&:compiler.version=23
+
+[conf]
+tools.build:compiler_executables={"c": "/usr/bin/clang", "cpp": "/usr/bin/clang++", "objc": "/usr/bin/clang", "objcpp": "/usr/bin/clang++"}
+&:tools.build:compiler_executables={"c": "/opt/homebrew/opt/llvm/bin/clang", "cpp": "/opt/homebrew/opt/llvm/bin/clang++"}
+
+# configure.sh unsets LDFLAGS, CPPFLAGS, CFLAGS and CXXFLAGS before running Conan: Homebrew's llvm
+# suggests exporting them in the shell, which would mix its libc++ into the dependencies' builds.
+# (Unsetting them here, in [buildenv], would also discard the flags Conan generates for autotools
+# builds, such as ImageMagick's -L paths.)

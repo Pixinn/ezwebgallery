@@ -81,6 +81,11 @@ set(RESOURCES_SRC
 )
 if(WIN32)
     list(APPEND RESOURCES_SRC src/resources/win32/GalleryDesigner.rc)
+elseif(APPLE)
+    # The bundle's icon, copied to EZWebGallery.app/Contents/Resources
+    set(EZWG_ICNS src/resources/macos/EZWebGallery.icns)
+    set_source_files_properties(${EZWG_ICNS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    list(APPEND RESOURCES_SRC ${EZWG_ICNS})
 endif()
 
 source_group(""            FILES ${CORE_SRC})
@@ -95,12 +100,23 @@ source_group(resources     FILES ${RESOURCES_SRC})
 
 # ---- Executable -------------------------------------------------------------------------------
 
-add_executable(EZWebGallery WIN32
+add_executable(EZWebGallery WIN32 MACOSX_BUNDLE
     ${CORE_SRC} ${BEHAVIORS_SRC} ${GENERATION_SRC} ${GLOBAL_SRC} ${UI_SRC} ${WIDGETS_SRC}
     ${THIRDPARTY_SRC} ${RESOURCES_SRC}
 )
 if(UNIX AND NOT APPLE)
     set_target_properties(EZWebGallery PROPERTIES OUTPUT_NAME ezwebgallery)
+endif()
+if(APPLE)
+    # EZWebGallery.app: cmake/macos/Info.plist.in, filled in with these properties
+    set_target_properties(EZWebGallery PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/cmake/macos/Info.plist.in
+        MACOSX_BUNDLE_BUNDLE_NAME EZWebGallery
+        MACOSX_BUNDLE_GUI_IDENTIFIER org.ezwebgallery.EZWebGallery
+        MACOSX_BUNDLE_ICON_FILE EZWebGallery.icns
+        MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
+        MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+        MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2011 Christophe Meneboeuf. GNU GPL v3.")
 endif()
 
 # builddate.h, rewritten when the day changes (cmake/BuildDate.cmake)
@@ -186,6 +202,21 @@ if(WIN32)
 endif()
 
 
+# ---- macOS: a runnable bundle ----------------------------------------------------------------
+# The executable finds data and skins in the bundle's Resources directory (CPlatform), so they are
+# staged there after each build. Qt and ImageMagick are not copied into the bundle: it uses them
+# from the Conan cache (rpath), so it only runs on the machine where it was built.
+
+if(APPLE)
+    add_custom_command(TARGET EZWebGallery POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
+                -DDEST=$<TARGET_BUNDLE_CONTENT_DIR:EZWebGallery>/Resources
+                -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
+        COMMENT "Staging data and skins in EZWebGallery.app"
+        VERBATIM)
+endif()
+
+
 # ---- Installation -----------------------------------------------------------------------------
 
 if(WIN32)
@@ -195,6 +226,10 @@ if(WIN32)
         PATTERN "*.ilk" EXCLUDE
         PATTERN "*.exp" EXCLUDE
         PATTERN "*.lib" EXCLUDE)
+elseif(APPLE)
+    # The bundle, data and skins included. It still uses Qt and ImageMagick from the Conan cache.
+    set_target_properties(EZWebGallery PROPERTIES INSTALL_RPATH_USE_LINK_PATH ON)
+    install(TARGETS EZWebGallery BUNDLE DESTINATION .)
 else()
     # The layout CPlatform expects: /usr/share/ezwebgallery/{data,skins}. Install with --prefix /usr.
     include(GNUInstallDirs)

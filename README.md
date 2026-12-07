@@ -1,7 +1,7 @@
 
 # Building EZWebGallery
 
-EZWebGallery is built with **CMake**. Its dependencies, **Qt 6.8** (with QtWebEngine) and
+EZWebGallery is built with **CMake**. Its dependencies, **Qt 6.11** (with QtWebEngine) and
 **ImageMagick 7** (Magick++), are installed with **Conan 2**. Nothing has to be installed by hand
 or found through environment variables (`QTDIR`, `MAGICK_HOME`): the former qmake project and
 Visual Studio solution are no longer used.
@@ -19,7 +19,9 @@ deleted at any time: the dependencies stay in the Conan cache.
 ## Prerequisites
 
 * **Conan 2** (≥ 2.18 on Linux and macOS, for Conan Center's current recipes) and **CMake ≥ 3.26**
-* A C++17 compiler: **Visual Studio 2022** on Windows, GCC or Clang on Linux, Apple Clang on macOS
+* A C++17 compiler: **Visual Studio 2022** (17.6 or later, with the **Windows 11 SDK 10.0.26100**
+  or later, both required by QtWebEngine 6.11) on Windows, GCC (10 or later) or Clang on Linux,
+  Xcode and Homebrew's LLVM on macOS (see below)
 * A Conan profile that builds in **C++17**. Create it once with `conan profile detect`, then
   check `compiler.cppstd` in it (`conan profile path default`): Qt 6 requires `17` (or `gnu17`)
   at least, while Conan detects `14` for Visual Studio.
@@ -67,8 +69,8 @@ in the Conan cache, where `configure.ps1` finds it. Its Python virtual environme
 
 Once the package is in the cache, `C:\qt6b` can be deleted: deleting `build/windows`, or a new
 clone of the repository, does not rebuild Qt. Run the script again only when the Qt package
-changes: a new Qt 6.8.x or recipe revision on Conan Center (`conanfile.py` asks for
-`qt/[~6.8]`), other Qt options in `conanfile.py`. Otherwise `configure.ps1`, which does not find
+changes: a new Qt 6.11.x or recipe revision on Conan Center (`conanfile.py` asks for
+`qt/[~6.11]`), other Qt options in `conanfile.py`. Otherwise `configure.ps1`, which does not find
 the package, tries to build Qt in the cache, which fails after a long time. `-ExportOnly` puts an already built Qt (in
 `C:\qt6b\b`) back in the cache without building it again.
 
@@ -107,10 +109,31 @@ The Debian packaging in `debian/` has not been updated: it still describes the f
 
 ## macOS
 
-`configure.sh` also runs on macOS (in `build/macos`), with the same commands as on Linux, but the
-CMake project does not build an application bundle yet, nor stage `data` and `skins` next to the
-executable: macOS is not supported for now. The application icon is ready:
-`src/resources/macos/EZWebGallery.icns`.
+Prerequisites: Xcode (its Apple Clang builds the dependencies) and Homebrew's LLVM
+(`brew install llvm`), whose clang builds EZWebGallery itself. Both are set in the Conan profile
+`profiles/macos`, which `configure.sh` uses on macOS instead of Conan's default profile. On macOS
+`configure.sh` also unsets `LDFLAGS`/`CPPFLAGS`/`CFLAGS`/`CXXFLAGS`, which Homebrew's LLVM
+suggests exporting in the shell, for the dependencies' builds.
+
+Since Xcode 26, the Metal compiler that QtWebEngine needs for its shaders is a separate download.
+Run `sudo xcodebuild -runFirstLaunch` once, then `xcodebuild -downloadComponent MetalToolchain`
+(without sudo: as root, it fails to fetch Apple's catalog).
+
+```bash
+PYTHON=python3.11 ./configure.sh      # Conan: dependencies for Debug and Release (Qt: hours)
+cmake --preset conan-release          # or conan-debug
+cmake --build --preset conan-release
+open build/macos/build/Release/EZWebGallery.app
+```
+
+`PYTHON` chooses the Python of the virtual environment (`build/macos/venv`) used by QtWebEngine's
+build scripts; a recent Python may be newer than they support. After a successful install,
+`configure.sh` deletes the sources and build folders of the dependencies it built from the Conan
+cache (tens of GB for Qt); set `EZWG_KEEP_BUILD_FOLDERS=1` to keep them.
+
+The build produces `EZWebGallery.app`, with `data` and `skins` staged in `Contents/Resources`
+after each build. Qt and ImageMagick are not copied into the bundle: it uses them from the Conan
+cache, so it only runs on the machine where it was built. A deployable bundle is still to do.
 
 ## Everyday work
 

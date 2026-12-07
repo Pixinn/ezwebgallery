@@ -1,6 +1,6 @@
 # Dependencies of EZWebGallery: Qt 6 and ImageMagick 7 (Magick++).
 #
-# - Qt 6.8 (LTS) comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
+# - Qt 6.11 comes from Conan Center. The preview window embeds a QWebEngineView, so QtWebEngine
 #   is built, which requires QtDeclarative, QtShaderTools and QtWebChannel. Building it takes hours
 #   the first time and requires Python 3 with html5lib first in the PATH (see the configure scripts:
 #   a virtual environment). Node.js, gperf, bison and flex come from Conan.
@@ -53,7 +53,10 @@ class EZWebGallery(ConanFile):
             self.options["qt"].with_dbus = True  # Required by qtwebengine on Linux
 
     def requirements(self):
-        self.requires("qt/[~6.8]")
+        # 6.11: its QtWebEngine finds Xcode 26's Metal toolchain, a separate download since Xcode 26
+        # (6.8.5's Chromium calls metal and metallib at a fixed path in Xcode, where they are not).
+        # Not 6.12: Conan Center's recipe no longer builds QtWebEngine from 6.12.
+        self.requires("qt/[~6.11]")
         if self.settings.os == "Windows":
             self.requires("imagemagick-windows/7.1.2-35")
         else:

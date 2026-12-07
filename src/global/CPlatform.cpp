@@ -127,9 +127,9 @@ QStringList CPlatform::languageList( )
 ***************************/
 QFont CPlatform::defaultFont()
 {
-    // MacOS
-#ifdef Q_OS_MAC
-    return QFont("Tahoma",9); //Requires 10.5 Leopard
+    // macOS: shipped with every version since 10.6
+#ifdef Q_OS_MACOS
+    return QFont("Helvetica Neue",11);
 #endif
     //Linux
 #ifdef Q_OS_LINUX
@@ -146,13 +146,23 @@ QFont CPlatform::defaultFont()
 ***************************/
 QString CPlatform::applicationDirPath()
 {
-    //Cas particulier : macOS
-#ifdef Q_OS_MAC
-    return QDir::currentPath();
-#else
+    // macOS: the executable's directory, EZWebGallery.app/Contents/MacOS
     return QCoreApplication::applicationDirPath();
-#endif
 }
+
+
+#ifdef Q_OS_MACOS
+/**************************
+* bundleResourcesPath()
+* ----------
+* macOS: the Resources directory of the application bundle (EZWebGallery.app/Contents/Resources),
+* where the build stages "data" and "skins"
+***************************/
+QString CPlatform::bundleResourcesPath()
+{
+    return QDir( applicationDirPath() + QString("/../Resources") ).absolutePath();
+}
+#endif
 
 
 /**************************
@@ -162,8 +172,10 @@ QString CPlatform::applicationDirPath()
 ***************************/
 QString CPlatform::skinDirPath()
 {
-#ifdef Q_OS_WIN32
+#if defined(Q_OS_WIN32)
     return applicationDirPath() + QString("/skins");
+#elif defined(Q_OS_MACOS)
+    return bundleResourcesPath() + QString("/skins");
 #else
     return QString("/usr/share/ezwebgallery/skins");
 #endif
@@ -177,8 +189,10 @@ QString CPlatform::skinDirPath()
 ***************************/
 QString CPlatform::resourceDirPath( void )
 {
-#ifdef Q_OS_WIN32
+#if defined(Q_OS_WIN32)
     return applicationDirPath() + QString("/data");
+#elif defined(Q_OS_MACOS)
+    return bundleResourcesPath() + QString("/data");
 #else
     return QString("/usr/share/ezwebgallery/data");
 #endif

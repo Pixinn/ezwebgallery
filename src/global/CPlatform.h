@@ -55,6 +55,9 @@ public:
     static QRegularExpression forbiddenCharacters();       //Retourne les caractres interdits (pour un nom de fichier par exemple)
     static void limitOpenMPThreads(void);
     static void setImageMagickPaths(void);      //Windows: where ImageMagick's coders are (next to the executable)
+#ifdef Q_OS_MACOS
+    static QString bundleResourcesPath();       //macOS: EZWebGallery.app/Contents/Resources
+#endif
 
     //Outils. Quand ils y en aura plus -> crer une classe CTools
     static QStringList getImagesInDir( const QDir &, QStringList filter = QStringList() ); //Retourne la liste des images d'un rpertoire
