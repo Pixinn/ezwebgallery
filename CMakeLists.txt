@@ -116,7 +116,7 @@ if(APPLE)
         MACOSX_BUNDLE_ICON_FILE EZWebGallery.icns
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-        MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2011 Christophe Meneboeuf. GNU GPL v3.")
+        MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2010-2026 Christophe Meneboeuf. GNU GPL v3.")
 endif()
 
 # builddate.h, rewritten when the day changes (cmake/BuildDate.cmake)

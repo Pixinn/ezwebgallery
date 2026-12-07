@@ -2419,6 +2419,9 @@ Use it if photos were added or removed.</string>
    <property name="text">
     <string>About</string>
    </property>
+   <property name="menuRole">
+    <enum>QAction::AboutRole</enum>
+   </property>
   </action>
   <action name="action_AboutQt">
    <property name="icon">
@@ -2427,6 +2430,9 @@ Use it if photos were added or removed.</string>
    </property>
    <property name="text">
     <string>About Qt</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::AboutQtRole</enum>
    </property>
   </action>
   <action name="action_SaveSessionAs">
@@ -2466,6 +2472,9 @@ Use it if photos were added or removed.</string>
    </property>
    <property name="text">
     <string>About ImageMagick</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
    </property>
   </action>
   <action name="action_OnlineManual">
@@ -2528,6 +2537,9 @@ Use it if photos were added or removed.</string>
   <action name="action_AboutEasyexif">
    <property name="text">
     <string>About easyexif</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
    </property>
   </action>
  </widget>
