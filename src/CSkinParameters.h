@@ -67,7 +67,6 @@ public:
     QString buttonImage( int ) const;                                  //Renvoie le nom du fichier de l'icone dsire
     QString toolbar() const;                                            //REnvoie le code HTML pour la toolbar
     QDomDocument toDomDocument( ) /*const*/;                               //Gnre un QDomDocument rempli des paramtres
-    QSize mosaicDecoration( unsigned int );        //Returns space used by the mosaic decoration on the index page
 
     bool load( const QString &);                                 //Chargement de la skin
     bool saveSkin( const QString & );         //Sauvegarde la skin. Retourne false si erreurs

@@ -769,8 +769,8 @@ Some photos cannot be found. They will be removed from the project.
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="630"/>
-        <source>Number of columns of the table containing the thumbnails.</source>
-        <translation>Nombre de colonne de la mosaïque de vignette sur la page d&apos;index.</translation>
+        <source>Height of the rows of thumbnails on the index page. The rows are lower on small screens.</source>
+        <translation>Hauteur des rangées de vignettes sur la page d&apos;index. Les rangées sont moins hautes sur les petits écrans.</translation>
     </message>
     <message>
         <source>Quality of a thumbnail.</source>
@@ -856,8 +856,23 @@ Some photos cannot be found. They will be removed from the project.
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="606"/>
-        <source>Columns</source>
-        <translation>Colonnes</translation>
+        <source>Size</source>
+        <translation>Taille</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="623"/>
+        <source>Small</source>
+        <translation>Petite</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="628"/>
+        <source>Medium</source>
+        <translation>Moyenne</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="633"/>
+        <source>Large</source>
+        <translation>Grande</translation>
     </message>
     <message>
         <source>Width</source>

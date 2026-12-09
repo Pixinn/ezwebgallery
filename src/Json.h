@@ -61,8 +61,11 @@ namespace JSON
             IValue(),
             QString( string ) {   }
         QString serialize( void ) const {
-            return QString("\"") + *this + QString("\"");
+            return QString("\"") + escape( *this ) + QString("\"");
         }
+    public:
+        static QString escape( const QString& );
+    protected:
 
         friend class Object;
         friend class Array;

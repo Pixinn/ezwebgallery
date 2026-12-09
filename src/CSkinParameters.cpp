@@ -550,32 +550,6 @@ QDomDocument CSkinParameters::toDomDocument( )
 
 
 /*******************************************************************
-* QSize mosaicDecoration( unsigned int nbCols )
-* ------------------------
-* Returns space used by the mosaic decoration on the index page
-*   ie: thumbBorders + thumbBoxBorders + MosaicBorders
-* Input: nb rows & cols of the mosaic
-********************************************************************/
-QSize CSkinParameters::mosaicDecoration( unsigned int nbCols )
-{    
-    QStringList selectors;
-    selectors << ".thumbBox";
-    CCssSelection thumbSpacing = m_styleSheet.selection( selectors );
-    thumbBoxBorderSize = thumbSpacing.property("border-width").remove("px").toInt();
-    selectors << "img";
-    CCssSelection thumbnail = m_styleSheet.selection( selectors );
-    thumbImgBorderSize = thumbnail.property("border-width").remove("px").toInt();
-    selectors.clear();
-    selectors << ".thumbsWrapper";
-    CCssSelection thumbsMosaic = m_styleSheet.selection( selectors );
-    int mosaicBorderSize = thumbsMosaic.property("border-width").remove("px").toInt();
-
-    return QSize( 2*nbCols*(thumbImgBorderSize + thumbBoxBorderSize) + 2*mosaicBorderSize,
-                  0 );
-}
-
-
-/*******************************************************************
 * QList<CCss> toCssList( )
 * ------------------------
 * Cr une liste de feuilles CSS  partir des paramtres

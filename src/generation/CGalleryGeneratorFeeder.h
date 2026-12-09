@@ -74,6 +74,7 @@ public:
 private:
    void computePhotoSizes( void );
    void computeThumbSizes( void );
+   static QString thumbSetName( int height );
    void optionnalBehaviors();
 
    CProjectParameters m_ProjectParams;
@@ -88,8 +89,9 @@ private:
    QSize m_ThumbGallerySize = QSize{ 0, 0 };
 
     //static const
-    static const int s_nbMosaicSizes = 8;
-    static const unsigned int s_thumbMosaicSizes[ s_nbMosaicSizes ];
+    static const int s_nbThumbHeights = 7;
+    static const int s_thumbHeights[ s_nbThumbHeights ];
+    static const int s_thumbMaxRatio = 4;   // A panorama's thumbnail is at most 4 times wider than high
 };
 
 #endif // CGALLERYGENERATORFEEDER_H

@@ -24,6 +24,7 @@
 #include <QImageReader>
 #include <QImage>
 #include <QQueue>
+#include <QRegularExpression>
 #include <QMetaType>
 #include <QMapIterator>
 #include <QMessageBox>
@@ -311,6 +312,14 @@ bool CGalleryGenerator::generateFileStructure( )
         emit abordGenerationSignal( );
         return false;
     }
+    //The square thumbnails of the former galleries, in res1 to res8, are not used anymore
+    QDir thumbsDir( outPath.absoluteFilePath( thumbsFilesPath ) );
+    const QRegularExpression formerThumbSet( "^res[0-9]+$" );
+    for( const QString& subDir : thumbsDir.entryList( QDir::Dirs | QDir::NoDotAndDotDot ) ) {
+        if( formerThumbSet.match( subDir ).hasMatch() ) {
+            QDir( thumbsDir.absoluteFilePath( subDir ) ).removeRecursively();
+        }
+    }
     for(int i = 1; i <= m_feeder.getPhotoSizes().size(); i++){
         if( !outPath.mkpath( photosFilesPath + QString::number(i) ) ){
             m_msgErrorList.append( PtrMessage(new CError(CError::error(CError::DirectoryCreation), photosFilesPath + QString::number(i))) );
@@ -478,7 +487,10 @@ bool CGalleryGenerator::generateJsFiles( )
 
     //////////// Configuration ///////////////
 
-    // --- JSON    
+    // --- JSON
+    // Version of the format, for the gallery's script
+    m_jsonRoot.addNumber( "version", 2 );
+
     // -- technical properties
     Object& jsonPhotos = m_jsonRoot.addObject( "photos" );
     Object& jsonPhotosProperties = jsonPhotos.addObject( "technical" );
@@ -523,25 +535,21 @@ bool CGalleryGenerator::generateJsFiles( )
     //---- JSON index
     Object& index = m_jsonRoot.addObject( "index" );
 
-    //-- Mosaic
-    Object& mosaic = index.addObject( "mosaic" );
-    //-- Technical
-    mosaic.addNumber( "first", 1 );
-    //-- Display
-    const unsigned int nbCols =  m_feeder.getProjectParams().m_thumbsConfig.nbColumns;
-    const QSize unavailableSpace = m_skinParameters.mosaicDecoration( nbCols );
-    mosaic.addNumber( "nbCols",  nbCols);
-    mosaic.addString( "defaultSet", QString(RESOLUTIONPATH) + ("1") );
-    Object& sizes = mosaic.addObject( "sizes" );
-    foreach( QSize size, m_feeder.getThumbSizes() ) {
-        sizes.addNumber( m_feeder.getThumbSizes().key(size), size.width() );
+    //-- Thumbnails, laid out in rows of a common height
+    Object& thumbnails = index.addObject( "thumbnails" );
+    //Target height of a row on a large screen, in CSS pixels. Lower on small screens.
+    thumbnails.addNumber( "rowHeight", m_feeder.getProjectParams().m_thumbsConfig.rowHeight() );
+    //Space between two thumbnails, and their border, in CSS pixels: from the skin
+    thumbnails.addNumber( "gap", m_skinParameters.thumbBoxBorderSize );
+    thumbnails.addNumber( "border", m_skinParameters.thumbImgBorderSize );
+    //The sets: bounding boxes, in which each thumbnail keeps its photo's aspect ratio
+    Object& thumbSets = thumbnails.addObject( "sets" );
+    const QMap<QString,QSize>& thumbSizes = m_feeder.getThumbSizes();
+    for( auto it = thumbSizes.cbegin(); it != thumbSizes.cend(); ++it ) {
+        Object& set = thumbSets.addObject( it.key() );
+        set.addNumber( "width", it.value().width() );
+        set.addNumber( "height", it.value().height() );
     }
-    Object& unavailable = mosaic.addObject( "unavailable" );
-    unavailable.addNumber( "horizontal", unavailableSpace.width() );
-    unavailable.addNumber( "vertical", unavailableSpace.height() );
-    Object& decorationMosaic = mosaic.addObject("decoration");
-    decorationMosaic.addNumber("borderBox", m_skinParameters.thumbBoxBorderSize);
-    decorationMosaic.addNumber("borderPhoto", m_skinParameters.thumbImgBorderSize);
 
     // Writing document to disk
     QDir jsonPath( m_feeder.getProjectParams().m_galleryConfig.outputDir );

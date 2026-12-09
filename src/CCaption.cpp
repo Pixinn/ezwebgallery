@@ -208,10 +208,9 @@ QString CCaption::render( int preview )
 {
     QString rendered = m_header.render( preview ) + m_body.render( preview ) + m_ending.render( preview );
 
-    //Il faut remplacer les caractères dangereux pour le html / javascript
-    //Mais pas si preview ;)
+    //Line breaks become html ones, but not in a preview.
+    //Quotes and backslashes are escaped when serialized to JSON.
     if( preview == CTaggedString::NOPREVIEW ) {
-        rendered.replace( QString("\""), QString("\\\"") );
         rendered.replace( QRegularExpression("[\\n\\r]{1,}"), QString("<br/>") );
     }
 

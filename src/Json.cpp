@@ -22,6 +22,37 @@ QString& IValue::indentate( QString &string ) const
 
 
 /*************************************
+* String::escape( const QString& )
+*
+* Escapes a string to be written between double quotes, in JSON as in javascript
+*************************************/
+QString String::escape( const QString& string )
+{
+    QString escaped;
+    escaped.reserve( string.size() );
+    for( const QChar c : string ) {
+        switch( c.unicode() ) {
+        case '"':    escaped += QStringLiteral("\\\""); break;
+        case '\\':   escaped += QStringLiteral("\\\\"); break;
+        case '\n':   escaped += QStringLiteral("\\n"); break;
+        case '\r':   escaped += QStringLiteral("\\r"); break;
+        case '\t':   escaped += QStringLiteral("\\t"); break;
+        case 0x2028: escaped += QStringLiteral("\\u2028"); break; // Line terminators in javascript strings
+        case 0x2029: escaped += QStringLiteral("\\u2029"); break;
+        default:
+            if( c.unicode() < 0x20 ) {
+                escaped += QStringLiteral("\\u%1").arg( c.unicode(), 4, 16, QChar('0') );
+            }
+            else {
+                escaped += c;
+            }
+        }
+    }
+    return escaped;
+}
+
+
+/*************************************
 * Boolean::serialize( void )
 *
 * serialize

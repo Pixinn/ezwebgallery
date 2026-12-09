@@ -59,10 +59,35 @@ bool t_galleryConf::operator!=(const t_galleryConf &source)
 //--- BIEN METTRE A JOURS LES operator== EN CAS DE MODIFICATION DE CES CHAMPS ---//
 bool t_thumbsConf::operator==(const t_thumbsConf& source)
 {
-    if(  nbColumns == source.nbColumns  )
+    if(  size == source.size  )
     { return true; }
     else{
         return false;
+    }
+}
+
+int t_thumbsConf::rowHeight( void ) const
+{
+    switch( size ) {
+    case SMALL: return 160;
+    case LARGE: return 300;
+    default:    return 220;
+    }
+}
+
+int t_thumbsConf::sizeFromColumns( int nbColumns )
+{
+    if( nbColumns >= 6 ) { return SMALL; }
+    if( nbColumns <= 3 ) { return LARGE; }
+    return MEDIUM;
+}
+
+int t_thumbsConf::columnsFromSize( int size )
+{
+    switch( size ) {
+    case SMALL: return 6;
+    case LARGE: return 3;
+    default:    return 4;
     }
 }
 bool t_thumbsConf::operator!=(const t_thumbsConf& source)
@@ -222,7 +247,6 @@ CSkinParameters* CProjectParameters::skin( ){
 
 void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
 {
-    t_thumbsConf oldThumbsConf = m_thumbsConfig;
     t_photosConf oldPhotosConf = m_photosConfig;
 
     //Remplissage structure Config Gallerie
@@ -239,7 +263,7 @@ void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
     m_galleryConfig.analytics.id = m_galleryConfig.analytics.enabled ? m_p_ui->lineEdit_GaTrackingId->text() : "";
 
     //Remplissage structure Config Vignettes
-    m_thumbsConfig.nbColumns = m_p_ui->spinBox_ThumbNbCol->value();
+    m_thumbsConfig.size = m_p_ui->comboBox_ThumbSize->currentIndex();
 
     //Remplissage structure Config Photos
     m_photosConfig.f_hiDpi = m_p_ui->checkBox_HiDPI->isChecked();
@@ -275,9 +299,7 @@ void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
     if( !( m_photosConfig == oldPhotosConf ) ){
         m_photosConfig.f_regeneration = true;
     }
-    if( !( m_thumbsConfig == oldThumbsConf ) ){
-        m_thumbsConfig.f_regeneration = true;
-    }
+    //The thumbnails' size is only a display setting: the same thumbnails are generated whatever it is.
 }
 
 /*************************
@@ -333,7 +355,14 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     m_galleryConfig.analytics.id = m_galleryConfig.analytics.enabled ? galleryConfElem.firstChildElement("analytics").firstChildElement("id").text() : "";
 
     //--- CONFIG THUMBS
-    m_thumbsConfig.nbColumns = thumbsConfElem.firstChildElement( "nbColumns" ).text().toInt();
+    //The projects saved before the thumbnails had a size only have a number of columns
+    QDomElement thumbSizeElem = thumbsConfElem.firstChildElement( "size" );
+    if( !thumbSizeElem.isNull() ) {
+        m_thumbsConfig.size = qBound( (int)t_thumbsConf::SMALL, thumbSizeElem.text().toInt(), (int)t_thumbsConf::LARGE );
+    }
+    else {
+        m_thumbsConfig.size = t_thumbsConf::sizeFromColumns( thumbsConfElem.firstChildElement( "nbColumns" ).text().toInt() );
+    }
 
     //--- CONFIG PHOTOS
     m_photosConfig.f_hiDpi = (bool)photosConfElem.firstChildElement( "hiDpi" ).text().toInt();
@@ -450,9 +479,13 @@ QDomDocument CProjectParameters::toDomDocument( /*CCaptionManagerr &captions*/ )
     //--- CONFIG THUMB
     QDomElement thumbsConfig  = document.createElement( "ThumbsConfig" );
     root.appendChild( thumbsConfig );
+    QDomElement thumbSize = document.createElement( "size" );
+    thumbsConfig.appendChild( thumbSize );
+    thumbSize.appendChild( document.createTextNode( QString::number(m_thumbsConfig.size) ) );
+    //For the former versions of EZWebGallery, which need a number of columns
     QDomElement nbColumns = document.createElement( "nbColumns" );
     thumbsConfig.appendChild( nbColumns );
-    nbColumns.appendChild( document.createTextNode(  QString::number(m_thumbsConfig.nbColumns)) );
+    nbColumns.appendChild( document.createTextNode(  QString::number(t_thumbsConf::columnsFromSize(m_thumbsConfig.size))) );
 
 
     //--- CONFIG PHOTO
@@ -550,7 +583,7 @@ void CProjectParameters::toUi( )
     m_p_ui->lineEdit_GaTrackingId->setText(m_galleryConfig.analytics.id);
 
     //Lecture structure Config Vignettes
-    m_p_ui->spinBox_ThumbNbCol->setValue( m_thumbsConfig.nbColumns );
+    m_p_ui->comboBox_ThumbSize->setCurrentIndex( m_thumbsConfig.size );
 
     //Lecture structure Config Photos
     m_p_ui->checkBox_HiDPI->setChecked( m_photosConfig.f_hiDpi );

@@ -113,7 +113,12 @@ public:
     bool operator==(const t_thumbsConf& ); //<- METTRE A JOUR SI ON AJOUTE DES CHAMPS !!
     bool operator!=(const t_thumbsConf& );
 
-    int nbColumns;
+    //Size of the thumbnails on the index page: the height of their rows
+    enum eSize { SMALL = 0, MEDIUM = 1, LARGE = 2 };
+    int size = MEDIUM;
+    int rowHeight( void ) const;        //Target height of a row on a large screen, in CSS pixels
+    static int sizeFromColumns( int nbColumns ); //The size matching the columns of the former galleries
+    static int columnsFromSize( int size );      //and back
     bool f_regeneration;
 }; //Configuration des vignettes
 

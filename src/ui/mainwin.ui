@@ -591,53 +591,50 @@
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout_10">
                <item>
-                <layout class="QFormLayout" name="form_ThumbNbCol">
+                <layout class="QFormLayout" name="form_ThumbSize">
                  <property name="fieldGrowthPolicy">
                   <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
                  </property>
                  <item row="0" column="0">
-                  <widget class="QLabel" name="label_ThumbNbCol">
+                  <widget class="QLabel" name="label_ThumbSize">
                    <property name="font">
                     <font>
                      <pointsize>8</pointsize>
                     </font>
                    </property>
                    <property name="text">
-                    <string>Columns</string>
+                    <string>Size</string>
                    </property>
                   </widget>
                  </item>
                  <item row="0" column="1">
-                  <widget class="QSpinBox" name="spinBox_ThumbNbCol">
-                   <property name="sizePolicy">
-                    <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                     <horstretch>0</horstretch>
-                     <verstretch>0</verstretch>
-                    </sizepolicy>
-                   </property>
-                   <property name="minimumSize">
-                    <size>
-                     <width>50</width>
-                     <height>0</height>
-                    </size>
-                   </property>
+                  <widget class="QComboBox" name="comboBox_ThumbSize">
                    <property name="font">
                     <font>
                      <pointsize>8</pointsize>
                     </font>
                    </property>
                    <property name="toolTip">
-                    <string>Number of columns of the table containing the thumbnails.</string>
+                    <string>Height of the rows of thumbnails on the index page. The rows are lower on small screens.</string>
                    </property>
-                   <property name="minimum">
+                   <property name="currentIndex">
                     <number>1</number>
                    </property>
-                   <property name="maximum">
-                    <number>32</number>
-                   </property>
-                   <property name="value">
-                    <number>4</number>
-                   </property>
+                   <item>
+                    <property name="text">
+                     <string>Small</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Medium</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Large</string>
+                    </property>
+                   </item>
                   </widget>
                  </item>
                 </layout>
@@ -2578,7 +2575,7 @@ Use it if photos were added or removed.</string>
   <tabstop>lineEdit_GaTrackingId</tabstop>
   <tabstop>pushButton_OpenSkin</tabstop>
   <tabstop>pushButton_DesignSkin</tabstop>
-  <tabstop>spinBox_ThumbNbCol</tabstop>
+  <tabstop>comboBox_ThumbSize</tabstop>
   <tabstop>checkBox_HiDPI</tabstop>
   <tabstop>checkBox_ManualConf</tabstop>
   <tabstop>comboBox_ImageQualityStrategy</tabstop>

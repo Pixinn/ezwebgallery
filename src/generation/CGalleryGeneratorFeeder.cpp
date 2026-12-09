@@ -20,14 +20,12 @@
 #include "CGalleryGeneratorFeeder.h"
 #include "CDirChecker.h"
 
-#include <algorithm>
-#include <functional>
 
 
-//Thubnail mosaic targeted sizes.
-//Only width are currently in use
-const unsigned int CGalleryGeneratorFeeder::s_thumbMosaicSizes[ s_nbMosaicSizes ] = {
-    580, 670, 750, 900, 1100, 1250, 1440, 1700
+//Heights of the thumbnail sets, in pixels. The index lays the thumbnails out in rows of a
+//common height: the browser picks the smallest set at least as high as a row, in device pixels.
+const int CGalleryGeneratorFeeder::s_thumbHeights[ s_nbThumbHeights ] = {
+    120, 180, 240, 320, 420, 560, 720
 };
 
 
@@ -72,14 +70,9 @@ bool CGalleryGeneratorFeeder::isOutFolderUpToDate( void ) const
     foreach( CPhotoProperties prop, m_PhotoProperties ) {
         photosNames << prop.encodedFilename();
     }
-    QStringList photoSubDirs;
-    for( int i = 1; i <= m_ProjectParams.m_photosConfig.nbIntermediateResolutions; i++ ) {
-        photoSubDirs << ( RESOLUTIONPATH + QString::number(i) );
-    }
-    QStringList thumbSubDirs;
-    for( int i = 1; i <= s_nbMosaicSizes; i++ ) {
-        thumbSubDirs << ( RESOLUTIONPATH + QString::number(i) );
-    }
+    //Every set to be generated, the HiDPI one included
+    const QStringList photoSubDirs = m_PhotoSizes.keys();
+    const QStringList thumbSubDirs = m_ThumbSizes.keys();
     QDir photosDir( m_ProjectParams.m_galleryConfig.outputDir );
     CDirChecker photoCheck( photosDir.absoluteFilePath( PHOTOSPATH ) );
     QDir thumbsDir( m_ProjectParams.m_galleryConfig.outputDir );
@@ -136,21 +129,24 @@ void CGalleryGeneratorFeeder::computePhotoSizes( void )
 ***************************************/
 void CGalleryGeneratorFeeder::computeThumbSizes( void )
 {
-  QList<int> sizeList; //in this "size" list width = height
-  unsigned int nbCols =  m_ProjectParams.m_thumbsConfig.nbColumns;
-  QSize unavailableSpace = m_SkinParams.mosaicDecoration( nbCols );
-  //Iterating on the mosaic size constraints
-  for( int i = 0; i < s_nbMosaicSizes; i++ ) {
-      sizeList << ( s_thumbMosaicSizes[i] - unavailableSpace.width() ) / nbCols;
-  }
-  //Downward sorting sizes
-  std::sort( sizeList.begin(), sizeList.end(), std::greater<int>() );
-  //returning sizes
-  int n = 1;  //folder appendix
-  foreach( int size, sizeList ) {
-      m_ThumbSizes.insert( QString(RESOLUTIONPATH) + QString::number(n++), QSize( size, size ) );
-  }
+    //A set is a bounding box: as high as the set's height, and wide enough for all but panoramas.
+    //Its folder is named after its height ("h240"): the square thumbnails of the former galleries,
+    //in "res1" to "res8", are not taken for up to date.
+    for( int i = 0; i < s_nbThumbHeights; i++ ) {
+        const int height = s_thumbHeights[i];
+        m_ThumbSizes.insert( thumbSetName( height ), QSize( s_thumbMaxRatio * height, height ) );
+    }
+}
 
+
+/**************************************
+* thumbSetName( int )
+*
+* The name of a thumbnail set: its folder, and its key in parameters.json
+***************************************/
+QString CGalleryGeneratorFeeder::thumbSetName( int height )
+{
+    return QString( "h%1" ).arg( height, 3, 10, QChar('0') ); //3 digits: the names sort as the heights
 }
 
 
