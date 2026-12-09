@@ -38,10 +38,12 @@ class CViewer
         this.placeholderSet = CViewer.placeholderSet( p_properties.index.thumbnails.sets );
         this.carousel = new CCarousel( this.viewport, this.photos.length, this );
         this.gesture = new CGesture( this.viewport, this );
+        this.zoom = new CZoomPan( this.viewport );
+        this.zoom.settledEvent.subscribe( ( scale ) => this.onZoomed( scale ) );
 
         this.isOpen = false;
         this.direction = 1;             // Of the last move: 1 forward, -1 backward
-        this.dragAxis = null;           // x: carousel, y: closing, null: none
+        this.dragAxis = null;           // x: carousel, y: closing, pan: zoomed photo, null: not known yet
         this.decoration = 0;            // Frame padding and photo border, around the image
         this.wheel = { total: 0, locked: false, timer: null };
 
@@ -50,6 +52,7 @@ class CViewer
         this.peekIndexEvent = new CEvent();     // While closing by a swipe down, the index shows through: true / false
 
         this.carousel.changedEvent.subscribe( ( id ) => this.onChanged( id ) );
+        this.carousel.settledEvent.subscribe( () => this.onSettled() );
         this.url.indexRequestedEvent.subscribe( () => this.onClosed() );
         this.url.photoRequestedEvent.subscribe( ( id ) => this.open( id ) );
 
@@ -236,6 +239,7 @@ class CViewer
             return;
         }
         this.measure();
+        this.zoom.reset( 0 );
         this.carousel.layout();
         this.carousel.setOffset( 0, 0 );
         for( const slide of this.carousel.slides ) {
@@ -262,6 +266,24 @@ class CViewer
         const caption = this.photos[ p_id - 1 ].caption;
         this.caption.innerHTML = caption;
         this.caption.hidden = ( caption === "" );
+    }
+
+
+    // The carousel is at rest: the photos which left the screen are not zoomed anymore
+    onSettled()
+    {
+        const current = this.carousel.currentSlide.querySelector( ".zoomWrapper" );
+        if( this.zoom.wrapper !== current ) {
+            this.zoom.reset( 0 );
+            this.zoom.wrapper = null;
+        }
+        for( const slide of this.carousel.slides ) {
+            const wrapper = slide.querySelector( ".zoomWrapper" );
+            if( wrapper && wrapper !== current ) {
+                wrapper.style.transition = "none";
+                wrapper.style.transform = "";
+            }
+        }
     }
 
 
@@ -316,7 +338,25 @@ class CViewer
                 this.goTo( this.photos.length );
                 break;
             case "Escape":
-                this.close();
+                // Zoomed: back to the whole photo first
+                if( this.zoom.zoomed ) {
+                    this.zoom.reset( CZoomPan.DURATION );
+                }
+                else {
+                    this.close();
+                }
+                break;
+            case "+":
+            case "=":
+                this.attachZoom();
+                this.zoom.zoomBy( 1.5 );
+                break;
+            case "-":
+                this.attachZoom();
+                this.zoom.zoomBy( 1 / 1.5 );
+                break;
+            case "0":
+                this.zoom.reset( CZoomPan.DURATION );
                 break;
             default:
                 return;
@@ -324,13 +364,20 @@ class CViewer
         p_event.preventDefault();
     }
 
-    // A wheel or a trackpad changes the photo: once per gesture
+    // With Ctrl, or a trackpad's pinch: zoom. On a zoomed photo: moves it.
+    // Otherwise, a wheel or a trackpad changes the photo: once per gesture.
     onWheel( p_event )
     {
+        p_event.preventDefault();
         if( p_event.ctrlKey ) {
+            this.attachZoom();
+            this.zoom.zoomTo( this.zoom.scale * Math.exp( -p_event.deltaY * 0.01 ), p_event.clientX, p_event.clientY, 0 );
             return;
         }
-        p_event.preventDefault();
+        if( this.zoom.zoomed ) {
+            this.zoom.panBy( p_event.deltaX, p_event.deltaY );
+            return;
+        }
         const wheel = this.wheel;
         clearTimeout( wheel.timer );
         wheel.timer = setTimeout( () => { wheel.locked = false; wheel.total = 0; }, 250 );
@@ -347,14 +394,77 @@ class CViewer
 
     //////////////////////////////// GESTURES ////////////////////////////////
 
+    // The zoom applies to the current photo
+    attachZoom()
+    {
+        const slide = this.carousel.currentSlide;
+        const wrapper = slide.querySelector( ".zoomWrapper" );
+        if( wrapper ) {
+            const id = parseInt( slide.dataset.id, 10 );
+            const displayed = slide.querySelector( "img.mainPhoto" ).offsetWidth || 1;
+            // Up to twice the size of the largest file, in device pixels
+            this.zoom.attach( wrapper, 2 * this.largestSize( id ).width / ( displayed * ( window.devicePixelRatio || 1 ) ) );
+        }
+    }
+
+    // A zoom ended: a larger file is loaded if the displayed one is not detailed enough
+    onZoomed( p_scale )
+    {
+        const slide = this.carousel.currentSlide;
+        const id = parseInt( slide.dataset.id, 10 );
+        if( !id || p_scale <= 1.01 ) {
+            return;
+        }
+        const needed = slide.querySelector( "img.mainPhoto" ).offsetWidth * p_scale * ( window.devicePixelRatio || 1 );
+        const photo = this.photos[ id - 1 ];
+        const sets = Object.entries( photo.sizes ).sort( ( a, b ) => a[ 1 ].width - b[ 1 ].width );
+        const [ set, size ] = sets.find( ( [ , size ] ) => size.width >= needed ) || sets[ sets.length - 1 ];
+        this.loadPhoto( slide, id, { id: id, set: set, url: Defines.IMAGES_PATH + "/" + set + "/" + photo.filename, width: size.width } );
+    }
+
+    doubleTap( p_x, p_y )
+    {
+        this.attachZoom();
+        this.zoom.toggle( p_x, p_y );
+    }
+
+    pinchStart( p_cx, p_cy )
+    {
+        this.attachZoom();
+        this.zoom.pinchStart( p_cx, p_cy );
+    }
+
+    pinch( p_scale, p_cx, p_cy )
+    {
+        this.zoom.pinch( p_scale, p_cx, p_cy );
+    }
+
+    pinchEnd()
+    {
+        this.zoom.pinchEnd();
+    }
+
     dragStart()
     {
+        this.attachZoom();
         this.dragAxis = null;
+        if( this.zoom.zoomed ) {
+            this.dragAxis = "pan";
+            this.zoom.panStart();
+        }
         return true;
     }
 
     drag( p_dx, p_dy )
     {
+        if( this.dragAxis === "pan" ) {
+            // Past the photo's edge, the carousel moves
+            const overflow = this.zoom.pan( p_dx, p_dy );
+            if( overflow !== 0 || this.carousel.offset !== 0 ) {
+                this.carousel.drag( overflow );
+            }
+            return;
+        }
         if( this.dragAxis === null ) {
             // Horizontal: another photo. Down: closing.
             this.dragAxis = ( Math.abs( p_dx ) >= Math.abs( p_dy ) || p_dy < 0 ) ? "x" : "y";
@@ -372,7 +482,17 @@ class CViewer
 
     dragEnd( p_dx, p_dy, p_vx, p_vy )
     {
-        if( this.dragAxis === "x" ) {
+        if( this.dragAxis === "pan" ) {
+            if( this.carousel.offset !== 0 ) {
+                this.zoom.panEnd( 0, 0 );
+                this.direction = this.carousel.offset < 0 ? 1 : -1;
+                this.carousel.release( p_vx );
+            }
+            else {
+                this.zoom.panEnd( p_vx, p_vy );
+            }
+        }
+        else if( this.dragAxis === "x" ) {
             this.direction = p_dx < 0 ? 1 : -1;
             this.carousel.release( p_vx );
         }

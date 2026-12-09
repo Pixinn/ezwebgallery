@@ -140,3 +140,8 @@ div.photoCaption {
     -webkit-user-select: text;
     transition: opacity var(--ezwg-transition);
 }
+
+/* A zoomed photo is moved by dragging it */
+#photoViewport.zoomed {
+    cursor: move;
+}
