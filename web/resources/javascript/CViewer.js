@@ -40,6 +40,8 @@ class CViewer
         this.gesture = new CGesture( this.viewport, this );
         this.zoom = new CZoomPan( this.viewport );
         this.zoom.settledEvent.subscribe( ( scale ) => this.onZoomed( scale ) );
+        this.chrome = new CChrome( p_$screen, this.photos.length, this.photos.some( ( photo ) => photo.caption !== "" ) );
+        this.viewport.tabIndex = -1;    // Receives the focus: the keyboard acts on the viewer
 
         this.isOpen = false;
         this.direction = 1;             // Of the last move: 1 forward, -1 backward
@@ -87,6 +89,9 @@ class CViewer
             this.openedEvent.fire( p_id );   // The screen is displayed: its size is known
             this.measure();
             this.carousel.show( p_id );
+            this.viewport.focus( { preventScroll: true } );
+            // With a mouse, the controls disappear after a while; with a finger, a tap hides them
+            this.chrome.show( window.matchMedia( "(hover: hover)" ).matches );
         }
         else if( p_id !== this.current ) {
             this.carousel.show( p_id );
@@ -261,6 +266,7 @@ class CViewer
             this.url.onChanged( p_id );
         }
         this.loader.update( p_id, this.direction );
+        this.chrome.setCounter( p_id );
         this.$previous.toggleClass( "navHidden", p_id <= 1 );
         this.$next.toggleClass( "navHidden", p_id >= this.photos.length );
         const caption = this.photos[ p_id - 1 ].caption;
@@ -321,6 +327,10 @@ class CViewer
         if( !this.isOpen || p_event.ctrlKey || p_event.altKey || p_event.metaKey ) {
             return;
         }
+        // Space and Enter belong to the focused button
+        if( ( p_event.key === " " || p_event.key === "Enter" ) && p_event.target.closest( "button, a, [role=button]" ) ) {
+            return;
+        }
         switch( p_event.key ) {
             case "ArrowRight":
             case "PageDown":
@@ -357,6 +367,10 @@ class CViewer
                 break;
             case "0":
                 this.zoom.reset( CZoomPan.DURATION );
+                break;
+            case "c":
+            case "C":
+                this.chrome.toggleCaption();
                 break;
             default:
                 return;
@@ -420,6 +434,14 @@ class CViewer
         const sets = Object.entries( photo.sizes ).sort( ( a, b ) => a[ 1 ].width - b[ 1 ].width );
         const [ set, size ] = sets.find( ( [ , size ] ) => size.width >= needed ) || sets[ sets.length - 1 ];
         this.loadPhoto( slide, id, { id: id, set: set, url: Defines.IMAGES_PATH + "/" + set + "/" + photo.filename, width: size.width } );
+    }
+
+    // A tap with a finger shows or hides the controls. A click does nothing.
+    tap( p_x, p_y, p_pointerType )
+    {
+        if( p_pointerType !== "mouse" ) {
+            this.chrome.toggle();
+        }
     }
 
     doubleTap( p_x, p_y )

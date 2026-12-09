@@ -25,17 +25,22 @@ class CUrl
     {
         this.nbPhotos = p_nbPhotos;
         this.pushed = false;    // The viewer's entry is in the history, after the index's
+        this.foreign = false;   // The viewer's entry was not created by it: a #PhotoN typed in the address bar
         this.photoRequestedEvent = new CEvent();   // Back or Forward to a photo: its id
         this.indexRequestedEvent = new CEvent();   // Back to the index
 
         window.addEventListener( "popstate", ( event ) => {
-            const id = ( event.state && event.state.photo ) || this.idFromHash();
+            const own = event.state && event.state.photo;
+            const id = own || this.idFromHash();
             if( id !== null ) {
-                this.pushed = true;
+                // Only the viewer's own entries are known to follow the index's
+                this.pushed = !!own;
+                this.foreign = !own;
                 this.photoRequestedEvent.fire( id );
             }
             else {
                 this.pushed = false;
+                this.foreign = false;
                 this.indexRequestedEvent.fire();
             }
         } );
@@ -67,7 +72,7 @@ class CUrl
 
     onOpened( p_id )
     {
-        if( this.pushed ) {
+        if( this.pushed || this.foreign ) {
             this.onChanged( p_id );
         }
         else {
@@ -89,6 +94,7 @@ class CUrl
             history.back();
             return true;
         }
+        this.foreign = false;
         history.replaceState( null, "", this.indexUrl() );
         return false;
     }

@@ -48,7 +48,31 @@ class CToolbar
         $( ".toolbar [role=button]" ).on( "keydown", ( event ) => {
             if( event.key === "Enter" || event.key === " " ) {
                 event.preventDefault();
+                event.stopPropagation();
                 $( event.currentTarget ).trigger( "click" );
+            }
+        } );
+
+        // F: fullscreen, on both screens
+        if( p_buttons.fullscreen && this.fullscreen.isAvailable() ) {
+            document.addEventListener( "keydown", ( event ) => {
+                if( ( event.key === "f" || event.key === "F" ) && !event.ctrlKey && !event.altKey && !event.metaKey ) {
+                    this.fullscreen.toggle();
+                }
+            } );
+        }
+
+        CToolbar.contrast();
+    }
+
+    // The buttons drawn by the script (counter, caption...) are white on a dark toolbar, black on a light one
+    static contrast()
+    {
+        $( ".toolbar" ).each( ( index, toolbar ) => {
+            const rgb = /rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec( getComputedStyle( toolbar ).backgroundColor );
+            if( rgb ) {
+                const luma = 0.299 * rgb[ 1 ] + 0.587 * rgb[ 2 ] + 0.114 * rgb[ 3 ];
+                toolbar.style.color = luma > 128 ? "#000000" : "#ffffff";
             }
         } );
     }

@@ -145,3 +145,79 @@ div.photoCaption {
 #photoViewport.zoomed {
     cursor: move;
 }
+
+
+/*********** CONTROLS SHOWN ON DEMAND ****************/
+/* Hidden after a while without moving the mouse, or by a tap */
+#screenPhoto .toolbar {
+    transition: opacity var(--ezwg-transition), transform var(--ezwg-transition);
+}
+
+#screenPhoto.chromeHidden .toolbar {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+#screenPhoto.chromeHidden .navButton {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#screenPhoto.chromeHidden #photoViewport {
+    cursor: none;
+}
+
+/* The caption has its own switch */
+#screenPhoto.captionHidden div.photoCaption {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--ezwg-transition), visibility 0s linear 300ms;
+}
+
+/* On touch screens, the arrows give way to the swipe */
+@media (pointer: coarse) {
+    .navButton {
+        display: none;
+    }
+}
+
+/* The counter and the caption's switch, drawn with the toolbar's colour */
+.toolbar .toolbarCounter {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5em;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95em;
+    white-space: nowrap;
+}
+
+.toolbar .button_caption {
+    display: block;
+    height: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 4px;
+    border: 2px solid currentColor;
+    border-radius: 8px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+.toolbar .button_caption svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.toolbar .button_caption[aria-pressed="false"] {
+    opacity: 0.45;
+}
+
+.toolbar .button_caption:focus-visible,
+.toolbar [role=button]:focus-visible {
+    outline: 2px solid var(--ezwg-focus-color);
+    outline-offset: 2px;
+}

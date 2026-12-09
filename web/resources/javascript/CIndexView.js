@@ -283,6 +283,8 @@ class CIndexView
             tile.classList.remove( "highlight" );
             void tile.offsetWidth;  // Restarts the animation
             tile.classList.add( "highlight" );
+            // The keyboard goes on from there
+            tile.focus( { preventScroll: true } );
         }
     }
 
