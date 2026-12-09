@@ -103,7 +103,6 @@ private:
     const static QString FULLSCREEN_BUTTON;
 
     QString m_toolbarJs;
-    QString m_fullscreenButtonJs;
     t_Buttons m_buttons;
 };
 

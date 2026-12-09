@@ -78,7 +78,6 @@ QString CToolbarStyleLight::getHtml( void ) const
     html += "<li><img src=\"resources/images/toolbar_icon_black_browse.png\" class=\"button_browse\"></li>";
     html += "<li><img src=\"resources/images/toolbar_icon_black_fullscreen.png\" class=\"button_screen display_optional\" ></li>\n";
     html += "<li><a href=\"http://www.ezwebgallery.org/\"><img src=\"resources/images/toolbar_icon_browse_ezwebgallery.png\" class=\"button_ezwebgallery\"></a></li>";
-    html += "<!--<li><img src=\"resources/images/toolbar_icon_black_caption.png\"></li>\n";
 
     return html;
 }
@@ -107,27 +106,13 @@ CToolbarBehavior::CToolbarBehavior(  const t_Buttons& buttons ) :
     QTextStream jsTextStream( &jsFile );
     jsTextStream.setEncoding(QStringConverter::Utf8);
     m_toolbarJs = jsTextStream.readAll();
-
-    QFile fullscreenButtonJsFile(":/web/FullscreenButton.js");
-    fullscreenButtonJsFile.open(QIODevice::Text | QIODevice::ReadOnly);
-    QTextStream fullscreenButtonJsTextStream(&fullscreenButtonJsFile);
-    fullscreenButtonJsTextStream.setEncoding(QStringConverter::Utf8);
-    m_fullscreenButtonJs = fullscreenButtonJsTextStream.readAll();
 }
 
 
-    
+// Toolbar.js only declares which optional buttons are enabled: the gallery's script does the rest.
 QString CToolbarBehavior::getJavascript( void ) const
 {
     QString javascript( m_toolbarJs );
-
-    // FULLSCREEN
-    if (m_buttons.fullscreen) {
-        javascript.replace(FULLSCREEN_BUTTON, m_fullscreenButtonJs);
-    }
-    else {
-        javascript.remove(FULLSCREEN_BUTTON);
-    }
-
+    javascript.replace( FULLSCREEN_BUTTON, m_buttons.fullscreen ? QString("true") : QString("false") );
     return javascript;
 }

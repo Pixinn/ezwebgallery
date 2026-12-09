@@ -103,7 +103,7 @@ public:
     int nbPhotosToPrefetch;
     int prefetchCacheSize;     
     bool f_rightClickEnabled;    
-    bool f_buttonFullscreen;
+    bool f_buttonFullscreen = true;
 
     bool f_regeneration;
 }; //Configuration gnrale de la gallerie

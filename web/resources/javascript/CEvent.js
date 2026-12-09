@@ -1,4 +1,4 @@
-/* 
+/*
  *  EZWebGallery:
  *  Copyright (C) 2013 Christophe Meneboeuf <xtof@ezwebgallery.org>
  *
@@ -16,33 +16,35 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-function CEvent( )
+// A minimal observer: the modules talk to each other through events, not direct calls.
+// Each subscriber is called with the payload given to fire().
+class CEvent
 {
-    this.subscribers = new Array();
-    
-    CEvent.prototype.subscribe = function( subscriber )
+    constructor()
     {
-        if( (subscriber != undefined) && (this.subscribers.indexOf( subscriber ) == -1)  ) {
+        this.subscribers = [];
+    }
+
+    subscribe( subscriber )
+    {
+        if( typeof subscriber === "function" && !this.subscribers.includes( subscriber ) ) {
             this.subscribers.push( subscriber );
         }
-    };
-    
-    CEvent.prototype.unsubscribe = function( subscriber )
+    }
+
+    unsubscribe( subscriber )
     {
-        for(var i in this.subscribers) {
-            if( this.subscribers[i] == subscriber) {
-                this.subscribers.splice(i,1);
-                break;
-             }
+        const index = this.subscribers.indexOf( subscriber );
+        if( index !== -1 ) {
+            this.subscribers.splice( index, 1 );
         }
     }
-    
-    CEvent.prototype.fire = function( evt )
-    {   //call each subscibed functions
-        for( var i = 0; i < this.subscribers.length; i++ ) {
-             //about call(): http://odetocode.com/blogs/scott/archive/2007/07/05/function-apply-and-function-call-in-javascript.aspx
-            this.subscribers[i].call( evt );
+
+    fire( payload )
+    {
+        // A copy: a subscriber may unsubscribe while being called
+        for( const subscriber of this.subscribers.slice() ) {
+            subscriber( payload );
         }
     }
-    
 }

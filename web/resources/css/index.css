@@ -1,4 +1,4 @@
-/* 
+/*
  *  EZWebGallery:
  *  Copyright (C) 2011 The EZWebGallery Dev Team <dev@ezwebgallery.org>
  *
@@ -16,63 +16,32 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#screenProgress {
-        z-index:10; /* In the foreground when starting */
-}
-
-
-
-div#indexTitle{
-	font-variant: small-caps;
-    margin : 0.4em 0.5em 0 0.5em;
-    padding: 0.1em 0 0.2em 0;
-	background: transparent;
-}
- 
-	
-/* Onglets */
-ul.indexNavigation {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-	text-align:left;
-}
-ul.indexNavigation li {
-  	display: inline;
-	-moz-border-radius: 2px 2px 0px 0px; /* MODIFIABLE ??*/
-	margin: 0px 2px 0px 0px;
-	padding: 0.15em 6px 0px 6px;
-}
-
-
+/* The index screen scrolls vertically. Its background, set by skin.css, stays in place. */
 #screenIndex {
-    display:block;
-    /*overflow:auto;*/
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Mosaic */
+/* Below the toolbar, it takes the whole width */
 #mosaic {
-    display: block;
-    margin: 2em auto 2em auto;
-    border-radius: 40px 40px 5px 5px; 
-    -moz-border-radius: 40px 40px 5px 5px; 
-    -webkit-border-radius: 40px 40px 5px 5px; 
-    border: 0px solid #800000;
+    position: relative;
+    margin: calc(var(--ezwg-toolbar-height) + env(safe-area-inset-top, 0px)) 0 0 0;
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    min-height: calc(100% - var(--ezwg-toolbar-height));
+    border-style: solid;
+    border-width: 0;
 }
-		
-	
-/* Un containeur de vignette */
-.thumbBox { 
-		float:left; /* Nécessaire pour que les div se placent les uns à coté des autres */
-		border:solid;
-		background:transparent;
-         box-sizing: border-box
+
+div#indexTitle {
+    font-variant: small-caps;
+    margin: 0;
+    padding: 0.4em 0.5em 0.3em 0.5em;
+    background: transparent;
 }
-	
-/* Une vignette */
-.thumbBox img {
-    border:solid;
-		position:relative;
-		cursor:pointer;	
-         box-sizing: border-box
+
+/* The thumbnails' container: its height and the tiles' positions are computed by the script */
+#thumbnails {
+    position: relative;
+    width: 100%;
 }

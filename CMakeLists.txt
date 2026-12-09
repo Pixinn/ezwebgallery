@@ -153,10 +153,12 @@ endif()
 # The gallery's scripts are concatenated and minified with Google's Closure Compiler, as
 # scripts/compress_javascript.bat used to do.
 
-find_package(Java COMPONENTS Runtime)
+find_package(Java 11 COMPONENTS Runtime)
 if(NOT Java_JAVA_EXECUTABLE)
-    message(FATAL_ERROR "Java is required to minify the gallery's javascript (tools/closure)")
+    message(FATAL_ERROR "Java 11 or later is required to minify the gallery's javascript (tools/closure)")
 endif()
+# The newest release that runs on Java 11: the later ones require Java 21.
+set(EZWG_CLOSURE_JAR "${CMAKE_CURRENT_SOURCE_DIR}/tools/closure/closure-compiler-v20240317.jar")
 
 set(EZWG_JS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/web/resources/javascript")
 file(GLOB EZWG_JS_SOURCES CONFIGURE_DEPENDS "${EZWG_JS_DIR}/C*.js")
@@ -171,11 +173,13 @@ endforeach()
 add_custom_command(
     OUTPUT ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
     COMMAND ${CMAKE_COMMAND} -E make_directory ${EZWG_MINJS_DIR}
-    COMMAND ${Java_JAVA_EXECUTABLE} -jar ${CMAKE_CURRENT_SOURCE_DIR}/tools/closure/closure-compiler-v20181210.jar
+    COMMAND ${Java_JAVA_EXECUTABLE} -jar ${EZWG_CLOSURE_JAR}
+            # The gallery targets current browsers: ES2017 in and out, nothing is transpiled
+            --language_in=ECMASCRIPT_2017 --language_out=ECMASCRIPT_2017
             ${closure_js_args}
             --create_source_map ${EZWG_MINJS_DIR}/ezwg-min.js.map --source_map_format=V3
             --js_output_file ${EZWG_MINJS_DIR}/ezwg-min.js
-    DEPENDS ${EZWG_JS_SOURCES}
+    DEPENDS ${EZWG_JS_SOURCES} ${EZWG_CLOSURE_JAR}
     COMMENT "Minifying the gallery's javascript"
     VERBATIM)
 add_custom_target(ezwg_minjs DEPENDS ${EZWG_MINJS_DIR}/ezwg-min.js)
@@ -237,7 +241,8 @@ else()
     set(share_dir ${CMAKE_INSTALL_DATADIR}/ezwebgallery)
     install(TARGETS EZWebGallery RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
     install(DIRECTORY web/ DESTINATION ${share_dir}/data
-        REGEX "/resources/javascript/[^/]+\\.js$" EXCLUDE)
+        REGEX "/resources/javascript/[^/]+\\.js$" EXCLUDE
+        PATTERN ".DS_Store" EXCLUDE PATTERN "*.bak" EXCLUDE)
     install(FILES ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
         DESTINATION ${share_dir}/data/resources/javascript)
     install(DIRECTORY skins/ DESTINATION ${share_dir}/skins PATTERN "Thumbs.db" EXCLUDE)

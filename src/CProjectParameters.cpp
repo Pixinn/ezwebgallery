@@ -310,6 +310,9 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     m_galleryConfig.nbPhotosToPrefetch = galleryConfElem.firstChildElement( "nbPhotosToPrefetch" ).text().toInt();
     m_galleryConfig.prefetchCacheSize = galleryConfElem.firstChildElement( "prefetchCacheSize" ).text().toInt();
     m_galleryConfig.f_rightClickEnabled = galleryConfElem.firstChildElement( "rightClickEnabled" ).text().toInt();
+    // Absent from the projects saved before it was: the button was always displayed then
+    QDomElement buttonFullscreenElem = galleryConfElem.firstChildElement( "buttonFullscreen" );
+    m_galleryConfig.f_buttonFullscreen = buttonFullscreenElem.isNull() ? true : (bool)buttonFullscreenElem.text().toInt();
     QString inputFolder =  galleryConfElem.firstChildElement( "inputFolder" ).text();
     if( m_feeder.setDirectory( inputFolder ) ) {
         m_galleryConfig.inputDir = inputFolder;
@@ -414,6 +417,9 @@ QDomDocument CProjectParameters::toDomDocument( /*CCaptionManagerr &captions*/ )
     QDomElement rightClickEnabled = document.createElement( "rightClickEnabled" );
     galleryConfig.appendChild( rightClickEnabled );
     rightClickEnabled.appendChild( document.createTextNode( QString::number(m_galleryConfig.f_rightClickEnabled) ) );
+    QDomElement buttonFullscreen = document.createElement( "buttonFullscreen" );
+    galleryConfig.appendChild( buttonFullscreen );
+    buttonFullscreen.appendChild( document.createTextNode( QString::number(m_galleryConfig.f_buttonFullscreen) ) );
     QDomElement inputFolder = document.createElement( "inputFolder" );
     galleryConfig.appendChild( inputFolder );
     inputFolder.appendChild( document.createTextNode( m_feeder.getDirectoryPath() ) );

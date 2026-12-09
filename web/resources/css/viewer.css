@@ -1,0 +1,66 @@
+/*
+ *  EZWebGallery:
+ *  Copyright (C) 2011 The EZWebGallery Dev Team <dev@ezwebgallery.org>
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+/* The photo viewer. The gestures are handled by the script, not by the browser. */
+#screenPhoto {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+#photoViewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Previous and next arrows: the skin's button images, over the photo */
+.navButton {
+    position: absolute;
+    top: 50%;
+    z-index: 100;
+    width: clamp(40px, 6vw, 80px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: opacity var(--ezwg-transition);
+}
+
+.navButton img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.7;
+}
+
+.navButton:hover img,
+.navButton:focus-visible img {
+    opacity: 1;
+}
+
+.navPrevious {
+    left: calc(0.5em + env(safe-area-inset-left, 0px));
+}
+
+.navNext {
+    right: calc(0.5em + env(safe-area-inset-right, 0px));
+}

@@ -9,10 +9,15 @@ foreach(var SOURCE_DIR MINJS_DIR DEST)
     endif()
 endforeach()
 
+# Restaged from scratch: a file removed from web/ must not linger in the build tree, from where
+# it would be copied into every generated gallery.
+file(REMOVE_RECURSE "${DEST}/data")
+
 # The web files, except the gallery's own scripts (resources/javascript/*.js): only their
 # minified concatenation, ezwg-min.js, is shipped.
 file(COPY "${SOURCE_DIR}/web/" DESTINATION "${DEST}/data"
-     REGEX "/resources/javascript/[^/]+\\.js$" EXCLUDE)
+     REGEX "/resources/javascript/[^/]+\\.js$" EXCLUDE
+     PATTERN ".DS_Store" EXCLUDE PATTERN "*.bak" EXCLUDE)
 file(COPY "${MINJS_DIR}/ezwg-min.js" "${MINJS_DIR}/ezwg-min.js.map"
      DESTINATION "${DEST}/data/resources/javascript")
 

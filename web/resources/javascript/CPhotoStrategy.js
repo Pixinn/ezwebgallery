@@ -1,6 +1,6 @@
 /*
  *  EZWebGallery:
- *  Copyright (C) 2013 Christophe Meneboeuf <xtof@ezwebgallery.org>
+ *  Copyright (C) 2011 The EZWebGallery Dev Team <dev@ezwebgallery.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,126 +16,78 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-//This class will compute the image to fetch according to two possible strategies:
-// 0 - Get the biggest image fitting in the available space
-// 1 - Get the image just larger than the available space
-
-
-function CPhotoStrategy( p_properties )
+// Chooses which resolution of a photo to fetch, according to photos.technical.qualityStrategy:
+// 0 - "Optimize screen usage": the smallest image at least as large as the available space
+// 1 - "Optimize quality": the largest image fitting in the available space, never scaled up
+class CPhotoStrategy
 {
-    var that = this;
-    this.properties = p_properties;
-        
-    this.getDppx = function( )
+    static get SCREEN_USAGE() { return 0; }
+    static get QUALITY()      { return 1; }
+
+    constructor( p_properties )
     {
-        var dppx = 1;
-        if( !( navigator.userAgent.match(/(Phone)|(Mobile)/i) && !navigator.userAgent.match(/(iPad)|(iPod)/i)) ) {
-            dppx = window.devicePixelRatio || Math.round(window.screen.availWidth / document.documentElement.clientWidth) || 1; // http://stackoverflow.com/questions/16383503/window-devicepixelratio-does-not-work-in-ie-10-mobile
+        this.properties = p_properties;
+        this.strategy = p_properties.photos.technical.qualityStrategy;
+        // In device pixels: the CSS size of the space times the pixel ratio
+        this.space = { w: 0, h: 0 };
+    }
+
+    // p_space: the available space, in CSS pixels
+    setSpace( p_space )
+    {
+        const dppx = window.devicePixelRatio || 1;
+        this.space = { w: p_space.w * dppx, h: p_space.h * dppx };
+    }
+
+    // Returns { id, set, url, size: { w, h } }. p_id is 1-based.
+    getImage( p_id )
+    {
+        const set = ( this.strategy === CPhotoStrategy.QUALITY ) ? this.getFittingSet( p_id )
+                                                                 : this.getCoveringSet( p_id );
+        return this.describe( p_id, set );
+    }
+
+    // The url and size of a given set of a photo
+    describe( p_id, p_set )
+    {
+        const photo = this.properties.photos.list[ p_id - 1 ];
+        const size = photo.sizes[ p_set ];
+        return {
+            id: p_id,
+            set: p_set,
+            url: Defines.IMAGES_PATH + "/" + p_set + "/" + photo.filename,
+            size: { w: size.width, h: size.height }
+        };
+    }
+
+    // The smallest set whose larger dimension covers the larger dimension of the space
+    getCoveringSet( p_id )
+    {
+        const sizes = this.properties.photos.list[ p_id - 1 ].sizes;
+        const spaceMax = Math.max( this.space.w, this.space.h );
+        let best = this.properties.photos.technical.largetSet;  // sic: the name the generator writes
+        let bestWidth = Number.MAX_VALUE;
+        for( const [ set, size ] of Object.entries( sizes ) ) {
+            if( Math.max( size.width, size.height ) >= spaceMax && size.width < bestWidth ) {
+                best = set;
+                bestWidth = size.width;
+            }
         }
-        return dppx;
+        return best;
     }
 
-    this.getImage = function( id )
-    {         
-        var photo = that.getImageStrategyFct( id );
-        photo.id = id;
-        TOOLS.trace( "CPhotoStrategy::getImage - " + "space: " + that.spaceRealPx.w  + " " +  that.spaceRealPx.h +  " / " + photo.url );
-        return photo;
-    }
-
-    this.setSpace = function( space )
+    // The largest set fitting entirely in the space
+    getFittingSet( p_id )
     {
-        that.spaceRealPx.h = space.h * that.spaceRealPx.dppx;
-        that.spaceRealPx.w = space.w * that.spaceRealPx.dppx;
+        const sizes = this.properties.photos.list[ p_id - 1 ].sizes;
+        let best = this.properties.photos.technical.smallestSet;
+        let bestWidth = 0;
+        for( const [ set, size ] of Object.entries( sizes ) ) {
+            if( size.width <= this.space.w && size.height <= this.space.h && size.width > bestWidth ) {
+                best = set;
+                bestWidth = size.width;
+            }
+        }
+        return best;
     }
-       
-       
-    //+++Two functions chosen by a strategy
-    
-    //Traversing all the available image size
-    //Returning the first photo > biggest dimension
-    this.getBiggerImage = function( numPhoto )
-    {     
-        //TOOLS.trace( "CPhotoStrategy::getBiggerImage");
-        var f_OK = false;
-        var sizes = that.properties.photos.list[ numPhoto - 1].sizes;
-        var suitableSizes = new Object();
-        //Extracting all suitable sizes
-        //var maxDim = Math.max( that.spaceRealPx.w, that.spaceRealPx.h );
-        $.each( sizes, function( key, size )
-        {
-            if(  Math.max(size.width,size.height) >= Math.max( that.spaceRealPx.w, that.spaceRealPx.h ) ) //suitable size found
-            /* if (size.width >= maxDim || size.height >= maxDim ) */ 
-            {
-                suitableSizes[ key ] = size;
-                f_OK = true;
-            }
-        } );
-        
-        //Finding the smallest photo in the suitable size set
-        //same format so we can compare only one dimension
-        var minWidth = Number.MAX_VALUE;
-        var res = that.properties.photos.technical.largetSet;
-        $.each( suitableSizes, function( key, size )
-        {
-            if(  size.width < minWidth )
-            {
-                minWidth = suitableSizes[ key ].width;
-                res = key;
-            }
-        } );              
-
-        return {    url: that.properties.defines.IMAGES_PATH  + "/" + res + "/" + that.properties.photos.list[ numPhoto - 1].filename,
-                    size: { w: sizes[ res ].width,
-                            h: sizes[ res ].height }
-           };
-    }
-
-    
-    //Return the first fitting in the available space
-    this.getSmallerImage = function( numPhoto )
-    {
-        //TOOLS.trace("CPhotoStrategy::getSmallerImage");
-        var f_OK = false;
-        var sizes = that.properties.photos.list[ numPhoto - 1].sizes;
-        var suitableSizes = new Object();
-        //Extracting all suitable sizes
-        $.each( sizes, function( key, size )
-        {
-            if( size.width <= that.spaceRealPx.w && size.height <= that.spaceRealPx.h ) //suitable size found
-            {
-                suitableSizes[ key ] = size;
-                f_OK = true;
-            }
-        } );
-        //Finding the biggest suitable size
-        var maxWidth = 0;
-        var res = that.properties.photos.technical.smallestSet;
-        $.each( suitableSizes, function( key, size )
-        {
-            if(  size.width > maxWidth )
-            {
-                maxWidth =  suitableSizes[ key ].width;
-                res = key;
-            }
-        } );
-
-        return {    url: that.properties.defines.IMAGES_PATH + "/" + res + "/" + that.properties.photos.list[ numPhoto - 1].filename,
-                    size: {    w: sizes[ res ].width,
-                               h: sizes[ res ].height }
-               };
-
-    }
-    
-    // +++++ Strategy
-    this.getImageStrategyStr = {        
-        0: that.getBiggerImage,
-        1: that.getSmallerImage,
-    };
-    
-    //++++ Init
-    //Set the correct algo to find the proper image via a strategy using  "technical.qualityStrategy" as a key
-    this.getImageStrategyFct = this.getImageStrategyStr[ this.properties.photos.technical.qualityStrategy ];
-    this.spaceRealPx = { h: 0, w: 0, dppx: this.getDppx() };  //Everywhere else, pixels are "CSS pixel". Here we work in "real pixels" to fetch the best photo available to match the real display
-    
- };
+}

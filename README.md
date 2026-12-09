@@ -25,7 +25,7 @@ deleted at any time: the dependencies stay in the Conan cache.
 * A Conan profile that builds in **C++17**. Create it once with `conan profile detect`, then
   check `compiler.cppstd` in it (`conan profile path default`): Qt 6 requires `17` (or `gnu17`)
   at least, while Conan detects `14` for Visual Studio.
-* **Java**, to minify the gallery's javascript (Closure Compiler, in `tools/closure`)
+* **Java** 11 or later, to minify the gallery's javascript (Closure Compiler, in `tools/closure`)
 * **Python 3** in the PATH (`python` on Windows, `python3` on Linux and macOS): Qt's WebEngine
   build scripts need it, with the `html5lib` module. The build scripts install html5lib
   themselves, in a virtual environment: nothing is installed in your Python. Node.js, gperf,

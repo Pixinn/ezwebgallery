@@ -64,6 +64,5 @@
   </qresource>
   <qresource prefix="/web">
     <file alias="Toolbar.js">web/Toolbar.js</file>
-    <file alias="FullscreenButton.js">web/FullscreenButton.js</file>
   </qresource>
 </RCC>
