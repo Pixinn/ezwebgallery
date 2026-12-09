@@ -57,8 +57,12 @@ $( function()
 
     TOOLS.trace( "EZWebGallery: " + properties.photos.list.length + " photos" );
 
-    // The index (thumbnails) and the viewer are built here in the next steps.
+    // The index
+    const index = new CIndexView( properties, $( "#mosaic" ), $( "#thumbnails" ) );
+    screenIndex.shownEvent.subscribe( () => index.render() );
+    index.thumbnailClickedEvent.subscribe( ( id ) => TOOLS.trace( "Thumbnail clicked: " + id ) );
 
     deck.show( screenIndex );
     toolbar.enableIndexButton( false );
+    index.render();
 } );

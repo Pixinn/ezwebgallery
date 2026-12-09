@@ -23,6 +23,7 @@
     --ezwg-overlay-fg: #ffffff;
     --ezwg-toolbar-height: 48px;
     --ezwg-transition: 300ms ease-out;
+    --ezwg-focus-color: #4d90fe;
 }
 
 *, *::before, *::after {
