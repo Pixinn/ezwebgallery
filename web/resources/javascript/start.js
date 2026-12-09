@@ -80,6 +80,9 @@ $( function()
         }
     } );
 
+    // For debugging, from the browser's console
+    window.EZWG = { properties: properties, index: index, viewer: viewer };
+
     deck.show( screenIndex );
     toolbar.enableIndexButton( false );
     index.render();

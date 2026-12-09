@@ -32,6 +32,9 @@ class CViewer
         this.$next = p_$screen.find( ".navNext" );
 
         this.strategy = new CPhotoStrategy( p_properties );
+        const technical = p_properties.photos.technical;
+        this.cache = new CImageCache( technical.cacheSize );
+        this.loader = new CPrefetcher( this.cache, this.photos.length, technical.prefetchSize, ( id ) => this.fileFor( id ) );
         this.placeholderSet = CViewer.placeholderSet( p_properties.index.thumbnails.sets );
         this.carousel = new CCarousel( this.viewport, this.photos.length, this );
         this.gesture = new CGesture( this.viewport, this );
@@ -187,40 +190,44 @@ class CViewer
             p_slide.replaceChildren( elements.wrapper );
             image = elements.image;
         }
-        p_slide.dataset.set = "";
         const size = this.fit( p_id );
         image.style.width = size.w + "px";
         image.style.height = size.h + "px";
-        // The thumbnail at once, the photo when loaded
-        image.src = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
-        this.loadPhoto( p_slide, p_id, size );
+        // The photo if it is in the cache, its thumbnail otherwise
+        const cached = this.cache.get( p_id );
+        if( cached ) {
+            image.src = cached.url;
+            p_slide.dataset.width = cached.width;
+        }
+        else {
+            image.src = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+            p_slide.dataset.width = 0;
+        }
+        this.loadPhoto( p_slide, p_id );
     }
 
-    // Loads the photo's file suited to its size on the screen, and displays it when ready
-    loadPhoto( p_slide, p_id, p_size )
+    // The file of a photo suited to its size on the screen
+    fileFor( p_id )
     {
-        this.strategy.setSpace( p_size );
+        this.strategy.setSpace( this.fit( p_id ) );
         const file = this.strategy.getImage( p_id );
-        if( p_slide.dataset.set === file.set ) {
+        return { id: p_id, set: file.set, url: file.url, width: file.size.w };
+    }
+
+    // Loads the photo's file suited to its size on the screen, and displays it when ready.
+    // A slide never gets a smaller file than the one it has.
+    loadPhoto( p_slide, p_id, p_file )
+    {
+        const file = p_file || this.fileFor( p_id );
+        if( parseInt( p_slide.dataset.width, 10 ) >= file.width ) {
             return;
         }
-        CViewer.loadImage( file.url ).then( () => {
-            if( p_slide.dataset.id === String( p_id ) ) {
-                p_slide.dataset.set = file.set;
-                p_slide.querySelector( "img.mainPhoto" ).src = file.url;
+        this.loader.load( file ).then( ( entry ) => {
+            if( p_slide.dataset.id === String( p_id ) && entry.width > parseInt( p_slide.dataset.width, 10 ) ) {
+                p_slide.dataset.width = entry.width;
+                p_slide.querySelector( "img.mainPhoto" ).src = entry.url;
             }
-        } ).catch( () => TOOLS.trace( "Cannot load " + file.url ) );
-    }
-
-    // Resolved once the image is loaded and decoded: displaying it does not stutter
-    static loadImage( p_url )
-    {
-        return new Promise( ( resolve, reject ) => {
-            const image = new Image();
-            image.onload = () => image.decode().catch( () => {} ).then( () => resolve( image ) );
-            image.onerror = reject;
-            image.src = p_url;
-        } );
+        } ).catch( ( error ) => TOOLS.trace( error.message ) );
     }
 
     onResize()
@@ -238,7 +245,7 @@ class CViewer
                 const image = slide.querySelector( "img.mainPhoto" );
                 image.style.width = size.w + "px";
                 image.style.height = size.h + "px";
-                this.loadPhoto( slide, id, size );
+                this.loadPhoto( slide, id );
             }
         }
     }
@@ -249,6 +256,7 @@ class CViewer
         if( this.isOpen ) {
             this.url.onChanged( p_id );
         }
+        this.loader.update( p_id, this.direction );
         this.$previous.toggleClass( "navHidden", p_id <= 1 );
         this.$next.toggleClass( "navHidden", p_id >= this.photos.length );
         const caption = this.photos[ p_id - 1 ].caption;
