@@ -661,7 +661,13 @@ bool CGalleryGenerator::skinning( )
     CCssSheet skinCssSheet = m_skinParameters.toCss( );
 
     //--- Ecriture du fichier sur le disque
-    skinCssSheet.toStream( cssSkinStream );
+    //The viewer has a frame per slide of its carousel: the frame, an id in the skins, is a class in the gallery.
+    QString skinCss;
+    QTextStream skinCssBuffer( &skinCss );
+    skinCssSheet.toStream( skinCssBuffer );
+    skinCssBuffer.flush();
+    skinCss.replace( "#cadrePhoto", ".cadrePhoto" );
+    cssSkinStream << skinCss;
     skinCssFile.close();
 
 

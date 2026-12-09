@@ -1,0 +1,409 @@
+/*
+ *  EZWebGallery:
+ *  Copyright (C) 2026 Christophe Meneboeuf <christophe@xtof.info>
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+// The photo viewer: a carousel driven by the fingers, the mouse and the keyboard.
+// Photo ids are 1-based.
+class CViewer
+{
+    constructor( p_properties, p_$screen, p_url )
+    {
+        this.properties = p_properties;
+        this.photos = p_properties.photos.list;
+        this.url = p_url;
+        this.screen = p_$screen[ 0 ];
+        this.viewport = p_$screen.find( "#photoViewport" )[ 0 ];
+        this.caption = p_$screen.find( "#photoCaption" )[ 0 ];
+        this.$previous = p_$screen.find( ".navPrevious" );
+        this.$next = p_$screen.find( ".navNext" );
+
+        this.strategy = new CPhotoStrategy( p_properties );
+        this.placeholderSet = CViewer.placeholderSet( p_properties.index.thumbnails.sets );
+        this.carousel = new CCarousel( this.viewport, this.photos.length, this );
+        this.gesture = new CGesture( this.viewport, this );
+
+        this.isOpen = false;
+        this.direction = 1;             // Of the last move: 1 forward, -1 backward
+        this.dragAxis = null;           // x: carousel, y: closing, null: none
+        this.decoration = 0;            // Frame padding and photo border, around the image
+        this.wheel = { total: 0, locked: false, timer: null };
+
+        this.openedEvent = new CEvent();        // The viewer must be displayed: the id of the photo
+        this.closedEvent = new CEvent();        // The viewer is closed: the id of the last photo displayed
+        this.peekIndexEvent = new CEvent();     // While closing by a swipe down, the index shows through: true / false
+
+        this.carousel.changedEvent.subscribe( ( id ) => this.onChanged( id ) );
+        this.url.indexRequestedEvent.subscribe( () => this.onClosed() );
+        this.url.photoRequestedEvent.subscribe( ( id ) => this.open( id ) );
+
+        this.$previous.on( "click", () => this.previous() );
+        this.$next.on( "click", () => this.next() );
+        document.addEventListener( "keydown", ( event ) => this.onKeyDown( event ) );
+        this.viewport.addEventListener( "wheel", ( event ) => this.onWheel( event ), { passive: false } );
+        window.addEventListener( "resize", () => this.onResize() );
+    }
+
+    // The thumbnails shown until the photo is loaded: probably in the browser's cache, from the index
+    static placeholderSet( p_sets )
+    {
+        const sets = Object.entries( p_sets ).sort( ( a, b ) => a[ 1 ].height - b[ 1 ].height );
+        const set = sets.find( ( [ , box ] ) => box.height >= 240 ) || sets[ sets.length - 1 ];
+        return set[ 0 ];
+    }
+
+    get current()
+    {
+        return this.carousel.current;
+    }
+
+
+    //////////////////////////////// OPENING / CLOSING ////////////////////////////////
+
+    open( p_id )
+    {
+        if( !this.isOpen ) {
+            this.isOpen = true;
+            this.url.onOpened( p_id );       // First: the photo's entry must follow the index's in the history
+            this.openedEvent.fire( p_id );   // The screen is displayed: its size is known
+            this.measure();
+            this.carousel.show( p_id );
+        }
+        else if( p_id !== this.current ) {
+            this.carousel.show( p_id );
+        }
+    }
+
+    // Asked by the user
+    close()
+    {
+        if( this.isOpen && !this.url.close() ) {
+            this.onClosed();
+        }
+        // Otherwise, going back in the history calls onClosed()
+    }
+
+    onClosed()
+    {
+        if( !this.isOpen ) {
+            return;
+        }
+        this.isOpen = false;
+        this.resetCloseDrag();
+        this.closedEvent.fire( this.current );
+    }
+
+
+    //////////////////////////////// SLIDES ////////////////////////////////
+
+    // Space taken around the image by the skin's frame and border
+    measure()
+    {
+        // A frame in the document, so that the skin applies to it
+        const probe = this.createFrame();
+        probe.wrapper.style.visibility = "hidden";
+        this.viewport.appendChild( probe.wrapper );
+        const frameStyle = getComputedStyle( probe.frame );
+        const imageStyle = getComputedStyle( probe.image );
+        this.decoration = 2 * ( parseFloat( frameStyle.paddingLeft ) || 0 ) + 2 * ( parseFloat( imageStyle.borderLeftWidth ) || 0 );
+        // The caption's background: the frame's colour, translucent
+        const background = /rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,/]+([\d.]+))?/.exec( frameStyle.backgroundColor );
+        if( background && background[ 4 ] !== "0" ) {
+            this.caption.style.backgroundColor = "rgba(" + background[ 1 ] + "," + background[ 2 ] + "," + background[ 3 ] + ",0.85)";
+        }
+        probe.wrapper.remove();
+    }
+
+    createFrame()
+    {
+        const wrapper = document.createElement( "div" );
+        wrapper.className = "zoomWrapper";
+        const frame = document.createElement( "div" );
+        frame.className = "cadrePhoto";
+        const image = document.createElement( "img" );
+        image.className = "mainPhoto";
+        image.alt = "";
+        image.draggable = false;
+        image.decoding = "async";
+        frame.appendChild( image );
+        wrapper.appendChild( frame );
+        return { wrapper: wrapper, frame: frame, image: image };
+    }
+
+    // The size of a photo on the screen: as large as possible, but not larger than its largest file
+    fit( p_id )
+    {
+        const largest = this.largestSize( p_id );
+        const margin = this.margin();
+        const width = Math.max( 1, this.viewport.clientWidth - 2 * margin.x - this.decoration );
+        const height = Math.max( 1, this.viewport.clientHeight - 2 * margin.y - this.decoration );
+        const scale = Math.min( width / largest.width, height / largest.height, 1 );
+        return { w: Math.round( largest.width * scale ), h: Math.round( largest.height * scale ) };
+    }
+
+    // Around the photo, on a large screen. On a small one, the photo takes all the space.
+    margin()
+    {
+        const large = this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500;
+        const toolbar = $( this.screen ).children( ".toolbar" ).outerHeight() || 0;
+        return large ? { x: 16, y: toolbar } : { x: 0, y: 0 };
+    }
+
+    largestSize( p_id )
+    {
+        let largest = { width: 1, height: 1 };
+        for( const size of Object.values( this.photos[ p_id - 1 ].sizes ) ) {
+            if( size.width > largest.width ) {
+                largest = size;
+            }
+        }
+        return largest;
+    }
+
+    // CCarousel's renderer: puts a photo in a slide
+    fill( p_slide, p_id )
+    {
+        p_slide.dataset.id = p_id === null ? "" : p_id;
+        if( p_id === null ) {
+            p_slide.replaceChildren();
+            return;
+        }
+        let image = p_slide.querySelector( "img.mainPhoto" );
+        if( !image ) {
+            const elements = this.createFrame();
+            p_slide.replaceChildren( elements.wrapper );
+            image = elements.image;
+        }
+        p_slide.dataset.set = "";
+        const size = this.fit( p_id );
+        image.style.width = size.w + "px";
+        image.style.height = size.h + "px";
+        // The thumbnail at once, the photo when loaded
+        image.src = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+        this.loadPhoto( p_slide, p_id, size );
+    }
+
+    // Loads the photo's file suited to its size on the screen, and displays it when ready
+    loadPhoto( p_slide, p_id, p_size )
+    {
+        this.strategy.setSpace( p_size );
+        const file = this.strategy.getImage( p_id );
+        if( p_slide.dataset.set === file.set ) {
+            return;
+        }
+        CViewer.loadImage( file.url ).then( () => {
+            if( p_slide.dataset.id === String( p_id ) ) {
+                p_slide.dataset.set = file.set;
+                p_slide.querySelector( "img.mainPhoto" ).src = file.url;
+            }
+        } ).catch( () => TOOLS.trace( "Cannot load " + file.url ) );
+    }
+
+    // Resolved once the image is loaded and decoded: displaying it does not stutter
+    static loadImage( p_url )
+    {
+        return new Promise( ( resolve, reject ) => {
+            const image = new Image();
+            image.onload = () => image.decode().catch( () => {} ).then( () => resolve( image ) );
+            image.onerror = reject;
+            image.src = p_url;
+        } );
+    }
+
+    onResize()
+    {
+        if( !this.isOpen ) {
+            return;
+        }
+        this.measure();
+        this.carousel.layout();
+        this.carousel.setOffset( 0, 0 );
+        for( const slide of this.carousel.slides ) {
+            const id = parseInt( slide.dataset.id, 10 );
+            if( id ) {
+                const size = this.fit( id );
+                const image = slide.querySelector( "img.mainPhoto" );
+                image.style.width = size.w + "px";
+                image.style.height = size.h + "px";
+                this.loadPhoto( slide, id, size );
+            }
+        }
+    }
+
+    // The current photo changed
+    onChanged( p_id )
+    {
+        if( this.isOpen ) {
+            this.url.onChanged( p_id );
+        }
+        this.$previous.toggleClass( "navHidden", p_id <= 1 );
+        this.$next.toggleClass( "navHidden", p_id >= this.photos.length );
+        const caption = this.photos[ p_id - 1 ].caption;
+        this.caption.innerHTML = caption;
+        this.caption.hidden = ( caption === "" );
+    }
+
+
+    //////////////////////////////// NAVIGATION ////////////////////////////////
+
+    next()
+    {
+        this.direction = 1;
+        this.carousel.next();
+    }
+
+    previous()
+    {
+        this.direction = -1;
+        this.carousel.previous();
+    }
+
+    goTo( p_id )
+    {
+        const id = Math.max( 1, Math.min( this.photos.length, p_id ) );
+        if( id === this.current + 1 ) {
+            this.next();
+        }
+        else if( id === this.current - 1 ) {
+            this.previous();
+        }
+        else if( id !== this.current ) {
+            this.direction = id > this.current ? 1 : -1;
+            this.carousel.show( id );
+        }
+    }
+
+    onKeyDown( p_event )
+    {
+        if( !this.isOpen || p_event.ctrlKey || p_event.altKey || p_event.metaKey ) {
+            return;
+        }
+        switch( p_event.key ) {
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+                this.next();
+                break;
+            case "ArrowLeft":
+            case "PageUp":
+                this.previous();
+                break;
+            case "Home":
+                this.goTo( 1 );
+                break;
+            case "End":
+                this.goTo( this.photos.length );
+                break;
+            case "Escape":
+                this.close();
+                break;
+            default:
+                return;
+        }
+        p_event.preventDefault();
+    }
+
+    // A wheel or a trackpad changes the photo: once per gesture
+    onWheel( p_event )
+    {
+        if( p_event.ctrlKey ) {
+            return;
+        }
+        p_event.preventDefault();
+        const wheel = this.wheel;
+        clearTimeout( wheel.timer );
+        wheel.timer = setTimeout( () => { wheel.locked = false; wheel.total = 0; }, 250 );
+        if( wheel.locked ) {
+            return;
+        }
+        wheel.total += Math.abs( p_event.deltaX ) > Math.abs( p_event.deltaY ) ? p_event.deltaX : p_event.deltaY;
+        if( Math.abs( wheel.total ) > 40 ) {
+            wheel.locked = true;
+            if( wheel.total > 0 ) { this.next(); } else { this.previous(); }
+        }
+    }
+
+
+    //////////////////////////////// GESTURES ////////////////////////////////
+
+    dragStart()
+    {
+        this.dragAxis = null;
+        return true;
+    }
+
+    drag( p_dx, p_dy )
+    {
+        if( this.dragAxis === null ) {
+            // Horizontal: another photo. Down: closing.
+            this.dragAxis = ( Math.abs( p_dx ) >= Math.abs( p_dy ) || p_dy < 0 ) ? "x" : "y";
+            if( this.dragAxis === "y" ) {
+                this.peekIndexEvent.fire( true );
+            }
+        }
+        if( this.dragAxis === "x" ) {
+            this.carousel.drag( p_dx );
+        }
+        else {
+            this.closeDrag( Math.max( 0, p_dy ) );
+        }
+    }
+
+    dragEnd( p_dx, p_dy, p_vx, p_vy )
+    {
+        if( this.dragAxis === "x" ) {
+            this.direction = p_dx < 0 ? 1 : -1;
+            this.carousel.release( p_vx );
+        }
+        else if( this.dragAxis === "y" ) {
+            if( p_dy > this.viewport.clientHeight * 0.18 || p_vy > 0.6 ) {
+                this.close();
+            }
+            else {
+                this.resetCloseDrag( true );
+            }
+        }
+        this.dragAxis = null;
+    }
+
+    // The photo follows the finger down, the index shows through
+    closeDrag( p_dy )
+    {
+        const progress = Math.min( 1, p_dy / this.viewport.clientHeight );
+        const wrapper = this.carousel.currentSlide.querySelector( ".zoomWrapper" );
+        if( wrapper ) {
+            wrapper.style.transition = "none";
+            wrapper.style.transform = "translate3d(0," + p_dy + "px,0) scale(" + ( 1 - progress * 0.25 ) + ")";
+        }
+        this.screen.style.transition = "none";
+        this.screen.style.opacity = String( 1 - progress * 0.8 );
+    }
+
+    resetCloseDrag( p_animated )
+    {
+        const transition = p_animated ? "var(--ezwg-transition)" : "none";
+        const wrapper = this.carousel.currentSlide.querySelector( ".zoomWrapper" );
+        if( wrapper ) {
+            wrapper.style.transition = p_animated ? "transform " + transition : "none";
+            wrapper.style.transform = "";
+        }
+        this.screen.style.transition = p_animated ? "opacity " + transition : "none";
+        this.screen.style.opacity = "";
+        if( p_animated ) {
+            setTimeout( () => { if( this.isOpen ) { this.peekIndexEvent.fire( false ); } }, 300 );
+        }
+    }
+}

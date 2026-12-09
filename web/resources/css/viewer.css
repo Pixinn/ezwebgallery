@@ -28,9 +28,57 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
+    cursor: grab;
 }
 
-/* Previous and next arrows: the skin's button images, over the photo */
+#photoViewport:active {
+    cursor: grabbing;
+}
+
+
+/*********** CAROUSEL ****************/
+/* The track moves; the three slides are placed side by side on it by the script */
+.track {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Centers the framed photo. Zoomed by the script. */
+.zoomWrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: 50% 50%;
+}
+
+/* The frame: skin.css sets its background and padding */
+.cadrePhoto {
+    flex: none;
+    line-height: 0;
+}
+
+/* The photo: skin.css sets its border. Its size is computed by the script. */
+.mainPhoto {
+    display: block;
+    border-style: solid;
+    border-width: 0;
+    max-width: none;
+    background-color: rgba(128, 128, 128, 0.2);   /* Until the thumbnail is loaded */
+    -webkit-user-drag: none;
+}
+
+
+/*********** NAVIGATION ARROWS ****************/
+/* The skin's button images, over the photo */
 .navButton {
     position: absolute;
     top: 50%;
@@ -42,7 +90,7 @@
     background: transparent;
     transform: translateY(-50%);
     cursor: pointer;
-    transition: opacity var(--ezwg-transition);
+    transition: opacity var(--ezwg-transition), visibility var(--ezwg-transition);
 }
 
 .navButton img {
@@ -63,4 +111,32 @@
 
 .navNext {
     right: calc(0.5em + env(safe-area-inset-right, 0px));
+}
+
+/* No previous photo before the first one... */
+.navButton.navHidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/*********** CAPTION ****************/
+/* Over the bottom of the photo. skin.css sets its font and colour; the script, its background. */
+div.photoCaption {
+    position: absolute;
+    left: 50%;
+    bottom: calc(1em + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    max-width: min(90%, 60em);
+    max-height: 35%;
+    overflow-y: auto;
+    padding: 0.5em 1em;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.6);
+    transform: translateX(-50%);
+    text-align: center;
+    line-height: 1.4;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: opacity var(--ezwg-transition);
 }

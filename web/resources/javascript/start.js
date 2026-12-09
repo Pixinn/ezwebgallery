@@ -60,9 +60,34 @@ $( function()
     // The index
     const index = new CIndexView( properties, $( "#mosaic" ), $( "#thumbnails" ) );
     screenIndex.shownEvent.subscribe( () => index.render() );
-    index.thumbnailClickedEvent.subscribe( ( id ) => TOOLS.trace( "Thumbnail clicked: " + id ) );
+
+    // The viewer
+    const url = new CUrl( properties.photos.list.length );
+    const viewer = new CViewer( properties, screenPhoto.$handle, url );
+    index.thumbnailClickedEvent.subscribe( ( id ) => viewer.open( id ) );
+    toolbar.indexRequestedEvent.subscribe( () => viewer.close() );
+    viewer.openedEvent.subscribe( () => deck.show( screenPhoto ) );
+    viewer.closedEvent.subscribe( ( id ) => {
+        deck.show( screenIndex );
+        toolbar.enableIndexButton( false );  // Not done by deck.show() if the index was showing through
+        index.show( id );
+    } );
+    // Closing by a swipe down: the index shows through the viewer
+    viewer.peekIndexEvent.subscribe( ( visible ) => {
+        screenIndex.$handle.prop( "hidden", !visible );
+        if( visible ) {
+            index.render();
+        }
+    } );
 
     deck.show( screenIndex );
     toolbar.enableIndexButton( false );
     index.render();
+
+    // A link to a photo: the index comes first in the history, Back leads to it
+    const linkedPhoto = url.idFromHash();
+    if( linkedPhoto !== null ) {
+        url.replaceWithIndex();
+        viewer.open( linkedPhoto );
+    }
 } );
