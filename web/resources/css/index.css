@@ -38,7 +38,9 @@
 
 div#indexTitle {
     font-variant: small-caps;
-    margin: 0;
+    max-width: var(--ezwg-index-max-width);
+    margin: 0 auto;
+    box-sizing: border-box;
     padding: 0.4em 0.5em 0.3em 0.5em;
     background: transparent;
 }
@@ -47,6 +49,8 @@ div#indexTitle {
 #thumbnails {
     position: relative;
     width: 100%;
+    max-width: var(--ezwg-index-max-width);
+    margin: 0 auto;
 }
 
 /* A tile. Its border is the skin's spacing between the thumbnails: the tiles touch each other. */

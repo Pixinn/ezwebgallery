@@ -77,11 +77,31 @@ class CIndexView
 
     //////////////////////////////// LAYOUT ////////////////////////////////
 
-    // The targeted height of a row, lower on small screens
+    // How small the thumbnails get before the rows are rearranged with fewer of them
+    static get MIN_SCALE() { return 0.75; }
+    // Phones: smaller thumbnails, more of them on a row.
+    // Decided by the screen, not the window: a narrow window on a desktop keeps the steps of MIN_SCALE.
+    static get PHONE_SCREEN() { return 600; }
+    static get PHONE_SCALE() { return 0.6; }
+    static isPhone()
+    {
+        return Math.min( window.screen.width, window.screen.height ) < CIndexView.PHONE_SCREEN;
+    }
+
+    // The targeted height of a row.
+    // The thumbnails are laid out for a reference width: the index's maximum width (CSS), or smaller ones,
+    // each one MIN_SCALE times the previous one. Narrower than its reference, the layout keeps the same
+    // rows and shrinks with the width. Below MIN_SCALE, the next reference width gives fewer thumbnails
+    // per row, at their full size again.
     targetRowHeight( p_width )
     {
-        const factor = Math.min( 1, Math.max( 0.5, p_width / 1280 ) );
-        return Math.round( this.rowHeight * factor );
+        const base = CIndexView.isPhone() ? this.rowHeight * CIndexView.PHONE_SCALE : this.rowHeight;
+        let reference = parseFloat( getComputedStyle( this.container ).maxWidth ) || p_width;
+        while( reference * CIndexView.MIN_SCALE >= p_width && reference > 1 ) {
+            reference *= CIndexView.MIN_SCALE;
+        }
+        // Keeping the ratio width / row height of the reference: the same rows, scaled
+        return Math.round( base * Math.min( 1, p_width / reference ) );
     }
 
     // Recomputes the layout if the width changed. Returns false if the index is not displayed.

@@ -23,6 +23,7 @@
     --ezwg-overlay-fg: #ffffff;
     --ezwg-toolbar-height: 48px;
     --ezwg-transition: 300ms ease-out;
+    --ezwg-index-max-width: 1600px;  /* Of the thumbnails, on large screens */
     --ezwg-focus-color: #4d90fe;
 }
 
