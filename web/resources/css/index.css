@@ -18,8 +18,8 @@
 
 /* The index screen: its background is set by skin.css */
 
-/* The mosaic scrolls, below the toolbar. Its background (skin.css) scrolls with the thumbnails. */
-#mosaic {
+/* The index scrolls, below the toolbar. Its background is the index's (skin.css): it shows around the mosaic. */
+#indexScroller {
     position: absolute;
     top: calc(var(--ezwg-toolbar-height) + env(safe-area-inset-top, 0px));
     left: 0;
@@ -31,9 +31,28 @@
     scrollbar-gutter: stable;   /* The width does not change when the scrollbar appears */
     -webkit-overflow-scrolling: touch;
     padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* The title and the thumbnails, with the skin's mosaic background and border.
+   It fills the screen, unless the screen is much wider than the thumbnails' maximum width. */
+#mosaic {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100%;
+    margin: 0;
     border-style: solid;
     border-width: 0;
-    background-attachment: local;
+}
+
+/* A wide screen: the mosaic is a card in the middle, as in the former galleries */
+#indexScroller.wide #mosaic {
+    box-sizing: content-box;
+    min-height: 0;
+    max-width: var(--ezwg-index-max-width);
+    margin: 2em auto;
+    padding: 0.3em 1em 1em 1em;
+    border-radius: 40px 40px 5px 5px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
 }
 
 div#indexTitle {

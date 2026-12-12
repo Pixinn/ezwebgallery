@@ -61,7 +61,10 @@ class CIndexView
         this.scroller.addEventListener( "scroll", () => this.requestRender(), { passive: true } );
 
         // The width changes with the window, the orientation, the scrollbar...
-        new ResizeObserver( () => this.onResized() ).observe( this.container );
+        // The screen is observed too: beyond the maximum width, the thumbnails do not change but their frame does.
+        const observer = new ResizeObserver( () => this.onResized() );
+        observer.observe( this.container );
+        observer.observe( this.scroller );
 
         // A plain click opens the viewer. With a modifier, the link (#PhotoN) opens in a new tab or window.
         $( this.container ).on( "click", "a.thumbBox", ( event ) => {
@@ -104,9 +107,21 @@ class CIndexView
         return Math.round( base * Math.min( 1, p_width / reference ) );
     }
 
+    // Room enough around the thumbnails at their maximum width: they are shown on a card, as in the former
+    // galleries, with the skin's mosaic background and border, over the index's background.
+    static get CARD_ROOM() { return 160; }
+
+    updateFrame()
+    {
+        const maxWidth = parseFloat( getComputedStyle( this.container ).maxWidth );
+        const wide = maxWidth > 0 && this.scroller.clientWidth >= maxWidth + CIndexView.CARD_ROOM;
+        this.scroller.classList.toggle( "wide", wide );
+    }
+
     // Recomputes the layout if the width changed. Returns false if the index is not displayed.
     updateLayout()
     {
+        this.updateFrame();
         const width = this.container.clientWidth;
         if( width === 0 ) {
             return false;   // Hidden
@@ -127,6 +142,7 @@ class CIndexView
 
     onResized()
     {
+        this.updateFrame();
         if( this.container.clientWidth === this.layoutWidth || this.container.clientWidth === 0 ) {
             return;
         }

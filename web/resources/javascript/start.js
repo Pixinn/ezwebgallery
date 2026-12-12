@@ -58,7 +58,7 @@ $( function()
     TOOLS.trace( "EZWebGallery: " + properties.photos.list.length + " photos" );
 
     // The index
-    const index = new CIndexView( properties, $( "#mosaic" ), $( "#thumbnails" ) );
+    const index = new CIndexView( properties, $( "#indexScroller" ), $( "#thumbnails" ) );
     screenIndex.shownEvent.subscribe( () => index.render() );
 
     // The viewer
