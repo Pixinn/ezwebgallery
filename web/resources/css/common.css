@@ -21,7 +21,8 @@
 :root {
     --ezwg-overlay-bg: rgba(0, 0, 0, 0.55);
     --ezwg-overlay-fg: #ffffff;
-    --ezwg-toolbar-height: 48px;
+    /* The size of the former galleries' toolbar: 4% of the screen, at least 50px, 7% on phones */
+    --ezwg-toolbar-height: max(50px, 4vw);
     --ezwg-transition: 300ms ease-out;
     --ezwg-index-max-width: 1600px;  /* Of the thumbnails, on large screens */
     --ezwg-focus-color: #4d90fe;
@@ -81,9 +82,10 @@ a:link, a:visited, a:active {
     transition: opacity var(--ezwg-transition), transform var(--ezwg-transition);
 }
 
+/* The buttons take the toolbar's height, as in the former galleries */
 .toolbar li {
     display: block;
-    height: 80%;
+    height: 100%;
 }
 
 .toolbar li img {
@@ -103,6 +105,24 @@ a:link, a:visited, a:active {
     cursor: not-allowed;
 }
 
+
+@media (orientation: portrait) {
+    :root {
+        --ezwg-toolbar-height: max(50px, 4vh);
+    }
+}
+
+@media (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
+    :root {
+        --ezwg-toolbar-height: max(50px, 7vw);
+    }
+}
+
+@media (pointer: coarse) and (max-width: 960px) and (orientation: portrait) {
+    :root {
+        --ezwg-toolbar-height: max(50px, 7vh);
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     :root {

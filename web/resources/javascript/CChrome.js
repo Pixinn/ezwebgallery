@@ -36,7 +36,7 @@ class CChrome
         // The counter and the caption's switch, in the viewer's toolbar, before the EZWebGallery link
         const $toolbar = p_$screen.children( ".toolbar" );
         this.$counter = $( '<li class="toolbarCounter" aria-live="polite"></li>' );
-        this.$captionButton = $( '<li><button type="button" class="button_caption" title="Caption (C)" aria-label="Caption">' +
+        this.$captionButton = $( '<li class="toolbarCaption"><button type="button" class="button_caption" title="Caption (C)" aria-label="Caption">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>' +
             '<path d="M6 11h12M6 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>' );
         const $last = $toolbar.children( "li" ).last();

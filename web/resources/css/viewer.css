@@ -188,13 +188,19 @@ div.photoCaption {
     align-items: center;
     padding: 0 0.5em;
     font-family: system-ui, sans-serif;
-    font-size: 0.95em;
+    font-size: calc(var(--ezwg-toolbar-height) * 0.32);
     white-space: nowrap;
+}
+
+/* As tall as the drawing of the skin's buttons, inside their image */
+.toolbar .toolbarCaption {
+    display: flex;
+    align-items: center;
 }
 
 .toolbar .button_caption {
     display: block;
-    height: 100%;
+    height: 72%;
     aspect-ratio: 1;
     margin: 0;
     padding: 4px;
