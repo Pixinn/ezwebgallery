@@ -113,7 +113,8 @@ class CPhoto : public CMagick
         bool orientationExif( );                    //Orientation automatique en fonction de l'exif
         bool toSRGB( );                             //Converts the colours to sRGB, with a compact sRGB profile
         void setSRGBProfile( );                     //Attaches the compact sRGB profile, without converting
-        void removeMetadata( );                    //Enlve les mtadonnes d'une photo
+        void removeMetadata( );
+        void removeXmp( );                          //Removes the XMP metadata, keeps the EXIF                    //Enlve les mtadonnes d'une photo
         QSize size( );                              //Renvoie la taille de l'image
         QImage qimage( );                           //Conversion en QImage. Assez lent !        
         QMap<QString,QString> exifTags( );          //Slection de tags exifs intressants

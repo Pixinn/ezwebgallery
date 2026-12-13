@@ -846,6 +846,23 @@ void CPhoto::setSRGBProfile( )
 
 
 /*******************************************************************
+* removeXmp( )
+* ---------
+* Removes the XMP metadata (written by Lightroom, Photoshop...): useless on the web, and often the
+* largest. The EXIF stays: copyright, camera, settings.
+********************************************************************/
+void CPhoto::removeXmp( )
+{
+    try{
+        this->profile( "XMP", Blob() );
+    }
+    catch( Magick::Exception &error ){
+        m_errors << QString( error.what() );
+    }
+}
+
+
+/*******************************************************************
 * removeMetadata( )
 * ---------
 * Enlve les mtadonnes d'une photo

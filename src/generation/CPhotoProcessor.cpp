@@ -156,6 +156,7 @@ void CPhotoProcessor::run()
         if( !photoResized.toSRGB() ) {
             CLogger::getInstance().log( PtrMessage( new CWarning( tr("Colours not converted to sRGB: ") + photoResized.error(), m_photoProperties.fileInfo().absoluteFilePath() ) ) );
         }
+        photoResized.removeXmp();   //To gain some space: the EXIF stays
         photoThumbMaster = photoResized; //Saving a copy before watermarking to generate the thumbnails
 
         // 1c - Watermarking
