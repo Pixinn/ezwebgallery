@@ -2,14 +2,8 @@
 
 ## Windows
 
-Go to the [download page](http://www.ezwebgallery.org/download/) and grab the installer. Execute it and follow the on-screen instructions. Administrator rights are required. EZWebGallery also requires a processor supporting the **SSE2** instructions set. Any PC bought after 2005 should be fine.
+Go to the [GitHub page](https://github.com/Pixinn/ezwebgallery) and grab the installer. Execute it and follow the on-screen instructions. Administrator rights are required. EZWebGallery requires a 64-bit version of Windows.
 
-## Linux
+## Linux and macOS
 
-EZWebGallery has been built and tested on **Ubuntu**. If you use another distro you’ll have to build it from the sources. Read the [download page ](http://www.ezwebgallery.org/download/)for further instruction.
-
-Ubuntu users, open a *terminal window* and follow these instructions:
-
-- Add our repository: `sudo add-apt-repository ppa:xtof/ezwebgallery`
-- Update: `sudo apt-get update`
-- Install EZWebGallery: `sudo apt-get install ezwebgallery`
+EZWebGallery has to be built from the sources, available on the [GitHub page](https://github.com/Pixinn/ezwebgallery). Read the [build instructions](../README.md) for further information.

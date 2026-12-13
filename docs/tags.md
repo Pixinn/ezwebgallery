@@ -24,6 +24,8 @@ The exhaustive list of available emoticons and tags can be shown using this butt
 | **[EXIF:ExposureProgram]** | Exposure program used. |
 | **[EXIF:Iso]** | ISO. |
 | **[EXIF:Flash]** | Flash mode. |
+| **[IPTC:Name]** | Name of the photo. |
+| **[IPTC:Headline]** | A short synopsis of the depicted content. |
 | **[IPTC:Caption]** | A description of the photo. |
 | **[IPTC:Country]** | Country where the photo was shot. |
 | **[IPTC:City]** | City where the photo was shot. |

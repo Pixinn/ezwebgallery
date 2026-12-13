@@ -10,12 +10,12 @@ Once EZWebGallery is [installed](installation.md), it is ready to be launched. T
 - ***[Appearance](appearance.md):*** defines all the visual aspects of the gallery. Here you can manipulate and apply custom skins.
 - [***Photos and captions***](photos-and-captions.md): allows to reorder the photos and optionnaly edit an associated caption.
 
-Once you are satisfied with the parameters and information provided , click on the *Generate* button, which will launch the generation process. Then all you’ll have to do is to upload the resulting files to your website, using an **FTP client** for instance. Only the basic options of the *Configuration Tab *are mandatory to generate a gallery. If you don’t want to mess with the two other tabs, you don’t have to!
+Once you are satisfied with the parameters and information provided, click on the *Generate* button, which will launch the generation process. Then all you’ll have to do is to upload the resulting files to your website, using an **FTP client** for instance. Only the basic options of the *Configuration Tab* are mandatory to generate a gallery. If you don’t want to mess with the two other tabs, you don’t have to!
 
 The generated galleries will be composed of two screens :
 
-1. The *index* displaying a *thumbnail mosaic*, allowing you to browse the gallery and choose one photo to display,
-2. The *photos* themselves, displayed with above their caption.
+1. The *index* displaying the *thumbnails*, allowing you to browse the gallery and choose one photo to display,
+2. The *photos* themselves, displayed with their caption.
 
 Lets have a quick look to EZWebGallery’s user interface!
 
@@ -33,16 +33,14 @@ Enter the title of your photo album, the folder containing your pictures and the
 
 This screen is composed of four zones :
 
-**Skin** in which you can load a predefined *skin* and apply it to the gallery. You can also choose to modify it or even design a new one from scratch. Read the correspondind article in order to learn how to use skins.
+**Skin** in which you can load a predefined *skin* and apply it to the gallery. You can also choose to modify it or even design a new one from scratch. Read the [corresponding article](designing-a-theme.md) in order to learn how to use skins.
 
-**Thumbnails** allows to configure the visual aspect of the *thumbnail mosaic*. In the screen capture above we choose to display the thumbnails in 4×3 mosaics. They will be dynamically sized to fit the screen estate of your visitors.
+**Thumbnails** allows to choose the size of the thumbnails. They are laid out in rows filling the width of your visitors’ screen, each one keeping the proportions of its photo.
 
-![The resulting 4x3 thumbnail mosaïc.](images/Thumbnails_Istanbul.jpg)
-*The resulting 4×3 thumbnail mosaïc.*
+![The thumbnails of a gallery.](images/Thumbnails_Istanbul.jpg)
+*The thumbnails of a gallery.*
 
-Notice that, as our album is composed of more photos than can be displayed with a single mosaic, there is a small tab line above it to browse the remaining photos.
-
-**Photos** to configure how the photos will be displayed. For now, we are only interested in the fields indicating the maximal size of a displayed photo together with its quality. You can leave the other fields and check-boxes unchanged or refer to this article for further information.
+**Photos** to configure how the photos will be displayed. For now, we are only interested in the fields indicating the maximal size of a displayed photo together with its quality. You can leave the other fields unchanged or refer to [this article](appearance.md) for further information.
 
 A **Watermark** can be applied on each photo.
 
@@ -58,4 +56,4 @@ Here you can reorder the photos and optionnally type a caption. All the photos c
 
 ## Generating and uploading the gallery
 
-You can now press the *Generate* button to automatically create the gallery. The resulting files will be placed in the output folder specified under the *Configuration* tab. All you have tot do now is to upload them to your website !
+You can now press the *Generate* button to automatically create the gallery. The resulting files will be placed in the output folder specified under the *Configuration* tab. All you have to do now is to upload them to your website!
