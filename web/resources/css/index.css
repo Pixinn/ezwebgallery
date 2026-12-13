@@ -44,6 +44,13 @@
     border-width: 0;
 }
 
+/* Filling the width: the index's background after it. Safari (iOS 26) colours its bottom bar
+   with what is at the bottom of the screen: the background, not the mosaic. */
+#indexScroller:not(.wide) #mosaic {
+    min-height: calc(100% - 100px);
+    margin: 0 0 100px 0;
+}
+
 /* A wide screen: the mosaic is a card in the middle, as in the former galleries */
 #indexScroller.wide #mosaic {
     box-sizing: content-box;
