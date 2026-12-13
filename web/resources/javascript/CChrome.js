@@ -35,9 +35,10 @@ class CChrome
 
         // The caption's switch, in the viewer's toolbar, before the EZWebGallery link
         const $toolbar = p_$screen.children( ".toolbar" );
-        this.$captionButton = $( '<li class="toolbarCaption"><button type="button" class="button_caption" title="Caption (C)" aria-label="Caption">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>' +
-            '<path d="M6 11h12M6 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>' );
+        // Drawn like the skin's buttons, in their colour: white or black
+        const colour = /_black_/.test( $toolbar.find( "img" ).attr( "src" ) || "" ) ? "black" : "white";
+        this.$captionButton = $( '<li class="toolbarCaption"><img src="resources/images/toolbar_icon_' + colour + '_caption.svg" ' +
+            'class="button_caption" role="button" tabindex="0" title="Caption (C)" aria-label="Caption" alt="Caption"></li>' );
         const $last = $toolbar.children( "li" ).last();
         if( $last.length ) {
             $last.before( this.$captionButton );
@@ -46,7 +47,14 @@ class CChrome
             $toolbar.append( this.$captionButton );
         }
         this.$captionButton.toggle( p_hasCaptions )
-                           .find( "button" ).on( "click", () => this.toggleCaption() );
+                           .find( "img" ).on( "click", () => this.toggleCaption() )
+                                         .on( "keydown", ( event ) => {
+                                             if( event.key === "Enter" || event.key === " " ) {
+                                                 event.preventDefault();
+                                                 event.stopPropagation();
+                                                 this.toggleCaption();
+                                             }
+                                         } );
         this.applyCaption();
 
         // The controls stay while the mouse is over them
@@ -126,6 +134,6 @@ class CChrome
     applyCaption()
     {
         this.screen.classList.toggle( "captionHidden", this.captionHidden );
-        this.$captionButton.find( "button" ).attr( "aria-pressed", String( !this.captionHidden ) );
+        this.$captionButton.find( "img" ).attr( "aria-pressed", String( !this.captionHidden ) );
     }
 }
