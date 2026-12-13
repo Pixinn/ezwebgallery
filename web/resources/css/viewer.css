@@ -54,6 +54,7 @@
 .zoomWrapper {
     position: absolute;
     inset: 0;
+    box-sizing: border-box;     /* Its padding: the parts of the screen the photo leaves free */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -222,4 +223,13 @@ div.photoCaption {
 /* The photo grows or shrinks when the controls disappear or appear */
 #screenPhoto.photoResizing img.mainPhoto {
     transition: width var(--ezwg-transition), height var(--ezwg-transition);
+}
+
+#screenPhoto.photoResizing div.photoCaption {
+    transition: bottom var(--ezwg-transition);
+}
+
+/* Overrides the script's transition of the zoom, done by then */
+#screenPhoto.photoResizing .zoomWrapper {
+    transition: padding var(--ezwg-transition) !important;
 }

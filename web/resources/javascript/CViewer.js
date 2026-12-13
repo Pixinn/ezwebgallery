@@ -48,6 +48,7 @@ class CViewer
         this.isOpen = false;
         this.opening = false;
         this.resizeTimer = null;
+        this.safeAreaProbe = null;
         this.direction = 1;             // Of the last move: 1 forward, -1 backward
         this.dragAxis = null;           // x: carousel, y: closing, pan: zoomed photo, null: not known yet
         this.decoration = 0;            // Frame padding and photo border, around the image
@@ -166,19 +167,62 @@ class CViewer
     fit( p_id, p_fullScreen = false )
     {
         const largest = this.largestSize( p_id );
-        const margin = p_fullScreen ? { x: 0, y: 0 } : this.margin();
+        const margin = p_fullScreen ? { x: 0, top: 0, bottom: 0 } : this.margin();
         const width = Math.max( 1, this.viewport.clientWidth - 2 * margin.x - this.decoration );
-        const height = Math.max( 1, this.viewport.clientHeight - 2 * margin.y - this.decoration );
+        const height = Math.max( 1, this.viewport.clientHeight - margin.top - margin.bottom - this.decoration );
         const scale = Math.min( width / largest.width, height / largest.height, 1 );
         return { w: Math.round( largest.width * scale ), h: Math.round( largest.height * scale ) };
     }
 
-    // Around the photo, on a large screen while the controls are displayed. Otherwise, the photo takes all the space.
+    // Around the photo: it is centered in the rest of the screen.
+    // Never in the parts of the screen the device keeps (a phone's status bar, notch, home bar).
+    // While the controls are displayed, the photo is not under the toolbar; on a large screen, it is also
+    // away from the sides, and as far from the bottom as from the top. Without the controls, it takes
+    // all the rest of the screen.
     margin()
     {
-        const large = this.chrome.visible && this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500;
-        const toolbar = $( this.screen ).children( ".toolbar" ).outerHeight() || 0;
-        return large ? { x: 16, y: toolbar } : { x: 0, y: 0 };
+        const safe = this.safeArea();
+        const margin = { x: Math.max( safe.left, safe.right ), top: safe.top, bottom: safe.bottom };
+        if( this.chrome.visible ) {
+            // Its height includes the status bar's
+            const toolbar = $( this.screen ).children( ".toolbar" ).outerHeight() || 0;
+            margin.top = Math.max( margin.top, toolbar );
+            if( this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500 ) {
+                margin.x = Math.max( margin.x, 16 );
+                margin.bottom = Math.max( margin.bottom, toolbar );
+            }
+        }
+        return margin;
+    }
+
+    // Places the photo of a slide in the rest of the screen
+    place( p_slide )
+    {
+        const wrapper = p_slide.querySelector( ".zoomWrapper" );
+        if( wrapper ) {
+            const margin = this.margin();
+            wrapper.style.paddingTop = margin.top + "px";
+            wrapper.style.paddingBottom = margin.bottom + "px";
+        }
+    }
+
+    // The parts of the screen kept by the device, in CSS pixels (env(safe-area-inset-*))
+    safeArea()
+    {
+        if( !this.safeAreaProbe ) {
+            this.safeAreaProbe = document.createElement( "div" );
+            // Not fixed: Safari takes the colour of its bars from the fixed elements at the edges of the screen
+            this.safeAreaProbe.style.cssText = "position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;" +
+                "padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+            document.body.appendChild( this.safeAreaProbe );
+        }
+        const style = getComputedStyle( this.safeAreaProbe );
+        return {
+            top: parseFloat( style.paddingTop ) || 0,
+            right: parseFloat( style.paddingRight ) || 0,
+            bottom: parseFloat( style.paddingBottom ) || 0,
+            left: parseFloat( style.paddingLeft ) || 0
+        };
     }
 
     largestSize( p_id )
@@ -209,6 +253,7 @@ class CViewer
         const size = this.fit( p_id );
         image.style.width = size.w + "px";
         image.style.height = size.h + "px";
+        this.place( p_slide );
         // The photo if it is in the cache, its thumbnail otherwise
         const cached = this.cache.get( p_id );
         if( cached ) {
@@ -286,6 +331,10 @@ class CViewer
             const image = slide.querySelector( "img.mainPhoto" );
             image.style.width = size.w + "px";
             image.style.height = size.h + "px";
+            this.place( slide );
+            if( slide === this.carousel.currentSlide ) {
+                this.placeCaption( id );
+            }
             this.loadPhoto( slide, id, null, slide === this.carousel.currentSlide );
         }
     }
@@ -308,6 +357,19 @@ class CViewer
         const caption = this.photos[ p_id - 1 ].caption;
         this.caption.innerHTML = caption;
         this.caption.hidden = ( caption === "" );
+        this.placeCaption( p_id );
+    }
+
+    // The caption is over the bottom of the photo, away from the bottom of the screen:
+    // Safari (iOS 26) would colour its bar with it
+    placeCaption( p_id )
+    {
+        const height = this.viewport.clientHeight;
+        const margin = this.margin();
+        const frame = this.fit( p_id ).h + this.decoration;
+        const center = margin.top + ( height - margin.top - margin.bottom ) / 2;
+        const below = height - ( center + frame / 2 );
+        this.caption.style.bottom = Math.round( Math.max( below + 16, margin.bottom + 48 ) ) + "px";
     }
 
 

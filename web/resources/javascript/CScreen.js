@@ -39,6 +39,31 @@ class CScreen
         }
     }
 
+    // The browser's bars take the colour of the screen, not the colour of what it displayed before.
+    // Safari (iOS 26) colours its bars from what touches the edges of the window, and keeps that colour
+    // when it is hidden: a strip, fixed at the bottom, gives it the colour of the screen at each change.
+    lendColour()
+    {
+        const colour = this.$handle.css( "background-color" );
+        document.documentElement.style.backgroundColor = colour;
+        document.body.style.backgroundColor = colour;
+        let strip = document.getElementById( "edgeColour" );
+        if( !strip ) {
+            strip = document.createElement( "div" );
+            strip.id = "edgeColour";
+            strip.style.cssText = "position:fixed;left:0;right:0;bottom:0;height:1px;z-index:2147483647;pointer-events:none";
+            document.body.appendChild( strip );
+        }
+        strip.style.backgroundColor = colour;
+        let theme = document.querySelector( "meta[name='theme-color']" );
+        if( !theme ) {
+            theme = document.createElement( "meta" );
+            theme.name = "theme-color";
+            document.head.appendChild( theme );
+        }
+        theme.content = colour;
+    }
+
     hide()
     {
         if( this.isShown() ) {
@@ -65,6 +90,7 @@ class CScreenDeck
         }
         // The new screen is shown before the other is hidden: there is no blank frame in between.
         screen.show();
+        screen.lendColour();
         for( const other of this.screens ) {
             if( other !== screen ) {
                 other.hide();
