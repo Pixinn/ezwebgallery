@@ -20,6 +20,8 @@
 #include <QImage>
 #include <QRect>
 #include <QPainter>
+#include <QPainterPath>
+#include <QtMath>
 #include <QPen>
 #include <QFile>
 #include <QFontMetrics>
@@ -327,14 +329,26 @@ void CWatermark::setTaggedString( CTaggedString inText, QFont inFont, QColor inC
     fontMetrics = QFontMetrics( newFont );
     textBoundingRect = fontMetrics.boundingRect( inText.render() );
 
-    //Création de l'image avec le texte  la bonne taille
-    image = QImage( textBoundingRect.size(), QImage::Format_ARGB32 );
+    //The text is filled with its colour and outlined with black or white, the one contrasting with it:
+    //it can be read on any part of a photo.
+    //With the automatic colour, it is white outlined with black. CPhoto::watermark() swaps both colours
+    //on a light part of the photo.
+    const QColor fill = m_parameters.f_autocolor ? QColor( Qt::white ) : inColor;
+    const QColor outline = ( fill.lightnessF() > 0.5 ) ? QColor( Qt::black ) : QColor( Qt::white );
+    const qreal outlineWidth = qMax( 2.0, fontMetrics.height() * 0.08 );   //Half of it is outside the letters
+    const int margin = qCeil( outlineWidth );
+
+    QPainterPath path;
+    path.addText( margin - textBoundingRect.left(), margin - textBoundingRect.top(), newFont, inText.render() );
+
+    //The image of the text, with room for the outline
+    image = QImage( textBoundingRect.size() + QSize( 2 * margin, 2 * margin ), QImage::Format_ARGB32 );
     image.fill( Qt::transparent );
     QPainter painter( &image );
-    painter.setFont( newFont );
-    painter.setPen( QPen( inColor ) );
-    QRect rect( 0, 0, image.width(), image.height() );
-    painter.drawText( rect, Qt::AlignCenter | Qt::AlignVCenter, inText.render() );
+    painter.setRenderHint( QPainter::Antialiasing );
+    painter.strokePath( path, QPen( outline, outlineWidth, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin ) );
+    painter.fillPath( path, fill );
+    painter.end();
 
     //--- Rcupration par la classe drive de Magick::Image
     if( this->fromQImage( image ) ){
@@ -589,7 +603,8 @@ bool CPhoto::watermark(CWatermark watermarkImage, int position, int orientation,
             meanLuma = this->meanLightness( watermarkRectangle );
             //Inversion des couleurs du texte (blanc->noir) si luma > 0.5
             if( meanLuma > 0.5 ){
-                watermarkImage.negate( );
+                //Black text outlined with white. Only the colours are swapped, not the transparency.
+                watermarkImage.negateChannel( ChannelType( RedChannel | GreenChannel | BlueChannel ) );
             }
         }
 
