@@ -40,7 +40,7 @@ class CViewer
         this.gesture = new CGesture( this.viewport, this );
         this.zoom = new CZoomPan( this.viewport );
         this.zoom.settledEvent.subscribe( ( scale ) => this.onZoomed( scale ) );
-        this.chrome = new CChrome( p_$screen, this.photos.length, this.photos.some( ( photo ) => photo.caption !== "" ) );
+        this.chrome = new CChrome( p_$screen, this.photos.some( ( photo ) => photo.caption !== "" ) );
         // Without the controls, the photo fills the screen
         this.chrome.visibilityChangedEvent.subscribe( () => this.resizeSlides( true ) );
         this.viewport.tabIndex = -1;    // Receives the focus: the keyboard acts on the viewer
@@ -290,7 +290,6 @@ class CViewer
             this.url.onChanged( p_id );
         }
         this.loader.update( p_id, this.direction );
-        this.chrome.setCounter( p_id );
         this.$previous.toggleClass( "navHidden", p_id <= 1 );
         this.$next.toggleClass( "navHidden", p_id >= this.photos.length );
         const caption = this.photos[ p_id - 1 ].caption;

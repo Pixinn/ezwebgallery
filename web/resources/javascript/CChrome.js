@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// What is over the photo in the viewer: the toolbar, the arrows, the counter and the caption.
+// What is over the photo in the viewer: the toolbar, the arrows and the caption.
 // With a mouse, they appear when it moves and disappear when it stays still. With a finger, a tap
 // shows or hides them. The caption has its own switch, remembered by the browser.
 class CChrome
@@ -24,28 +24,26 @@ class CChrome
     static get IDLE_DELAY() { return 1500; }
     static get STORAGE_KEY() { return "ezwg.captionHidden"; }
 
-    constructor( p_$screen, p_nbPhotos, p_hasCaptions )
+    constructor( p_$screen, p_hasCaptions )
     {
         this.screen = p_$screen[ 0 ];
-        this.nbPhotos = p_nbPhotos;
         this.timer = null;
         this.hovered = false;       // The mouse is over a control: they stay
         this.captionHidden = CChrome.load();
         this.captionToggledEvent = new CEvent();
         this.visibilityChangedEvent = new CEvent();     // The controls appeared or disappeared: true / false
 
-        // The counter and the caption's switch, in the viewer's toolbar, before the EZWebGallery link
+        // The caption's switch, in the viewer's toolbar, before the EZWebGallery link
         const $toolbar = p_$screen.children( ".toolbar" );
-        this.$counter = $( '<li class="toolbarCounter" aria-live="polite"></li>' );
         this.$captionButton = $( '<li class="toolbarCaption"><button type="button" class="button_caption" title="Caption (C)" aria-label="Caption">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>' +
             '<path d="M6 11h12M6 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>' );
         const $last = $toolbar.children( "li" ).last();
         if( $last.length ) {
-            $last.before( this.$counter, this.$captionButton );
+            $last.before( this.$captionButton );
         }
         else {
-            $toolbar.append( this.$counter, this.$captionButton );
+            $toolbar.append( this.$captionButton );
         }
         this.$captionButton.toggle( p_hasCaptions )
                            .find( "button" ).on( "click", () => this.toggleCaption() );
@@ -115,11 +113,6 @@ class CChrome
         else {
             this.show( false );
         }
-    }
-
-    setCounter( p_id )
-    {
-        this.$counter.text( p_id + " / " + this.nbPhotos );
     }
 
     toggleCaption()

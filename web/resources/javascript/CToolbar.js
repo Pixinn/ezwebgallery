@@ -65,7 +65,7 @@ class CToolbar
         CToolbar.contrast();
     }
 
-    // The buttons drawn by the script (counter, caption...) are white on a dark toolbar, black on a light one
+    // The buttons drawn by the script (the caption's switch) are white on a dark toolbar, black on a light one
     static contrast()
     {
         $( ".toolbar" ).each( ( index, toolbar ) => {

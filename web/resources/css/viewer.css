@@ -182,16 +182,7 @@ div.photoCaption {
     }
 }
 
-/* The counter and the caption's switch, drawn with the toolbar's colour */
-.toolbar .toolbarCounter {
-    display: flex;
-    align-items: center;
-    padding: 0 0.5em;
-    font-family: system-ui, sans-serif;
-    font-size: calc(var(--ezwg-toolbar-height) * 0.32);
-    white-space: nowrap;
-}
-
+/* The caption's switch, drawn with the toolbar's colour */
 /* As tall as the drawing of the skin's buttons, inside their image */
 .toolbar .toolbarCaption {
     display: flex;
