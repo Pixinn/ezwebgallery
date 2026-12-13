@@ -41,9 +41,13 @@ class CViewer
         this.zoom = new CZoomPan( this.viewport );
         this.zoom.settledEvent.subscribe( ( scale ) => this.onZoomed( scale ) );
         this.chrome = new CChrome( p_$screen, this.photos.length, this.photos.some( ( photo ) => photo.caption !== "" ) );
+        // Without the controls, the photo fills the screen
+        this.chrome.visibilityChangedEvent.subscribe( () => this.resizeSlides( true ) );
         this.viewport.tabIndex = -1;    // Receives the focus: the keyboard acts on the viewer
 
         this.isOpen = false;
+        this.opening = false;
+        this.resizeTimer = null;
         this.direction = 1;             // Of the last move: 1 forward, -1 backward
         this.dragAxis = null;           // x: carousel, y: closing, pan: zoomed photo, null: not known yet
         this.decoration = 0;            // Frame padding and photo border, around the image
@@ -87,11 +91,14 @@ class CViewer
             this.isOpen = true;
             this.url.onOpened( p_id );       // First: the photo's entry must follow the index's in the history
             this.openedEvent.fire( p_id );   // The screen is displayed: its size is known
+            // With a mouse, the controls disappear after a while; with a finger, a tap hides them.
+            // First: the size of the photo depends on them.
+            this.opening = true;
+            this.chrome.show( window.matchMedia( "(hover: hover)" ).matches );
+            this.opening = false;
             this.measure();
             this.carousel.show( p_id );
             this.viewport.focus( { preventScroll: true } );
-            // With a mouse, the controls disappear after a while; with a finger, a tap hides them
-            this.chrome.show( window.matchMedia( "(hover: hover)" ).matches );
         }
         else if( p_id !== this.current ) {
             this.carousel.show( p_id );
@@ -154,21 +161,22 @@ class CViewer
         return { wrapper: wrapper, frame: frame, image: image };
     }
 
-    // The size of a photo on the screen: as large as possible, but not larger than its largest file
-    fit( p_id )
+    // The size of a photo on the screen: as large as possible, but not larger than its largest file.
+    // p_fullScreen: the size without the controls, whether they are displayed or not.
+    fit( p_id, p_fullScreen = false )
     {
         const largest = this.largestSize( p_id );
-        const margin = this.margin();
+        const margin = p_fullScreen ? { x: 0, y: 0 } : this.margin();
         const width = Math.max( 1, this.viewport.clientWidth - 2 * margin.x - this.decoration );
         const height = Math.max( 1, this.viewport.clientHeight - 2 * margin.y - this.decoration );
         const scale = Math.min( width / largest.width, height / largest.height, 1 );
         return { w: Math.round( largest.width * scale ), h: Math.round( largest.height * scale ) };
     }
 
-    // Around the photo, on a large screen. On a small one, the photo takes all the space.
+    // Around the photo, on a large screen while the controls are displayed. Otherwise, the photo takes all the space.
     margin()
     {
-        const large = this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500;
+        const large = this.chrome.visible && this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500;
         const toolbar = $( this.screen ).children( ".toolbar" ).outerHeight() || 0;
         return large ? { x: 16, y: toolbar } : { x: 0, y: 0 };
     }
@@ -214,10 +222,11 @@ class CViewer
         this.loadPhoto( p_slide, p_id );
     }
 
-    // The file of a photo suited to its size on the screen
+    // The file of a photo suited to its size on the screen without the controls:
+    // displaying them or not never loads another file
     fileFor( p_id )
     {
-        this.strategy.setSpace( this.fit( p_id ) );
+        this.strategy.setSpace( this.fit( p_id, true ) );
         const file = this.strategy.getImage( p_id );
         return { id: p_id, set: file.set, url: file.url, width: file.size.w };
     }
@@ -247,15 +256,30 @@ class CViewer
         this.zoom.reset( 0 );
         this.carousel.layout();
         this.carousel.setOffset( 0, 0 );
+        this.resizeSlides( false );
+    }
+
+    // Sizes the photos to the space they have. A zoomed photo keeps its size until it is zoomed out.
+    resizeSlides( p_animated )
+    {
+        if( !this.isOpen || this.opening ) {
+            return;
+        }
+        clearTimeout( this.resizeTimer );
+        this.screen.classList.toggle( "photoResizing", p_animated );
+        if( p_animated ) {
+            this.resizeTimer = setTimeout( () => this.screen.classList.remove( "photoResizing" ), 400 );
+        }
         for( const slide of this.carousel.slides ) {
             const id = parseInt( slide.dataset.id, 10 );
-            if( id ) {
-                const size = this.fit( id );
-                const image = slide.querySelector( "img.mainPhoto" );
-                image.style.width = size.w + "px";
-                image.style.height = size.h + "px";
-                this.loadPhoto( slide, id );
+            if( !id || ( this.zoom.zoomed && slide === this.carousel.currentSlide ) ) {
+                continue;
             }
+            const size = this.fit( id );
+            const image = slide.querySelector( "img.mainPhoto" );
+            image.style.width = size.w + "px";
+            image.style.height = size.h + "px";
+            this.loadPhoto( slide, id );
         }
     }
 
@@ -426,7 +450,12 @@ class CViewer
     {
         const slide = this.carousel.currentSlide;
         const id = parseInt( slide.dataset.id, 10 );
-        if( !id || p_scale <= 1.01 ) {
+        if( p_scale <= 1.01 ) {
+            // Back to the whole photo: the size it should have now
+            this.resizeSlides( true );
+            return;
+        }
+        if( !id ) {
             return;
         }
         const needed = slide.querySelector( "img.mainPhoto" ).offsetWidth * p_scale * ( window.devicePixelRatio || 1 );

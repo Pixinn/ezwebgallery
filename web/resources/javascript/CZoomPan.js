@@ -55,10 +55,14 @@ class CZoomPan
     // Back to fitting the screen. Without animation, for the photos leaving the screen.
     reset( p_duration = 0 )
     {
+        const wasZoomed = this.zoomed;
         this.scale = 1;
         this.x = 0;
         this.y = 0;
         this.apply( p_duration );
+        if( wasZoomed ) {
+            this.settledEvent.fire( 1 );
+        }
     }
 
     apply( p_duration )
@@ -118,7 +122,6 @@ class CZoomPan
     {
         if( this.zoomed ) {
             this.reset( CZoomPan.DURATION );
-            this.settledEvent.fire( 1 );
         }
         else {
             this.zoomTo( Math.min( 2.5, this.maxScale ), p_clientX, p_clientY, CZoomPan.DURATION );

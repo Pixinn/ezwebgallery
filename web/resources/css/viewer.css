@@ -227,3 +227,8 @@ div.photoCaption {
     outline: 2px solid var(--ezwg-focus-color);
     outline-offset: 2px;
 }
+
+/* The photo grows or shrinks when the controls disappear or appear */
+#screenPhoto.photoResizing img.mainPhoto {
+    transition: width var(--ezwg-transition), height var(--ezwg-transition);
+}

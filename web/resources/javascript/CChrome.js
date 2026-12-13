@@ -32,6 +32,7 @@ class CChrome
         this.hovered = false;       // The mouse is over a control: they stay
         this.captionHidden = CChrome.load();
         this.captionToggledEvent = new CEvent();
+        this.visibilityChangedEvent = new CEvent();     // The controls appeared or disappeared: true / false
 
         // The counter and the caption's switch, in the viewer's toolbar, before the EZWebGallery link
         const $toolbar = p_$screen.children( ".toolbar" );
@@ -83,7 +84,10 @@ class CChrome
     show( p_autoHide = true )
     {
         clearTimeout( this.timer );
-        this.screen.classList.remove( "chromeHidden" );
+        if( !this.visible ) {
+            this.screen.classList.remove( "chromeHidden" );
+            this.visibilityChangedEvent.fire( true );
+        }
         if( p_autoHide && !this.hovered ) {
             this.timer = setTimeout( () => this.hide(), CChrome.IDLE_DELAY );
         }
@@ -96,7 +100,10 @@ class CChrome
         if( this.screen.querySelector( ".toolbar :focus-visible, .navButton:focus-visible" ) ) {
             return;
         }
-        this.screen.classList.add( "chromeHidden" );
+        if( this.visible ) {
+            this.screen.classList.add( "chromeHidden" );
+            this.visibilityChangedEvent.fire( false );
+        }
     }
 
     // A tap with a finger
