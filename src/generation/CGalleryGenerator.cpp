@@ -320,6 +320,26 @@ bool CGalleryGenerator::generateFileStructure( )
             QDir( thumbsDir.absoluteFilePath( subDir ) ).removeRecursively();
         }
     }
+    //A single file per photo, in WebP: the former sets of photos (res2, res3...) and the JPEG files are removed.
+    //The gallery's thumbnail, in images/, stays a JPEG: social networks expect one.
+    QDir photosDir( outPath.absoluteFilePath( PHOTOSPATH ) );
+    for( const QString& subDir : photosDir.entryList( QDir::Dirs | QDir::NoDotAndDotDot ) ) {
+        if( formerThumbSet.match( subDir ).hasMatch() && subDir != QString(RESOLUTIONPATH) + "1" ) {
+            QDir( photosDir.absoluteFilePath( subDir ) ).removeRecursively();
+        }
+    }
+    QStringList generatedDirs;
+    generatedDirs << photosDir.absoluteFilePath( QString(RESOLUTIONPATH) + "1" );
+    for( const QString& subDir : thumbsDir.entryList( QDir::Dirs | QDir::NoDotAndDotDot ) ) {
+        generatedDirs << thumbsDir.absoluteFilePath( subDir );
+    }
+    for( const QString& dirPath : generatedDirs ) {
+        QDir dir( dirPath );
+        for( const QString& jpeg : dir.entryList( QStringList() << QString("*") + IMAGEFILEEXTENSION, QDir::Files ) ) {
+            dir.remove( jpeg );
+        }
+    }
+
     for(int i = 1; i <= m_feeder.getPhotoSizes().size(); i++){
         if( !outPath.mkpath( photosFilesPath + QString::number(i) ) ){
             m_msgErrorList.append( PtrMessage(new CError(CError::error(CError::DirectoryCreation), photosFilesPath + QString::number(i))) );
@@ -414,9 +434,9 @@ int CGalleryGenerator::generatePhotos( )
     int idPhotoToProcess = 1;
 
     //- Sharpening options cf. http://redskiesatnight.com/2005/04/06/sharpening-using-image-magick/
-    // Seulement si OPTIMIZE_QUALITY
+    // Not applied when its amount is 0
     t_sharpening sharpening; //Mmes paramtres de sharpening pour toutes les photos (non appliqu aux vignettes)
-    if( m_feeder.getProjectParams().m_photosConfig.imageOptimizationStrategy == t_photosConf::OPTIMIZE_QUALITY )
+    if( m_feeder.getProjectParams().m_photosConfig.sharpeningAmount > 0 )
     {
         sharpening.amount = ((double)m_feeder.getProjectParams().m_photosConfig.sharpeningAmount)/100.0;
         sharpening.radius =  m_feeder.getProjectParams().m_photosConfig.sharpeningRadius;
@@ -497,7 +517,7 @@ bool CGalleryGenerator::generateJsFiles( )
     jsonPhotosProperties.addNumber( "cacheSize", m_feeder.getProjectParams().m_galleryConfig.prefetchCacheSize );
     jsonPhotosProperties.addNumber( "prefetchSize", m_feeder.getProjectParams().m_galleryConfig.nbPhotosToPrefetch );
     jsonPhotosProperties.addBoolean( "rightClickEnabled", m_feeder.getProjectParams().m_galleryConfig.f_rightClickEnabled );
-    jsonPhotosProperties.addNumber( "qualityStrategy", m_feeder.getProjectParams().m_photosConfig.imageOptimizationStrategy );
+    jsonPhotosProperties.addNumber( "qualityStrategy", 0 );   //A single file per photo: no choice to make
     jsonPhotosProperties.addNumber( "first", 1 );
     jsonPhotosProperties.addString( "smallestSet", QString(RESOLUTIONPATH) + QString::number( m_feeder.getPhotoSizes().size() ) );
     jsonPhotosProperties.addString( "largetSet", QString(RESOLUTIONPATH) + QString::number( 1 ) );

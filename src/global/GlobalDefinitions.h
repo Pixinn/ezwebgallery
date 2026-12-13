@@ -56,7 +56,8 @@
 #define RESIMGPATH              "resources/images"
 #define RESEMOTICONSPATH        "resources/images/smileys/"
 #define JSPATH                  "resources/javascript"
-#define IMAGEFILEEXTENSION      ".jpg"
+#define IMAGEFILEEXTENSION      ".jpg"   //Of the source photos, removed from the generated files' names
+#define OUTPUTIMAGEEXTENSION    ".webp"  //Of the generated photos and thumbnails
 
 
 /**** skins ****/

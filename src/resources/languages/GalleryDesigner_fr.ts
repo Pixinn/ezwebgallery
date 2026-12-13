@@ -12,7 +12,7 @@
 <context>
     <name>CGalleryGenerator</name>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="115"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="82"/>
         <source>No error.</source>
         <translation>Pas d&apos;erreur.</translation>
     </message>
@@ -29,13 +29,13 @@
         <translation type="obsolete">Erreur inconnue.</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="244"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="303"/>
         <source>Generating the file structure...</source>
         <translation>Production de l&apos;arborescence...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="373"/>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="742"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="461"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="837"/>
         <source>Generating the photos : </source>
         <translation>Production des photos : </translation>
     </message>
@@ -44,32 +44,32 @@
         <translation type="obsolete">Génération du thème...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="152"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="118"/>
         <source>Initialization...</source>
         <translation>Initialisation...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="390"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="478"/>
         <source>Cannot connect photoprocessor: </source>
         <translation>Impossible de se connecter au processeur de photos : </translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="556"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="642"/>
         <source>Skinning...</source>
         <translation>Application du thème...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="671"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="764"/>
         <source>Photo gallery designed and generated using EZWebGallery.</source>
         <translation>Album photo conçu et produit avec EZWebGallery.</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="684"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="777"/>
         <source>Previous photo</source>
         <translation>Photo précédante</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="688"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="781"/>
         <source>Next photo</source>
         <translation>Photo suivante</translation>
     </message>
@@ -78,7 +78,7 @@
         <translation type="obsolete">Parcourir la galerie</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="758"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="853"/>
         <source>Unspecified.</source>
         <translation>Indéfinie.</translation>
     </message>
@@ -86,22 +86,22 @@
 <context>
     <name>CImagePicker</name>
     <message>
-        <location filename="../../widgets/CImagePicker.cpp" line="34"/>
+        <location filename="../../widgets/CImagePicker.cpp" line="35"/>
         <source>no image</source>
         <translation>pas d&apos;image</translation>
     </message>
     <message>
-        <location filename="../../widgets/CImagePicker.cpp" line="43"/>
+        <location filename="../../widgets/CImagePicker.cpp" line="44"/>
         <source>Right-click to remove the current image.</source>
         <translation>Clic droit pour enlever l&apos;image.</translation>
     </message>
     <message>
-        <location filename="../../widgets/CImagePicker.cpp" line="75"/>
+        <location filename="../../widgets/CImagePicker.cpp" line="76"/>
         <source>Choose an Image</source>
         <translation>Choisissez une image</translation>
     </message>
     <message>
-        <location filename="../../widgets/CImagePicker.cpp" line="76"/>
+        <location filename="../../widgets/CImagePicker.cpp" line="77"/>
         <source>Image Files (*.png *.jpg)</source>
         <translation>Fichiers image (*.png *.jpg)</translation>
     </message>
@@ -153,12 +153,12 @@
         <translation type="obsolete"> n&apos;éxiste pas</translation>
     </message>
     <message>
-        <location filename="../../CProjectParameters.cpp" line="312"/>
+        <location filename="../../CProjectParameters.cpp" line="335"/>
         <source>Folder doesnt exist: </source>
         <translation>Répertoire inexistant : </translation>
     </message>
     <message>
-        <location filename="../../CProjectParameters.cpp" line="355"/>
+        <location filename="../../CProjectParameters.cpp" line="390"/>
         <source>Importing deprecated project: </source>
         <translation>Import d&apos;un ancien projet: </translation>
     </message>
@@ -170,7 +170,7 @@
         <translation type="obsolete">Pas d&apos;erreur.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="611"/>
+        <location filename="../../CSkinParameters.cpp" line="585"/>
         <source>Cannot overwrite default skin.</source>
         <translation>Imposible d&apos;écraser le thème par défaut.</translation>
     </message>
@@ -179,22 +179,22 @@
         <translation type="obsolete">Le répertoire de destination n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="728"/>
+        <location filename="../../CSkinParameters.cpp" line="702"/>
         <source>An error occurred while loading the skin file </source>
         <translation>Une erreur est survenue lors du chargement du thème </translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="750"/>
+        <location filename="../../CSkinParameters.cpp" line="724"/>
         <source>invalid character in filename.</source>
         <translation>caractère non valide dans le nom du fichier.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="755"/>
+        <location filename="../../CSkinParameters.cpp" line="729"/>
         <source>Button &quot;Previous&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Précédante&quot; - une image est nécessaire.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="758"/>
+        <location filename="../../CSkinParameters.cpp" line="732"/>
         <source>Button &quot;Next&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Suivante&quot; - une image est nécessaire.</translation>
     </message>
@@ -218,48 +218,48 @@
 <context>
     <name>CTerminalUi</name>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="81"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="80"/>
         <source>Generation cancelled.</source>
         <translation>Production annulée.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="87"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="86"/>
         <source>Generation successfully completed.</source>
         <translation>Production terminée avec succès.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="98"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="97"/>
         <source>INFO</source>
         <translation>INFO</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="104"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="103"/>
         <source>WARNING</source>
         <translation>ATTENTION</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="111"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="110"/>
         <source>ERROR</source>
         <translation>ERREUR</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="119"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="118"/>
         <source>EZWebGallery started.</source>
         <translation>EZWebGallery démarré.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="127"/>
-        <location filename="../../ui/CTerminalUi.cpp" line="144"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="126"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="143"/>
         <source> loaded.</source>
         <translation> chargé.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="130"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="129"/>
         <source>Cannot load the project: </source>
         <translation>Impossible de charger le projet: </translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="131"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="130"/>
         <source>Usage: ezwebgallery [project file to load]</source>
         <translation>Usage: ezwebgallery [ficher projet]</translation>
     </message>
@@ -272,27 +272,27 @@
         <translation type="obsolete">Impossible de charger le thème: </translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="150"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="149"/>
         <source>Creating the output folder: </source>
         <translation>Création du répertoire de sortie: </translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="152"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="151"/>
         <source>Output folder successfully created.</source>
         <translation>Répertoire de sortie créé avec succes.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="172"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="171"/>
         <source>Photos to be processed:</source>
         <translation>Photos à traiter :</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="180"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="179"/>
         <source>The gallery could not be properly generated.</source>
         <translation>La galerie n&apos;a pas pu être produite correctement.</translation>
     </message>
     <message>
-        <location filename="../../ui/CTerminalUi.cpp" line="191"/>
+        <location filename="../../ui/CTerminalUi.cpp" line="190"/>
         <source>Canceling...</source>
         <translation>Annulation en cours...</translation>
     </message>
@@ -385,7 +385,7 @@
         <translation type="obsolete">Votre thème a été modifié.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="526"/>
+        <location filename="../../ui/mainwin.cpp" line="501"/>
         <source>Open a project</source>
         <translation>Ouvrir un projet</translation>
     </message>
@@ -410,7 +410,7 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete">Veuillez indiquer l&apos;emplacement des photos du projet.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="663"/>
+        <location filename="../../ui/mainwin.cpp" line="638"/>
         <source>Save a project</source>
         <translation>Enregistrer un projet</translation>
     </message>
@@ -443,8 +443,8 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete"> Certaines photos sont introuvables dans ce répertoire.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="643"/>
-        <location filename="../../ui/mainwin.cpp" line="681"/>
+        <location filename="../../ui/mainwin.cpp" line="618"/>
+        <location filename="../../ui/mainwin.cpp" line="656"/>
         <source>The session could not be saved.</source>
         <translation>La session n&apos;a pas pu être sauvée.</translation>
     </message>
@@ -453,28 +453,28 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete">&lt;b&gt;EZWebGallery&lt;/b&gt;, copyright 2010 &lt;a href=&quot;http://www.pixinn.net/&quot;&gt;Christophe Meneboeuf&lt;/a&gt;.&lt;br&gt;&lt;br&gt;Ce logiciel est un &lt;b&gt;FREEWARE&lt;/b&gt;. Vous pouvez le copier et l&apos;utiliser sans condition, mais vous n&apos;êtes pas autorisé à le modifier. Il est fourni en l&apos;état et nous déclinons toute responsabilité en cas de dommage causé à votre ordinateur ou à vos logiciels.&lt;br&gt;Veuillez lire le fichier &quot;ReadMe.txt&quot; pour de plus amples détails.&lt;br&gt;&lt;br&gt;Téléchargez la dernière version &lt;a href=&quot;http://ezwebgallery.pixinn.net/&quot;&gt;ici&lt;/a&gt;.&lt;br&gt;Suivez les nouveautés sur &lt;a href=&quot;http://www.twitter.com/pixinn/&quot;&gt;Twitter&lt;/a&gt;.&lt;br&gt;Vous pouvez nous joindre à cette adresse: ezwebgallery@pixinn.net</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="838"/>
+        <location filename="../../ui/mainwin.cpp" line="806"/>
         <source>Please select an input directory containing your pictures.</source>
         <translation>Choisissez le répertoire d&apos;entrée contenant vos photos.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="882"/>
+        <location filename="../../ui/mainwin.cpp" line="850"/>
         <source>Please select the output directory.</source>
         <translation>Choisissez le répertoire de sortie où sera générée la gallerie.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="919"/>
+        <location filename="../../ui/mainwin.cpp" line="887"/>
         <source>Some configuration fields were not properly set.</source>
         <translation>Certains champs de configuration n&apos;ont pas été remplis correctement.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="943"/>
+        <location filename="../../ui/mainwin.cpp" line="911"/>
         <source>Your skin is not valid.                                                                                </source>
         <comment>Please leave 60 blank space !</comment>
         <translation>Votre thème n&apos;est pas valide.                                                                                </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="951"/>
+        <location filename="../../ui/mainwin.cpp" line="919"/>
         <source>Building photo list.</source>
         <translation>Construction de la liste de photos.</translation>
     </message>
@@ -509,7 +509,7 @@ Les légendes ont automatiquement été réassociées à une photo, mais cela a 
         <translation type="obsolete">&lt;b&gt;EZWebGallery&lt;/b&gt;, copyright 2010 &lt;a href=&quot;http://www.pixinn.net/&quot;&gt;Christophe Meneboeuf&lt;/a&gt;.&lt;br&gt;&lt;br&gt;Ce logiciel est un&lt;b&gt;FREEWARE&lt;/b&gt;.Vous pouvez le copier et l&apos;utiliser sans restriction, mais vous n&apos;êtes pas autorisé à le modifier. Il est fourni en l&apos;état et nous déclinons toute responsabilité en cas de dommage causé à votre ordinateur ou à vos logiciels.&lt;br&gt;Veuillez lire le fichier &quot;ReadMe.txt&quot; pour de plus amples informations.&lt;br&gt;&lt;br&gt;Téléchargez la dernière version &lt;a href=&quot;http://ezwebgallery.org/&quot;&gt;ici&lt;/a&gt;.&lt;br&gt;Suivez les nouveautés sur &lt;a href=&quot;http://www.twitter.com/pixinn/&quot;&gt;Twitter&lt;/a&gt;.&lt;br&gt;Vous pouvez nous joindre à cette adresse : christophe@xtof.info</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="279"/>
+        <location filename="../../ui/mainwin.cpp" line="252"/>
         <source>TAG list</source>
         <translation>Liste des TAGs</translation>
     </message>
@@ -518,7 +518,7 @@ Les légendes ont automatiquement été réassociées à une photo, mais cela a 
         <translation type="obsolete">&lt;b&gt;EZWebGallery&lt;/b&gt;, copyright 2010 &lt;a href=&quot;http://www.pixinn.net/&quot;&gt;Christophe Meneboeuf&lt;/a&gt;.&lt;br&gt;&lt;br&gt;Ce logiciel est un&lt;b&gt;FREEWARE&lt;/b&gt;.Vous pouvez le copier et l&apos;utiliser sans restriction, mais vous n&apos;êtes pas autorisé à le modifier. Il est fourni en l&apos;état et nous déclinons toute responsabilité en cas de dommage causé à votre ordinateur ou à vos logiciels.&lt;br&gt;Veuillez lire le fichier &quot;ReadMe.txt&quot; pour de plus amples informations.&lt;br&gt;&lt;br&gt;Téléchargez la dernière version &lt;a href=&quot;http://www.ezwebgallery.org/&quot;&gt;ici&lt;/a&gt;.&lt;br&gt;Suivez les nouveautés sur &lt;a href=&quot;http://www.twitter.com/pixinn/&quot;&gt;Twitter&lt;/a&gt;.&lt;br&gt;Vous pouvez nous joindre à cette adresse : christophe@xtof.info</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="274"/>
+        <location filename="../../ui/mainwin.cpp" line="247"/>
         <source>Logs</source>
         <translation>Logs</translation>
     </message>
@@ -560,12 +560,12 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Chargement du thème par défault.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="603"/>
+        <location filename="../../ui/mainwin.cpp" line="578"/>
         <source>Skin loaded: </source>
         <translation>Thème chargé : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="758"/>
+        <location filename="../../ui/mainwin.cpp" line="726"/>
         <source>About EZWebGallery - build date: </source>
         <translation>A propos d&apos;EZWebGallery - date de compilation : </translation>
     </message>
@@ -574,96 +574,96 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="vanished">A propos d&apos;EasyExif</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="977"/>
+        <location filename="../../ui/mainwin.cpp" line="945"/>
         <source>No photo to process!</source>
         <translation>Pas de photo à traiter !</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1001"/>
+        <location filename="../../ui/mainwin.cpp" line="969"/>
         <source>Displaying thumbnail: </source>
         <translation>Affichage de la vignette : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1031"/>
+        <location filename="../../ui/mainwin.cpp" line="1016"/>
         <source>Clearing thumbnails</source>
         <translation>Effacement des vignettes</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1131"/>
+        <location filename="../../ui/mainwin.cpp" line="1117"/>
         <source>Skin Path: </source>
         <translation>Fichier thème : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1148"/>
+        <location filename="../../ui/mainwin.cpp" line="1134"/>
         <source>The input directory does not exist.</source>
         <comment>Check before gallery generation</comment>
         <translation>Le répertoire d&apos;entrée n&apos;éxiste pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1152"/>
+        <location filename="../../ui/mainwin.cpp" line="1138"/>
         <source>You have to define a title for your gallery.</source>
         <comment>Check before gallery generation</comment>
         <translation>Vous devez donner un titre à votre galerie.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1156"/>
+        <location filename="../../ui/mainwin.cpp" line="1142"/>
         <source>The output directory does not exist.</source>
         <comment>Check before gallery generation</comment>
         <translation>Le répertoire de destination n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1217"/>
+        <location filename="../../ui/mainwin.cpp" line="1203"/>
         <source>Do you want to save your changes?</source>
         <translation>Voulez vous enregistrer les changements?</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1223"/>
+        <location filename="../../ui/mainwin.cpp" line="1209"/>
         <source>Your project has been modified.</source>
         <translation>Votre projet a été modifié.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1237"/>
+        <location filename="../../ui/mainwin.cpp" line="1223"/>
         <source>Your project and your skin have been modified.</source>
         <translation>Votre projet et votre thème ont été modifiés.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1263"/>
+        <location filename="../../ui/mainwin.cpp" line="1249"/>
         <source>You are opening a project made with a version of EZWebGallery more recent than this one. Some parameters may get lost.</source>
         <translation>Vous essayer d&apos;ouvrir un projet réalisé avec une version d&apos;EZWebGallery plus récente. Certains paramètres pourraient être perdus.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1348"/>
+        <location filename="../../ui/mainwin.cpp" line="1334"/>
         <source>this directory does not exist.</source>
         <translation>ce répertoire n&apos;éxiste pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2264"/>
-        <location filename="../../ui/mainwin.cpp" line="1167"/>
+        <location filename="../../ui/mainwin.ui" line="1982"/>
+        <location filename="../../ui/mainwin.cpp" line="1153"/>
         <source>&amp;Generate</source>
         <translation>&amp;Produire</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1173"/>
+        <location filename="../../ui/mainwin.cpp" line="1159"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Annuler</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="870"/>
+        <location filename="../../ui/mainwin.cpp" line="838"/>
         <source>Invalid directory.</source>
         <translation>Répertoire non-valide.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="187"/>
+        <location filename="../../ui/mainwin.cpp" line="160"/>
         <source>Forced Stop</source>
         <translation>Arrêt forcé</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="206"/>
+        <location filename="../../ui/mainwin.cpp" line="179"/>
         <source>Generation cancelled. Gallery&apos;s files are out of sync and have to be produced again.</source>
         <translation>Production annulée. Les fichiers de la galerie sont certainement erronés et doivent être à nouveau produits.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="230"/>
+        <location filename="../../ui/mainwin.cpp" line="203"/>
         <source>Generation successfully completed.</source>
         <translation>Production terminée avec succès.</translation>
     </message>
@@ -672,15 +672,15 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Le répertoire de sortie n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1349"/>
+        <location filename="../../ui/mainwin.cpp" line="1335"/>
         <source>Do you want to create it ?</source>
         <translation>Voulez-vous le créer ?</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="196"/>
-        <location filename="../../ui/mainwin.cpp" line="610"/>
-        <location filename="../../ui/mainwin.cpp" line="942"/>
-        <location filename="../../ui/mainwin.cpp" line="1362"/>
+        <location filename="../../ui/mainwin.cpp" line="169"/>
+        <location filename="../../ui/mainwin.cpp" line="585"/>
+        <location filename="../../ui/mainwin.cpp" line="910"/>
+        <location filename="../../ui/mainwin.cpp" line="1348"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -693,12 +693,12 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Le répertoire d&apos;entrée ne contient pas de photo !</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="985"/>
+        <location filename="../../ui/mainwin.cpp" line="953"/>
         <source>Canceling...</source>
         <translation>Annulation en cours...</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1014"/>
+        <location filename="../../ui/mainwin.cpp" line="981"/>
         <source>No preview available.</source>
         <translation>Pas de vignette disponible.</translation>
     </message>
@@ -768,7 +768,7 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Nombre de ligne de la mosaïque de vignette sur la page d&apos;index.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="630"/>
+        <location filename="../../ui/mainwin.ui" line="618"/>
         <source>Height of the rows of thumbnails on the index page. The rows are lower on small screens.</source>
         <translation>Hauteur des rangées de vignettes sur la page d&apos;index. Les rangées sont moins hautes sur les petits écrans.</translation>
     </message>
@@ -781,19 +781,16 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Taille maximale d&apos;une photo affichée.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1171"/>
         <source>Quality of the displayed photo. More quality means that your gallery will need more disk space and will be slower to display.</source>
-        <translation>Qualité des photos affichées. Une meilleur qualité nécessitera plus d&apos;espace de stockage et les photos seront plus lente à afficher.</translation>
+        <translation type="vanished">Qualité des photos affichées. Une meilleur qualité nécessitera plus d&apos;espace de stockage et les photos seront plus lente à afficher.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1096"/>
         <source>Number of resolutions of  the generated photo. More resolutions means that the displayed pictures will be more adapted to the screen resolution of the viewer. But your gallery will need more disk space.</source>
-        <translation>Nombre de résolutions intermédiares des photos. Plus de résolution et les photos s&apos;justeront mieux à la taille de l&apos;écran des visiteurs. Mais la galerie nécessitera plus d&apos;espace de stockage.</translation>
+        <translation type="vanished">Nombre de résolutions intermédiares des photos. Plus de résolution et les photos s&apos;justeront mieux à la taille de l&apos;écran des visiteurs. Mais la galerie nécessitera plus d&apos;espace de stockage.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="736"/>
         <source>Optimize image quality</source>
-        <translation>Optimiser la qualité d&apos;image</translation>
+        <translation type="vanished">Optimiser la qualité d&apos;image</translation>
     </message>
     <message>
         <source>Optimize screen space usage</source>
@@ -841,7 +838,7 @@ Some photos cannot be found. They will be removed from the project.
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="516"/>
-        <location filename="../../ui/mainwin.ui" line="2390"/>
+        <location filename="../../ui/mainwin.ui" line="2108"/>
         <source>&amp;Open</source>
         <translation>&amp;Ouvrir</translation>
     </message>
@@ -860,37 +857,42 @@ Some photos cannot be found. They will be removed from the project.
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="623"/>
+        <location filename="../../ui/mainwin.ui" line="625"/>
         <source>Small</source>
         <translation>Petite</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="628"/>
+        <location filename="../../ui/mainwin.ui" line="630"/>
         <source>Medium</source>
         <translation>Moyenne</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="633"/>
+        <location filename="../../ui/mainwin.ui" line="635"/>
         <source>Large</source>
         <translation>Grande</translation>
     </message>
     <message>
+        <location filename="../../ui/mainwin.ui" line="708"/>
         <source>Width</source>
-        <translation type="obsolete">Largeur</translation>
+        <translation>Largeur</translation>
     </message>
     <message>
+        <location filename="../../ui/mainwin.ui" line="735"/>
+        <source>Maximum width of the photos. A single file is generated for each photo: browsers scale it to the screen.</source>
+        <translation>Largeur maximale des photos. Un seul fichier est produit pour chaque photo : le navigateur l&apos;adapte à l&apos;écran.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="782"/>
         <source>Height</source>
-        <translation type="obsolete">Hauteur</translation>
+        <translation>Hauteur</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="752"/>
         <source>Optimization strategy</source>
-        <translation>Stratégie d&apos;optimisation</translation>
+        <translation type="vanished">Stratégie d&apos;optimisation</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="731"/>
         <source>Optimize usage of screen estate</source>
-        <translation>Optimiser l&apos;utilisation de la surface affichable</translation>
+        <translation type="vanished">Optimiser l&apos;utilisation de la surface affichable</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="83"/>
@@ -943,72 +945,61 @@ Some photos cannot be found. They will be removed from the project.
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID pour votre site web&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="672"/>
         <source>Support HiDPI screens</source>
-        <translation>Support des écran HiDPI</translation>
+        <translation type="vanished">Support des écran HiDPI</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="675"/>
         <source>HiDPI</source>
-        <translation>HiDPI</translation>
+        <translation type="vanished">HiDPI</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="690"/>
+        <location filename="../../ui/mainwin.ui" line="669"/>
         <source>Manual Configuration</source>
         <translation>Configuration Manuelle</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="776"/>
         <source>Max Width</source>
-        <translation>Largeur maximale</translation>
+        <translation type="vanished">Largeur maximale</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="803"/>
         <source>Maximum width of the generated photos.</source>
-        <translation>Largeur maximale des photos produites.</translation>
+        <translation type="vanished">Largeur maximale des photos produites.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="850"/>
         <source>Max Height</source>
-        <translation>Hauteur maximale</translation>
+        <translation type="vanished">Hauteur maximale</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="877"/>
         <source>Maximum height of the generated photos.</source>
-        <translation>Hauteur maximale des photos produites.</translation>
+        <translation type="vanished">Hauteur maximale des photos produites.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="928"/>
         <source>Min Width</source>
-        <translation>Largeur minimale</translation>
+        <translation type="vanished">Largeur minimale</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="955"/>
         <source>Minimum width of the generated photos.</source>
-        <translation>Largeur minimale des photos produite.</translation>
+        <translation type="vanished">Largeur minimale des photos produite.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1002"/>
         <source>Min Height</source>
-        <translation>Hauteur minimale</translation>
+        <translation type="vanished">Hauteur minimale</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1029"/>
         <source>Minimum height of the generated photos.</source>
-        <translation>Hauteur minimale des photos produites.</translation>
+        <translation type="vanished">Hauteur minimale des photos produites.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="724"/>
         <source>Optimization strategy.</source>
-        <translation>Startégie d&apos;optimisation.</translation>
+        <translation type="vanished">Startégie d&apos;optimisation.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1236"/>
+        <location filename="../../ui/mainwin.ui" line="954"/>
         <source>Radius of the sharpening applied to the displayed photo (USM).</source>
         <translation>Rayon de l&apos;accentuation appliquée aux photos affichées.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1307"/>
+        <location filename="../../ui/mainwin.ui" line="1025"/>
         <source>% of sharpening applied to the displayed photo (USM).</source>
         <translation>% d&apos;accentuation appliquée aux photos affichées.</translation>
     </message>
@@ -1033,168 +1024,168 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Opacité du filigrane. 0 = transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; {3C?} {4.0/?} {3.?} {40/?} {1&quot;?} {2&apos;?} {8p?} {400;?} {0p?} {0p?} {0p?} {0p?} {0;?} {0p?} {0 ?}</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1481"/>
-        <location filename="../../ui/mainwin.ui" line="1505"/>
+        <location filename="../../ui/mainwin.ui" line="1199"/>
+        <location filename="../../ui/mainwin.ui" line="1223"/>
         <source>Opacity of the watermark.</source>
         <translation>Opacité du filigrane.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1542"/>
-        <location filename="../../ui/mainwin.ui" line="1566"/>
+        <location filename="../../ui/mainwin.ui" line="1260"/>
+        <location filename="../../ui/mainwin.ui" line="1284"/>
         <source>Size relative to the longuest dimension of the photo.</source>
         <translation>Taille relative à la plus grande dimension de la photo.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1589"/>
+        <location filename="../../ui/mainwin.ui" line="1307"/>
         <source>The watermark can be an image or some text.</source>
         <translation>Le filigrane peut être une image ou du texte.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1700"/>
+        <location filename="../../ui/mainwin.ui" line="1418"/>
         <source>Text forming the watermark.</source>
         <translation>Texte composant le filigrane.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1727"/>
+        <location filename="../../ui/mainwin.ui" line="1445"/>
         <source>Font of the text.</source>
         <translation>Police du texte.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1756"/>
+        <location filename="../../ui/mainwin.ui" line="1474"/>
         <source>Automatic color to maximize the readability.</source>
         <translation>Couleur automatique afin de maximiser la lisibilité.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1777"/>
+        <location filename="../../ui/mainwin.ui" line="1495"/>
         <source>Color of the text.</source>
         <translation>Couleur du texte.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1826"/>
+        <location filename="../../ui/mainwin.ui" line="1544"/>
         <source>Choose an image to apply as the watermark.</source>
         <translation>Choisir une image à appliquer comme filigrane.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1860"/>
+        <location filename="../../ui/mainwin.ui" line="1578"/>
         <source>Photos and captions</source>
         <translation>Photos et légendes</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1863"/>
+        <location filename="../../ui/mainwin.ui" line="1581"/>
         <source>Manage the photos and edit their caption.</source>
         <translation>Gérez vos photos et éditez leur légende.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1892"/>
+        <location filename="../../ui/mainwin.ui" line="1610"/>
         <source>Caption of the displayed photo.</source>
         <translation>Légende de la photo affichée.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1925"/>
+        <location filename="../../ui/mainwin.ui" line="1643"/>
         <source>Header</source>
         <translation>Préfixe</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1932"/>
+        <location filename="../../ui/mainwin.ui" line="1650"/>
         <source>Heading text of the caption. Common to all the photos.</source>
         <translation>Texte placé en tête de toutes les légendes.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1943"/>
+        <location filename="../../ui/mainwin.ui" line="1661"/>
         <source>Ending</source>
         <translation>Suffixe</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1950"/>
+        <location filename="../../ui/mainwin.ui" line="1668"/>
         <source>Closing text of the caption. Common to all the photos.</source>
         <translation>Texte placé à la fin de toutes les légendes.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2220"/>
+        <location filename="../../ui/mainwin.ui" line="1938"/>
         <source>Make the displayed photo the thumbnail representing your gallery. For instance it will appear as an icon if you share it on Facebook.</source>
         <translation>Désignez la photo affichée comme vignette représentant votre galerie. Elle apparaîtra, par exemple, comme icône si votre galerie est partagée sur Facebook.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2261"/>
+        <location filename="../../ui/mainwin.ui" line="1979"/>
         <source>Launch the gallery generation !</source>
         <translation>Lancer la production de la galerie !</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2314"/>
+        <location filename="../../ui/mainwin.ui" line="2032"/>
         <source>Tools</source>
         <translation>Outils</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2321"/>
+        <location filename="../../ui/mainwin.ui" line="2039"/>
         <source>Preferences</source>
         <translation>Préférences</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2350"/>
+        <location filename="../../ui/mainwin.ui" line="2068"/>
         <source>toolBar</source>
         <translation>Barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2399"/>
+        <location filename="../../ui/mainwin.ui" line="2117"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2408"/>
-        <location filename="../../ui/mainwin.ui" line="2411"/>
+        <location filename="../../ui/mainwin.ui" line="2126"/>
+        <location filename="../../ui/mainwin.ui" line="2129"/>
         <source>Display Log Window</source>
         <translation>Afficher la fenêtre de log</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2438"/>
+        <location filename="../../ui/mainwin.ui" line="2162"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2447"/>
+        <location filename="../../ui/mainwin.ui" line="2171"/>
         <source>&amp;New</source>
         <translation>&amp;Nouveau</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2450"/>
+        <location filename="../../ui/mainwin.ui" line="2174"/>
         <source>New session</source>
         <translation>Nouvelle session</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2486"/>
+        <location filename="../../ui/mainwin.ui" line="2213"/>
         <source>Display Shorcuts</source>
         <translation>Afficher les raccourcis</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2510"/>
+        <location filename="../../ui/mainwin.ui" line="2237"/>
         <source>_OpenGalleryFolder</source>
         <translation>_OpenGalleryFolder</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2513"/>
+        <location filename="../../ui/mainwin.ui" line="2240"/>
         <source>Open the folder of the produced gallery</source>
         <translation>Ouvrir le répertoire contenant la galerie produite</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2522"/>
+        <location filename="../../ui/mainwin.ui" line="2249"/>
         <source>_Preview</source>
         <translation>_Preview</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2525"/>
+        <location filename="../../ui/mainwin.ui" line="2252"/>
         <source>Preview the gallery</source>
         <translation>Ouvrir un aperçu de la galerie</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2530"/>
-        <location filename="../../ui/mainwin.cpp" line="779"/>
+        <location filename="../../ui/mainwin.ui" line="2257"/>
+        <location filename="../../ui/mainwin.cpp" line="747"/>
         <source>About easyexif</source>
         <translation>A propos d&apos;easyexif</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1665"/>
-        <location filename="../../ui/mainwin.ui" line="1902"/>
-        <location filename="../../ui/mainwin.ui" line="2489"/>
+        <location filename="../../ui/mainwin.ui" line="1383"/>
+        <location filename="../../ui/mainwin.ui" line="1620"/>
+        <location filename="../../ui/mainwin.ui" line="2216"/>
         <source>Display shortcuts you can use to write captions and watermark.</source>
         <translation>Afficher les raccourcis que vous pouvez utiliser pour vos légende et votre filigrane.</translation>
     </message>
@@ -1207,12 +1198,12 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Affiche les tags que vous pouvez utiliser pour écrire vos légendes et le filigrane.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2498"/>
+        <location filename="../../ui/mainwin.ui" line="2225"/>
         <source>&amp;Configure</source>
         <translation>&amp;Configuration</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2501"/>
+        <location filename="../../ui/mainwin.ui" line="2228"/>
         <source>Configure EZWebGallery</source>
         <translation>Configurez EZWebGallery</translation>
     </message>
@@ -1342,16 +1333,15 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Disposition :</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1137"/>
         <source>JPEG quality</source>
-        <translation>Qualité JPEG</translation>
+        <translation type="vanished">Qualité JPEG</translation>
     </message>
     <message>
         <source>Quality :</source>
         <translation type="obsolete">Qualité :</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="659"/>
+        <location filename="../../ui/mainwin.ui" line="656"/>
         <source>Photos</source>
         <translation>Photos</translation>
     </message>
@@ -1364,9 +1354,8 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Taille min:</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1075"/>
         <source>NB resolutions</source>
-        <translation>NB résolutions</translation>
+        <translation type="vanished">NB résolutions</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="479"/>
@@ -1407,32 +1396,32 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Légende de la photo affichée :</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1199"/>
+        <location filename="../../ui/mainwin.ui" line="917"/>
         <source>Sharpening radius</source>
         <translation>Rayon d&apos;accentuation</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1270"/>
+        <location filename="../../ui/mainwin.ui" line="988"/>
         <source>Sharpening amount</source>
         <translation>Gain d&apos;accentuation</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1340"/>
+        <location filename="../../ui/mainwin.ui" line="1058"/>
         <source>Watermark</source>
         <translation>Filigrane</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1359"/>
+        <location filename="../../ui/mainwin.ui" line="1077"/>
         <source>Position</source>
         <translation>Position</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1371"/>
+        <location filename="../../ui/mainwin.ui" line="1089"/>
         <source>Orientation</source>
         <translation>Orientation</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1383"/>
+        <location filename="../../ui/mainwin.ui" line="1101"/>
         <source>Opacity</source>
         <translation>Opacité</translation>
     </message>
@@ -1449,67 +1438,67 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Choisissez la position du filigranne sur la photo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1399"/>
+        <location filename="../../ui/mainwin.ui" line="1117"/>
         <source>South East</source>
         <translation>Sud Est</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1404"/>
+        <location filename="../../ui/mainwin.ui" line="1122"/>
         <source>South</source>
         <translation>Sud</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1409"/>
+        <location filename="../../ui/mainwin.ui" line="1127"/>
         <source>South West</source>
         <translation>Sud Ouest</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1414"/>
+        <location filename="../../ui/mainwin.ui" line="1132"/>
         <source>West</source>
         <translation>Ouest</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1419"/>
+        <location filename="../../ui/mainwin.ui" line="1137"/>
         <source>North West</source>
         <translation>Nord Ouest</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1424"/>
+        <location filename="../../ui/mainwin.ui" line="1142"/>
         <source>North</source>
         <translation>Nord</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1429"/>
+        <location filename="../../ui/mainwin.ui" line="1147"/>
         <source>North East</source>
         <translation>Nord Est</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1434"/>
+        <location filename="../../ui/mainwin.ui" line="1152"/>
         <source>East</source>
         <translation>Est</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1439"/>
+        <location filename="../../ui/mainwin.ui" line="1157"/>
         <source>Center</source>
         <translation>Centre</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1452"/>
+        <location filename="../../ui/mainwin.ui" line="1170"/>
         <source>Orientation of the watermark.</source>
         <translation>Orientation du filigrane.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1456"/>
+        <location filename="../../ui/mainwin.ui" line="1174"/>
         <source>No rotation</source>
         <translation>Pas de rotation</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1461"/>
+        <location filename="../../ui/mainwin.ui" line="1179"/>
         <source>90° clockwise</source>
         <translation>90° sens des aiguilles</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1466"/>
+        <location filename="../../ui/mainwin.ui" line="1184"/>
         <source>90° counter clockwise</source>
         <translation>90° sens inverse des aiguilles</translation>
     </message>
@@ -1526,7 +1515,7 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Opacité du filigrane. 0 = transparent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1528"/>
+        <location filename="../../ui/mainwin.ui" line="1246"/>
         <source>Relative Size</source>
         <translation>Taille relative</translation>
     </message>
@@ -1555,28 +1544,28 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Le filigrane peut être une image ou du texte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1593"/>
+        <location filename="../../ui/mainwin.ui" line="1311"/>
         <source>Image</source>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1598"/>
-        <location filename="../../ui/mainwin.ui" line="1688"/>
+        <location filename="../../ui/mainwin.ui" line="1316"/>
+        <location filename="../../ui/mainwin.ui" line="1406"/>
         <source>Text</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1611"/>
+        <location filename="../../ui/mainwin.ui" line="1329"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1645"/>
+        <location filename="../../ui/mainwin.ui" line="1363"/>
         <source>Text Watermark:</source>
         <translation>Filigrane textuel :</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1715"/>
+        <location filename="../../ui/mainwin.ui" line="1433"/>
         <source>Font</source>
         <translation>Police</translation>
     </message>
@@ -1593,7 +1582,7 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Choisissez la police pour le texte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1742"/>
+        <location filename="../../ui/mainwin.ui" line="1460"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
@@ -1610,12 +1599,12 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Calcule automatiquement la couleur afin d&apos;améliorer la lisibilité.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1762"/>
+        <location filename="../../ui/mainwin.ui" line="1480"/>
         <source>automatic</source>
         <translation>automatique</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1814"/>
+        <location filename="../../ui/mainwin.ui" line="1532"/>
         <source>Image Watermark:</source>
         <translation>Filigrane image :</translation>
     </message>
@@ -1636,7 +1625,7 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Légendes</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1883"/>
+        <location filename="../../ui/mainwin.ui" line="1601"/>
         <source>Photo caption :</source>
         <translation>Légende de la photo :</translation>
     </message>
@@ -1645,19 +1634,19 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Légende de la photo affichée.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2195"/>
+        <location filename="../../ui/mainwin.ui" line="1913"/>
         <source>Update the content of the input directory.
 Use it if photos were added or removed.</source>
         <translation>Raffraichi le contenu du répertoire d&apos;entrée.
 Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2199"/>
+        <location filename="../../ui/mainwin.ui" line="1917"/>
         <source>Update</source>
         <translation>Rafraichir</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2477"/>
+        <location filename="../../ui/mainwin.ui" line="2204"/>
         <source>Online manual</source>
         <translation>Manuel en ligne</translation>
     </message>
@@ -1666,37 +1655,52 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Légende de la photo affichée.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1981"/>
+        <location filename="../../ui/mainwin.ui" line="1699"/>
         <source>Previous</source>
         <translation>Photo précédante</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2044"/>
+        <location filename="../../ui/mainwin.ui" line="1762"/>
         <source>Next</source>
         <translation>Photo suivante</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2223"/>
+        <location filename="../../ui/mainwin.ui" line="1941"/>
         <source>Gallery thumbnail</source>
         <translation>Vignette représentant la galerie</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2151"/>
+        <location filename="../../ui/mainwin.ui" line="1869"/>
         <source>Photos in the input directory :</source>
         <translation>Photos du répertoire d&apos;entrée :</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="1395"/>
+        <location filename="../../ui/mainwin.ui" line="809"/>
+        <source>Maximum height of the photos. A single file is generated for each photo: browsers scale it to the screen.</source>
+        <translation>Hauteur maximale des photos. Un seul fichier est produit pour chaque photo : le navigateur l&apos;adapte à l&apos;écran.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="855"/>
+        <source>Quality</source>
+        <translation>Qualité</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="889"/>
+        <source>Quality of the photos, saved in WebP. More quality means that your gallery will need more disk space and will be slower to display.</source>
+        <translation>Qualité des photos, enregistrées en WebP. Une meilleure qualité nécessitera plus d&apos;espace de stockage et les photos seront plus lentes à afficher.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.ui" line="1113"/>
         <source>Position of the watermark on the photos.</source>
         <translation>Position du filigrane sur la photo.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2302"/>
+        <location filename="../../ui/mainwin.ui" line="2020"/>
         <source>&amp;Files</source>
         <translation>&amp;Fichiers</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2327"/>
+        <location filename="../../ui/mainwin.ui" line="2045"/>
         <source>&amp;Help</source>
         <translation>&amp;Aide</translation>
     </message>
@@ -1713,23 +1717,23 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Anglais</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2420"/>
+        <location filename="../../ui/mainwin.ui" line="2138"/>
         <source>About</source>
         <translation>A propos</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2429"/>
+        <location filename="../../ui/mainwin.ui" line="2150"/>
         <source>About Qt</source>
         <translation>A propos de Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2459"/>
+        <location filename="../../ui/mainwin.ui" line="2183"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="2468"/>
-        <location filename="../../ui/mainwin.cpp" line="769"/>
+        <location filename="../../ui/mainwin.ui" line="2192"/>
+        <location filename="../../ui/mainwin.cpp" line="737"/>
         <source>About ImageMagick</source>
         <translation>A propos d&apos;ImageMagick</translation>
     </message>
@@ -1922,100 +1926,101 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Erreur inconnue.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="82"/>
-        <location filename="../../CPhoto.cpp" line="175"/>
+        <location filename="../../CPhoto.cpp" line="85"/>
+        <location filename="../../CPhoto.cpp" line="184"/>
         <source>Caught a Magick error: </source>
         <translation>Une erreur provenant de Magick est survenue : </translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="87"/>
-        <location filename="../../CPhoto.cpp" line="180"/>
+        <location filename="../../CPhoto.cpp" line="90"/>
+        <location filename="../../CPhoto.cpp" line="189"/>
         <source>Caught a Magick warning: </source>
         <translation>Un avertissement provenant de Magick est survenu :</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="91"/>
-        <location filename="../../CPhoto.cpp" line="184"/>
+        <location filename="../../CPhoto.cpp" line="94"/>
+        <location filename="../../CPhoto.cpp" line="193"/>
         <source>Caught a C++ STD exception: </source>
         <translation>Une exception C++ a été levée :</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="98"/>
+        <location filename="../../CPhoto.cpp" line="101"/>
         <source>File doesn&apos;t exist</source>
         <translation>Le fichier n&apos;éxiste pas</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="228"/>
+        <location filename="../../CPhoto.cpp" line="237"/>
         <source>Watermark not initialized.</source>
         <translation>Filigrane non initialisé.</translation>
     </message>
     <message>
+        <location filename="../../CPhoto.cpp" line="674"/>
         <location filename="../../CPhoto.cpp" line="680"/>
         <source>Wrong rectangle dimension.</source>
         <translation>Mauvaise dimension pour lerectangle.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="876"/>
+        <location filename="../../CPhoto.cpp" line="871"/>
         <source>Not Defined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="879"/>
+        <location filename="../../CPhoto.cpp" line="874"/>
         <source>Manual</source>
         <translation>Manuel</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="882"/>
+        <location filename="../../CPhoto.cpp" line="877"/>
         <source>Program</source>
         <translation>Programme</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="885"/>
+        <location filename="../../CPhoto.cpp" line="880"/>
         <source>Aperture priority</source>
         <translation>Priorité à l&apos;ouverture</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="888"/>
+        <location filename="../../CPhoto.cpp" line="883"/>
         <source>Shutter speed priority</source>
         <translation>Priorité à la vitesse</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="891"/>
+        <location filename="../../CPhoto.cpp" line="886"/>
         <source>Creative</source>
         <translation>Créatif</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="894"/>
+        <location filename="../../CPhoto.cpp" line="889"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="897"/>
+        <location filename="../../CPhoto.cpp" line="892"/>
         <source>Portrait</source>
         <translation>Portrait</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="900"/>
+        <location filename="../../CPhoto.cpp" line="895"/>
         <source>Landscape</source>
         <translation>Paysage</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="903"/>
+        <location filename="../../CPhoto.cpp" line="898"/>
         <source>Bulb</source>
         <translation>Bulb</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="906"/>
+        <location filename="../../CPhoto.cpp" line="901"/>
         <source>Undefined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="914"/>
+        <location filename="../../CPhoto.cpp" line="909"/>
         <source>Fired</source>
         <translation>Déclenché</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="917"/>
+        <location filename="../../CPhoto.cpp" line="912"/>
         <source>Not fired</source>
         <translation>Non déclenché</translation>
     </message>
@@ -2024,17 +2029,17 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Impossible d&apos;ouvrir l&apos;image pour le filigrane.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="229"/>
+        <location filename="../../CPhoto.cpp" line="238"/>
         <source>Watermark string is cleared.</source>
         <translation>Le texte pour le filigrane est vide.</translation>
     </message>
     <message>
-        <location filename="../../global/CPlatform.cpp" line="34"/>
+        <location filename="../../global/CPlatform.cpp" line="42"/>
         <source>English</source>
         <translation>Anglais</translation>
     </message>
     <message>
-        <location filename="../../global/CPlatform.cpp" line="35"/>
+        <location filename="../../global/CPlatform.cpp" line="43"/>
         <source>French</source>
         <translation>Français</translation>
     </message>
@@ -2092,7 +2097,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <location filename="../../ui/WinSkinDesigner.ui" line="69"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="227"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="483"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="845"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="827"/>
         <source>Background Color</source>
         <translation>Couleur du fond</translation>
     </message>
@@ -2106,8 +2111,8 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="157"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="717"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="799"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="705"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="781"/>
         <source>Text Color</source>
         <translation>Couleur du texte</translation>
     </message>
@@ -2118,16 +2123,16 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="330"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="389"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="809"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="920"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="791"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="902"/>
         <source>Border Width</source>
         <translation>Largeur de la bordure</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="356"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="415"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="835"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="946"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="817"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="928"/>
         <source>Border Color</source>
         <translation>Couleur de la bordure</translation>
     </message>
@@ -2258,7 +2263,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation>Couleur de la marge interne</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="769"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="751"/>
         <source>Loader</source>
         <translation>Chargement</translation>
     </message>
@@ -2272,8 +2277,8 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="115"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="689"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="792"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="677"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="774"/>
         <source>Font Family</source>
         <translation>Polices</translation>
     </message>
@@ -2289,7 +2294,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="125"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="703"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="691"/>
         <source>Font Size</source>
         <translation>Taille de police</translation>
     </message>
@@ -2298,7 +2303,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Variation de la police</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="710"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="698"/>
         <source>Font Weight</source>
         <translation>Poid de la police</translation>
     </message>
@@ -2332,7 +2337,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Légende</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="681"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="669"/>
         <source>Caption</source>
         <translation>Légende</translation>
     </message>
@@ -2393,32 +2398,32 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Ecran de chargement</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="781"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="763"/>
         <source>Box</source>
         <translation>Boite</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="869"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="851"/>
         <source>Progress Bar</source>
         <translation>Barre de chargement</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="880"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="862"/>
         <source>&quot;Unloaded Text&quot; Color</source>
         <translation>Couleur du texte pour &quot;Non-Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="890"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="872"/>
         <source>&quot;Unloaded Background&quot; Color</source>
         <translation>Couleur du fond pour &quot;Non-Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="900"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="882"/>
         <source>&quot;Loaded Text&quot; Color</source>
         <translation>Couleur du texte pour &quot;Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="910"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="892"/>
         <source>&quot;Loaded Background&quot; Color</source>
         <translation>Couleur du fond pour &quot;Chargé&quot;</translation>
     </message>
@@ -2447,52 +2452,52 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Taille de l&apos;interligne</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1001"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="983"/>
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1011"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="993"/>
         <source>&amp;Tools</source>
         <translation>&amp;Outils</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1021"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1003"/>
         <source>toolBar</source>
         <translation>Barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1044"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1026"/>
         <source>&amp;Open</source>
         <translation>&amp;Ouvrir</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1053"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1035"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1062"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1044"/>
         <source>&amp;Check the Skin</source>
         <translation>&amp;Vérifier le thème</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1065"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1047"/>
         <source>Check your skin</source>
         <translation>Vérifier votre thème</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1074"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1056"/>
         <source>New</source>
         <translation>Nouveau</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1077"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1059"/>
         <source>Create a new skin.</source>
         <translation>Créer un nouveau thème.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1086"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="1068"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>

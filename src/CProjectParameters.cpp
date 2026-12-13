@@ -99,14 +99,9 @@ bool t_thumbsConf::operator!=(const t_thumbsConf& source)
 bool t_photosConf::operator==(const t_photosConf& source)
 {
     if(
-        f_hiDpi == source.f_hiDpi
-        && f_manualConf == source.f_manualConf
-        && minSizeH == source.minSizeH
-        && minSizeW == source.minSizeW
+        f_manualConf == source.f_manualConf
         && maxSizeH == source.maxSizeH
         && maxSizeW == source.maxSizeW
-        && imageOptimizationStrategy == source.imageOptimizationStrategy
-        && nbIntermediateResolutions == source.nbIntermediateResolutions
         && sharpeningAmount == source.sharpeningAmount
         && sharpeningRadius == source.sharpeningRadius
         && watermark.text == source.watermark.text
@@ -266,17 +261,12 @@ void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
     m_thumbsConfig.size = m_p_ui->comboBox_ThumbSize->currentIndex();
 
     //Remplissage structure Config Photos
-    m_photosConfig.f_hiDpi = m_p_ui->checkBox_HiDPI->isChecked();
     m_photosConfig.f_manualConf = m_p_ui->checkBox_ManualConf->isChecked();
     m_photosConfig.maxSizeH = m_p_ui->spinBox_PhotoMaxVSize->value();
     m_photosConfig.maxSizeW = m_p_ui->spinbox_PhotoMaxHSize->value();
-    m_photosConfig.minSizeH = m_p_ui->spinbox_PhotoMinVSize->value();
-    m_photosConfig.minSizeW = m_p_ui->spinbox_PhotoMinHSize->value();
-    m_photosConfig.imageOptimizationStrategy = m_p_ui->comboBox_ImageQualityStrategy->currentIndex();
-    m_photosConfig.nbIntermediateResolutions = m_p_ui->spinBox_PhotoNbRes->value();
     m_photosConfig.sharpeningAmount = m_p_ui->spinBox_PhotoSharpeningAmount->value();
     m_photosConfig.sharpeningRadius = m_p_ui->doubleSpinBox_PhotoSharpeningRadius->value();
-    m_photosConfig.quality = m_p_ui->spinBox_PhotoJpegQuality->value();
+    m_photosConfig.quality = m_p_ui->spinBox_PhotoQuality->value();
     m_photosConfig.watermark.text = m_p_ui->lineEdit_WatermarkText->text();
     // The font combo box lists actual font families: a font alias saved in the project (such as
     // Windows' "MS Shell Dlg 2", which is Tahoma) comes back as the family it stands for. The
@@ -365,14 +355,19 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     }
 
     //--- CONFIG PHOTOS
-    m_photosConfig.f_hiDpi = (bool)photosConfElem.firstChildElement( "hiDpi" ).text().toInt();
     m_photosConfig.f_manualConf = (bool)photosConfElem.firstChildElement( "manualConf" ).text().toInt();
     m_photosConfig.maxSizeH = photosConfElem.firstChildElement( "maxSizeH" ).text().toInt();
     m_photosConfig.maxSizeW = photosConfElem.firstChildElement( "maxSizeW" ).text().toInt();
-    m_photosConfig.minSizeH = photosConfElem.firstChildElement( "minSizeH" ).text().toInt();
-    m_photosConfig.minSizeW = photosConfElem.firstChildElement( "minSizeW" ).text().toInt();
-    m_photosConfig.imageOptimizationStrategy = photosConfElem.firstChildElement( "imageOptimizationStrategy" ).text().toInt();
-    m_photosConfig.nbIntermediateResolutions = photosConfElem.firstChildElement( "nbIntermediateResolutions" ).text().toInt();
+    if( m_photosConfig.maxSizeH <= 0 || m_photosConfig.maxSizeW <= 0 ) {
+        m_photosConfig.maxSizeH = t_photosConf::DEFAULT_SIZE;
+        m_photosConfig.maxSizeW = t_photosConf::DEFAULT_SIZE;
+    }
+    //The projects of the former versions, with several sizes per photo: their largest one.
+    //With HiDPI, it was 2560 x 2560.
+    if( (bool)photosConfElem.firstChildElement( "hiDpi" ).text().toInt() ) {
+        m_photosConfig.maxSizeH = qMax( m_photosConfig.maxSizeH, t_photosConf::DEFAULT_SIZE );
+        m_photosConfig.maxSizeW = qMax( m_photosConfig.maxSizeW, t_photosConf::DEFAULT_SIZE );
+    }
     m_photosConfig.quality = photosConfElem.firstChildElement( "quality" ).text().toInt();
     m_photosConfig.sharpeningAmount = photosConfElem.firstChildElement( "sharpeningAmount" ).text().toInt();
     m_photosConfig.sharpeningRadius = photosConfElem.firstChildElement( "sharpeningRadius" ).text().toDouble();
@@ -491,9 +486,10 @@ QDomDocument CProjectParameters::toDomDocument( /*CCaptionManagerr &captions*/ )
     //--- CONFIG PHOTO
     QDomElement photosConfig = document.createElement( "PhotosConfig" );
     root.appendChild( photosConfig );
+    //For the former versions of EZWebGallery: no HiDPI set, a single size (min = max, 2 resolutions)
     QDomElement hiDpi = document.createElement( "hiDpi" );
     photosConfig.appendChild( hiDpi );
-    hiDpi.appendChild( document.createTextNode(  QString::number((int)m_photosConfig.f_hiDpi) ));
+    hiDpi.appendChild( document.createTextNode( "0" ) );
     QDomElement manualConf = document.createElement( "manualConf" );
     photosConfig.appendChild( manualConf );
     manualConf.appendChild( document.createTextNode(  QString::number((int)m_photosConfig.f_manualConf) ));
@@ -505,16 +501,16 @@ QDomDocument CProjectParameters::toDomDocument( /*CCaptionManagerr &captions*/ )
     maxSizeW.appendChild( document.createTextNode(  QString::number(m_photosConfig.maxSizeW)) );
     QDomElement minSizeH = document.createElement( "minSizeH" );
     photosConfig.appendChild( minSizeH );
-    minSizeH.appendChild( document.createTextNode(  QString::number(m_photosConfig.minSizeH)) );
+    minSizeH.appendChild( document.createTextNode(  QString::number(m_photosConfig.maxSizeH)) );
     QDomElement minSizeW = document.createElement( "minSizeW" );
     photosConfig.appendChild( minSizeW );
-    minSizeW.appendChild( document.createTextNode(  QString::number(m_photosConfig.minSizeW)) );
+    minSizeW.appendChild( document.createTextNode(  QString::number(m_photosConfig.maxSizeW)) );
     QDomElement imageOptimizationStrategy = document.createElement( "imageOptimizationStrategy" );
     photosConfig.appendChild( imageOptimizationStrategy );
-    imageOptimizationStrategy.appendChild( document.createTextNode(  QString::number(m_photosConfig.imageOptimizationStrategy)) );
+    imageOptimizationStrategy.appendChild( document.createTextNode( "0" ) );
     QDomElement nbIntermediateResolutions = document.createElement( "nbIntermediateResolutions" );
     photosConfig.appendChild( nbIntermediateResolutions );
-    nbIntermediateResolutions.appendChild( document.createTextNode(  QString::number(m_photosConfig.nbIntermediateResolutions)) );
+    nbIntermediateResolutions.appendChild( document.createTextNode( "2" ) );
     QDomElement quality = document.createElement( "quality" );
     photosConfig.appendChild( quality );
     quality.appendChild( document.createTextNode(  QString::number(m_photosConfig.quality)) );
@@ -586,15 +582,10 @@ void CProjectParameters::toUi( )
     m_p_ui->comboBox_ThumbSize->setCurrentIndex( m_thumbsConfig.size );
 
     //Lecture structure Config Photos
-    m_p_ui->checkBox_HiDPI->setChecked( m_photosConfig.f_hiDpi );
     m_p_ui->checkBox_ManualConf->setChecked( m_photosConfig.f_manualConf );
     m_p_ui->spinBox_PhotoMaxVSize->setValue( m_photosConfig.maxSizeH );
     m_p_ui->spinbox_PhotoMaxHSize->setValue( m_photosConfig.maxSizeW );
-    m_p_ui->spinbox_PhotoMinVSize->setValue( m_photosConfig.minSizeH );
-    m_p_ui->spinbox_PhotoMinHSize->setValue( m_photosConfig.minSizeW );
-    m_p_ui->comboBox_ImageQualityStrategy->setCurrentIndex( m_photosConfig.imageOptimizationStrategy );
-    m_p_ui->spinBox_PhotoNbRes->setValue( m_photosConfig.nbIntermediateResolutions );
-    m_p_ui->spinBox_PhotoJpegQuality->setValue( m_photosConfig.quality );
+    m_p_ui->spinBox_PhotoQuality->setValue( m_photosConfig.quality );
     m_p_ui->spinBox_PhotoSharpeningAmount->setValue( m_photosConfig.sharpeningAmount );
     m_p_ui->doubleSpinBox_PhotoSharpeningRadius->setValue( m_photosConfig.sharpeningRadius );    
     m_p_ui->comboBox_WatermarkType->setCurrentIndex( m_photosConfig.watermark.type );

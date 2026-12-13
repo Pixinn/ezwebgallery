@@ -659,24 +659,6 @@
                <item>
                 <layout class="QHBoxLayout" name="horizontalLayout_12">
                  <item>
-                  <widget class="QCheckBox" name="checkBox_HiDPI">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
-                   <property name="toolTip">
-                    <string>Support HiDPI screens</string>
-                   </property>
-                   <property name="text">
-                    <string>HiDPI</string>
-                   </property>
-                   <property name="checked">
-                    <bool>true</bool>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
                   <widget class="QCheckBox" name="checkBox_ManualConf">
                    <property name="font">
                     <font>
@@ -706,53 +688,6 @@
                <item>
                 <layout class="QVBoxLayout" name="Layout_PhotoConf">
                  <item>
-                  <layout class="QFormLayout" name="formLayout_4">
-                   <item row="0" column="1">
-                    <widget class="QComboBox" name="comboBox_ImageQualityStrategy">
-                     <property name="enabled">
-                      <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
-                     <property name="toolTip">
-                      <string>Optimization strategy.</string>
-                     </property>
-                     <property name="currentIndex">
-                      <number>0</number>
-                     </property>
-                     <item>
-                      <property name="text">
-                       <string>Optimize usage of screen estate</string>
-                      </property>
-                     </item>
-                     <item>
-                      <property name="text">
-                       <string>Optimize image quality</string>
-                      </property>
-                     </item>
-                    </widget>
-                   </item>
-                   <item row="0" column="0">
-                    <widget class="QLabel" name="label_PhotoOptimizationStrategy">
-                     <property name="enabled">
-                      <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
-                     <property name="text">
-                      <string>Optimization strategy</string>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
                   <layout class="QHBoxLayout" name="horizontalLayout_PhotoMaxSize">
                    <item>
                     <layout class="QFormLayout" name="formLayout_PhotoMaxHSize">
@@ -770,7 +705,7 @@
                         </font>
                        </property>
                        <property name="text">
-                        <string>Max Width</string>
+                        <string>Width</string>
                        </property>
                       </widget>
                      </item>
@@ -797,7 +732,7 @@
                         </font>
                        </property>
                        <property name="toolTip">
-                        <string>Maximum width of the generated photos.</string>
+                        <string>Maximum width of the photos. A single file is generated for each photo: browsers scale it to the screen.</string>
                        </property>
                        <property name="minimum">
                         <number>256</number>
@@ -809,7 +744,7 @@
                         <number>10</number>
                        </property>
                        <property name="value">
-                        <number>1440</number>
+                        <number>2560</number>
                        </property>
                       </widget>
                      </item>
@@ -844,7 +779,7 @@
                         </font>
                        </property>
                        <property name="text">
-                        <string>Max Height</string>
+                        <string>Height</string>
                        </property>
                       </widget>
                      </item>
@@ -871,19 +806,19 @@
                         </font>
                        </property>
                        <property name="toolTip">
-                        <string>Maximum height of the generated photos.</string>
+                        <string>Maximum height of the photos. A single file is generated for each photo: browsers scale it to the screen.</string>
                        </property>
                        <property name="minimum">
                         <number>256</number>
                        </property>
                        <property name="maximum">
-                        <number>2560</number>
+                        <number>4096</number>
                        </property>
                        <property name="singleStep">
                         <number>10</number>
                        </property>
                        <property name="value">
-                        <number>1440</number>
+                        <number>2560</number>
                        </property>
                       </widget>
                      </item>
@@ -905,161 +840,9 @@
                   </layout>
                  </item>
                  <item>
-                  <layout class="QHBoxLayout" name="horizontalLayout_PhotoMinSize">
+                  <layout class="QHBoxLayout" name="horizontalLayout_PhotoQuality">
                    <item>
-                    <layout class="QFormLayout" name="formLayout_PhotoMinHSize">
-                     <property name="fieldGrowthPolicy">
-                      <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
-                     </property>
-                     <item row="0" column="0">
-                      <widget class="QLabel" name="label_PhotoMinHSize">
-                       <property name="enabled">
-                        <bool>false</bool>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
-                       <property name="text">
-                        <string>Min Width</string>
-                       </property>
-                      </widget>
-                     </item>
-                     <item row="0" column="1">
-                      <widget class="QSpinBox" name="spinbox_PhotoMinHSize">
-                       <property name="enabled">
-                        <bool>false</bool>
-                       </property>
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="minimumSize">
-                        <size>
-                         <width>60</width>
-                         <height>0</height>
-                        </size>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
-                       <property name="toolTip">
-                        <string>Minimum width of the generated photos.</string>
-                       </property>
-                       <property name="minimum">
-                        <number>256</number>
-                       </property>
-                       <property name="maximum">
-                        <number>2048</number>
-                       </property>
-                       <property name="singleStep">
-                        <number>10</number>
-                       </property>
-                       <property name="value">
-                        <number>1024</number>
-                       </property>
-                      </widget>
-                     </item>
-                    </layout>
-                   </item>
-                   <item>
-                    <spacer name="horizontalSpacer_7">
-                     <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
-                     </property>
-                     <property name="sizeHint" stdset="0">
-                      <size>
-                       <width>40</width>
-                       <height>20</height>
-                      </size>
-                     </property>
-                    </spacer>
-                   </item>
-                   <item>
-                    <layout class="QFormLayout" name="formLayout__PhotoMinVSize">
-                     <property name="fieldGrowthPolicy">
-                      <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
-                     </property>
-                     <item row="0" column="0">
-                      <widget class="QLabel" name="verticaleLabel__PhotoMinVSize">
-                       <property name="enabled">
-                        <bool>false</bool>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
-                       <property name="text">
-                        <string>Min Height</string>
-                       </property>
-                      </widget>
-                     </item>
-                     <item row="0" column="1">
-                      <widget class="QSpinBox" name="spinbox_PhotoMinVSize">
-                       <property name="enabled">
-                        <bool>false</bool>
-                       </property>
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="minimumSize">
-                        <size>
-                         <width>60</width>
-                         <height>0</height>
-                        </size>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
-                       <property name="toolTip">
-                        <string>Minimum height of the generated photos.</string>
-                       </property>
-                       <property name="minimum">
-                        <number>256</number>
-                       </property>
-                       <property name="maximum">
-                        <number>2048</number>
-                       </property>
-                       <property name="singleStep">
-                        <number>10</number>
-                       </property>
-                       <property name="value">
-                        <number>1024</number>
-                       </property>
-                      </widget>
-                     </item>
-                    </layout>
-                   </item>
-                   <item>
-                    <spacer name="horizontalSpacer_6">
-                     <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
-                     </property>
-                     <property name="sizeHint" stdset="0">
-                      <size>
-                       <width>40</width>
-                       <height>20</height>
-                      </size>
-                     </property>
-                    </spacer>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <layout class="QHBoxLayout" name="horizontalLayout_PhotoNbRes">
-                   <item>
-                    <widget class="QLabel" name="label_PhotoNbRes">
+                    <widget class="QLabel" name="label_PhotoQuality">
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
@@ -1069,74 +852,12 @@
                       </font>
                      </property>
                      <property name="text">
-                      <string>NB resolutions</string>
+                      <string>Quality</string>
                      </property>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QSpinBox" name="spinBox_PhotoNbRes">
-                     <property name="enabled">
-                      <bool>false</bool>
-                     </property>
-                     <property name="sizePolicy">
-                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                       <horstretch>0</horstretch>
-                       <verstretch>0</verstretch>
-                      </sizepolicy>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
-                     <property name="toolTip">
-                      <string>Number of resolutions of  the generated photo. More resolutions means that the displayed pictures will be more adapted to the screen resolution of the viewer. But your gallery will need more disk space.</string>
-                     </property>
-                     <property name="minimum">
-                      <number>2</number>
-                     </property>
-                     <property name="maximum">
-                      <number>10</number>
-                     </property>
-                     <property name="value">
-                      <number>3</number>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <spacer name="horizontalSpacer_5">
-                     <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
-                     </property>
-                     <property name="sizeHint" stdset="0">
-                      <size>
-                       <width>40</width>
-                       <height>20</height>
-                      </size>
-                     </property>
-                    </spacer>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <layout class="QHBoxLayout" name="horizontalLayout_PhotoJpegQuality">
-                   <item>
-                    <widget class="QLabel" name="label_PhotoJpegQuality">
-                     <property name="enabled">
-                      <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
-                     <property name="text">
-                      <string>JPEG quality</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QSlider" name="horizontalSlider_PhotoJpegQuality">
+                    <widget class="QSlider" name="horizontalSlider_PhotoQuality">
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
@@ -1147,7 +868,7 @@
                       <number>100</number>
                      </property>
                      <property name="value">
-                      <number>85</number>
+                      <number>70</number>
                      </property>
                      <property name="orientation">
                       <enum>Qt::Horizontal</enum>
@@ -1155,7 +876,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QSpinBox" name="spinBox_PhotoJpegQuality">
+                    <widget class="QSpinBox" name="spinBox_PhotoQuality">
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
@@ -1165,7 +886,7 @@
                       </font>
                      </property>
                      <property name="toolTip">
-                      <string>Quality of the displayed photo. More quality means that your gallery will need more disk space and will be slower to display.</string>
+                      <string>Quality of the photos, saved in WebP. More quality means that your gallery will need more disk space and will be slower to display.</string>
                      </property>
                      <property name="minimum">
                       <number>1</number>
@@ -1174,7 +895,7 @@
                       <number>100</number>
                      </property>
                      <property name="value">
-                      <number>80</number>
+                      <number>70</number>
                      </property>
                     </widget>
                    </item>
@@ -2576,16 +2297,11 @@ Use it if photos were added or removed.</string>
   <tabstop>pushButton_OpenSkin</tabstop>
   <tabstop>pushButton_DesignSkin</tabstop>
   <tabstop>comboBox_ThumbSize</tabstop>
-  <tabstop>checkBox_HiDPI</tabstop>
   <tabstop>checkBox_ManualConf</tabstop>
-  <tabstop>comboBox_ImageQualityStrategy</tabstop>
   <tabstop>spinbox_PhotoMaxHSize</tabstop>
   <tabstop>spinBox_PhotoMaxVSize</tabstop>
-  <tabstop>spinbox_PhotoMinHSize</tabstop>
-  <tabstop>spinbox_PhotoMinVSize</tabstop>
-  <tabstop>spinBox_PhotoNbRes</tabstop>
-  <tabstop>horizontalSlider_PhotoJpegQuality</tabstop>
-  <tabstop>spinBox_PhotoJpegQuality</tabstop>
+  <tabstop>horizontalSlider_PhotoQuality</tabstop>
+  <tabstop>spinBox_PhotoQuality</tabstop>
   <tabstop>horizontalSlider_PhotoSharpeningRadius</tabstop>
   <tabstop>doubleSpinBox_PhotoSharpeningRadius</tabstop>
   <tabstop>horizontalSlider_PhotoSharpeningAmount</tabstop>
@@ -2635,9 +2351,9 @@ Use it if photos were added or removed.</string>
    </hints>
   </connection>
   <connection>
-   <sender>spinBox_PhotoJpegQuality</sender>
+   <sender>spinBox_PhotoQuality</sender>
    <signal>valueChanged(int)</signal>
-   <receiver>horizontalSlider_PhotoJpegQuality</receiver>
+   <receiver>horizontalSlider_PhotoQuality</receiver>
    <slot>setValue(int)</slot>
    <hints>
     <hint type="sourcelabel">
@@ -2651,9 +2367,9 @@ Use it if photos were added or removed.</string>
    </hints>
   </connection>
   <connection>
-   <sender>horizontalSlider_PhotoJpegQuality</sender>
+   <sender>horizontalSlider_PhotoQuality</sender>
    <signal>valueChanged(int)</signal>
-   <receiver>spinBox_PhotoJpegQuality</receiver>
+   <receiver>spinBox_PhotoQuality</receiver>
    <slot>setValue(int)</slot>
    <hints>
     <hint type="sourcelabel">

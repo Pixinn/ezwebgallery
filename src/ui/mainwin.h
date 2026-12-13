@@ -102,7 +102,6 @@ public slots:
     void onPreviewGallery(void);
     void onEmbedAnalytics(QString id);
     void onOpenGalleryFolder(void);
-    void onHiDPI( int );
     void onManualPhotoConf( int );
     void showTagsWindow( void );
     void showLogWindow( void );
@@ -121,7 +120,6 @@ public slots:
     //Présentation
     void sharpeningRadiusChanged( int );
     void sharpeningRadiusChanged( double );
-    void imageOptimizationStrategyChanged( int );
     void watermarkTypeChanged( int );
     void watermarkGroupChecked( bool );
     void watermarkAutoColorChecked( int );

@@ -126,26 +126,17 @@ class t_photosConf{
 public:
     bool operator==(const t_photosConf& ); //<- METTRE A JOUR SI ON AJOUTE DES CHAMPS !!
     bool operator!=(const t_photosConf& );
-    int minSizeH;
-    int minSizeW;
+    //A single file per photo, in WebP, fitting in this box
+    static const int DEFAULT_SIZE = 2560;
+    static const int DEFAULT_QUALITY = 70;
     int maxSizeH;
     int maxSizeW;
-    int imageOptimizationStrategy;
-    int nbIntermediateResolutions;
     int quality;
     double sharpeningRadius;
     int sharpeningAmount;
     t_watermark watermark;
     bool f_regeneration;
-    bool f_hiDpi;
     bool f_manualConf;
-
-    //Ces énumérations doivent correspondre à la position des items dans les comboboxs
-    enum e_optimizationStrategy
-    {
-        OPTIMIZE_SCREENUSAGE = 0,
-        OPTIMIZE_QUALITY    
-    };
 
 }; //Configuration des photos
 

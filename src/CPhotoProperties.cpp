@@ -133,6 +133,6 @@ QString CPhotoProperties::encodedFilename( void ) const
     QByteArray encoded = fileName().remove( IMAGEFILEEXTENSION ).toUtf8().toBase64();
     encoded.replace('=','-');
     encoded.replace('/','_');
-    encoded.append( IMAGEFILEEXTENSION );
+    encoded.append( OUTPUTIMAGEEXTENSION );
     return QString( encoded );
 }

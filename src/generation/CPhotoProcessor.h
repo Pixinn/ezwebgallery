@@ -111,7 +111,7 @@ class CPhotoProcessor : public QObject, public QRunnable
         void run( );
      
     private:
-        static const int s_thumbQuality = 80;
+        static const int s_thumbQuality = 75;   //WebP
 
         QMutex* m_p_mutexRemoteControl; //Mutex permettant de protger les arrts "forcs" des threads
         CPhotoProperties m_photoProperties;

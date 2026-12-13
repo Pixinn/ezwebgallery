@@ -71,29 +71,6 @@ void MainWin::sharpeningRadiusChanged( double value )
     this->m_ui->horizontalSlider_PhotoSharpeningRadius->setValue( intValue );
 }
 
-//Affiche ou cache les paramètres de sharpening en fonction de la stratégie d'optimisation
-void MainWin::imageOptimizationStrategyChanged( int strategy )
-{
-    if( strategy == t_photosConf::OPTIMIZE_SCREENUSAGE )
-    {
-        m_ui->label_PhotoSharpeningAmount->setDisabled( true );
-        m_ui->spinBox_PhotoSharpeningAmount->setDisabled( true );
-        m_ui->horizontalSlider_PhotoSharpeningAmount->setDisabled( true );
-        m_ui->label_PhotoSharpeningRadius->setDisabled( true );
-        m_ui->doubleSpinBox_PhotoSharpeningRadius->setDisabled( true );
-        m_ui->horizontalSlider_PhotoSharpeningRadius->setDisabled( true );
-    }
-    else
-    {
-        m_ui->label_PhotoSharpeningAmount->setDisabled( false );
-        m_ui->spinBox_PhotoSharpeningAmount->setDisabled( false );
-        m_ui->horizontalSlider_PhotoSharpeningAmount->setDisabled( false );
-        m_ui->label_PhotoSharpeningRadius->setDisabled( false );
-        m_ui->doubleSpinBox_PhotoSharpeningRadius->setDisabled( false );
-        m_ui->horizontalSlider_PhotoSharpeningRadius->setDisabled( false );
-    }
-}
-
 void MainWin::watermarkGroupChecked( bool isChecked )
 {
     if( isChecked ){
@@ -339,11 +316,9 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     connect( &(this->m_captionManager), SIGNAL(displayHighlightIndex(QModelIndex)), this, SLOT(highlightPhoto(QModelIndex)) );
     connect( &(this->m_captionManager), SIGNAL(clearThumbnail(void)), this, SLOT(clearThumbnailTab(void)) );
     //Onglet Présentation
-    connect( this->m_ui->checkBox_HiDPI, SIGNAL(stateChanged (int)), this, SLOT(onHiDPI(int)) );
     connect( this->m_ui->checkBox_ManualConf, SIGNAL(stateChanged (int)), this, SLOT(onManualPhotoConf(int)) );
     connect( this->m_ui->horizontalSlider_PhotoSharpeningRadius, SIGNAL(valueChanged(int)), this, SLOT(sharpeningRadiusChanged(int)) );
     connect( this->m_ui->doubleSpinBox_PhotoSharpeningRadius, SIGNAL(valueChanged(double)), this, SLOT(sharpeningRadiusChanged(double)) );
-    connect( this->m_ui->comboBox_ImageQualityStrategy, SIGNAL(currentIndexChanged(int)), this, SLOT(imageOptimizationStrategyChanged(int)) );
     connect( this->m_ui->comboBox_WatermarkType, SIGNAL(activated(int)), this, SLOT(watermarkTypeChanged(int)) );
     connect( this->m_ui->groupBox_Watermark, SIGNAL(toggled(bool)), this, SLOT(watermarkGroupChecked(bool)) );
     connect( this->m_ui->checkBox_WatermarkTextColorAuto, SIGNAL(stateChanged(int)), this, SLOT(watermarkAutoColorChecked(int)));    
@@ -688,13 +663,6 @@ bool MainWin::onSaveSessionAs( )
     return fileSaved;
 }
 
-
-void MainWin::onHiDPI( int status )
-{
-    if( status == Qt::Checked ) {
-        m_ui->comboBox_ImageQualityStrategy->setCurrentIndex( t_photosConf::OPTIMIZE_SCREENUSAGE );
-    }
-}
 
 void MainWin::onManualPhotoConf( int status )
 {    

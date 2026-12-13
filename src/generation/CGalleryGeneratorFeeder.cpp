@@ -70,7 +70,7 @@ bool CGalleryGeneratorFeeder::isOutFolderUpToDate( void ) const
     foreach( CPhotoProperties prop, m_PhotoProperties ) {
         photosNames << prop.encodedFilename();
     }
-    //Every set to be generated, the HiDPI one included
+    //Every set to be generated
     const QStringList photoSubDirs = m_PhotoSizes.keys();
     const QStringList thumbSubDirs = m_ThumbSizes.keys();
     QDir photosDir( m_ProjectParams.m_galleryConfig.outputDir );
@@ -90,34 +90,9 @@ bool CGalleryGeneratorFeeder::isOutFolderUpToDate( void ) const
 ***************************************/
 void CGalleryGeneratorFeeder::computePhotoSizes( void )
 {
-    int n = 1; //folder appendix
-   
-    //HiDPI ??
-    const int hiDpiSize = 2560; //Nexus 10
-    if( m_ProjectParams.m_photosConfig.f_hiDpi == true ) {
-        m_PhotoSizes.insert( QString(RESOLUTIONPATH) + QString::number(n++),
-                  QSize( hiDpiSize, hiDpiSize ) );
-    }
-
-    //max size
-    m_PhotoSizes.insert( QString(RESOLUTIONPATH) + QString::number(n++),
+    //A single file per photo: the browser scales it to the screen
+    m_PhotoSizes.insert( QString(RESOLUTIONPATH) + QString::number(1),
                   QSize( m_ProjectParams.m_photosConfig.maxSizeW, m_ProjectParams.m_photosConfig.maxSizeH ) );
-    //intermediate sizes
-    if( m_ProjectParams.m_photosConfig.nbIntermediateResolutions > 2)
-    {
-        int spaceW;
-        int spaceH;
-        int nbRes = m_ProjectParams.m_photosConfig.nbIntermediateResolutions - 2;
-        spaceW = (m_ProjectParams.m_photosConfig.maxSizeW - m_ProjectParams.m_photosConfig.minSizeW)/(nbRes+1);
-        spaceH = (m_ProjectParams.m_photosConfig.maxSizeH - m_ProjectParams.m_photosConfig.minSizeH)/(nbRes+1);
-        for(int i = 1; i <= nbRes; i++){
-            m_PhotoSizes.insert( QString(RESOLUTIONPATH) + QString::number(n++),
-                          QSize( m_ProjectParams.m_photosConfig.maxSizeW - i*spaceW, m_ProjectParams.m_photosConfig.maxSizeH - i*spaceH ) );
-        }
-    }
-    //min size
-    m_PhotoSizes.insert( QString(RESOLUTIONPATH) + QString::number(n++),
-                  QSize( m_ProjectParams.m_photosConfig.minSizeW, m_ProjectParams.m_photosConfig.minSizeH ) );
 }
 
 
