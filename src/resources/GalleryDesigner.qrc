@@ -3,6 +3,9 @@
     <file>languages/GalleryDesigner_fr.qm</file>
     <file>languages/GalleryDesigner_en.qm</file>
   </qresource>
+  <qresource prefix="/icc">
+    <file alias="sRGB.icc">icc/sRGB-v2-micro.icc</file>
+  </qresource>
   <qresource prefix="/toolbar">
     <file>../../web/resources/images/toolbar_icon_black_fullscreen.png</file>
     <file>../../web/resources/images/toolbar_icon_black_map.png</file>

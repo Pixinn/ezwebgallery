@@ -12,7 +12,7 @@
 <context>
     <name>CGalleryGenerator</name>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="82"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="83"/>
         <source>No error.</source>
         <translation>Pas d&apos;erreur.</translation>
     </message>
@@ -29,13 +29,13 @@
         <translation type="obsolete">Erreur inconnue.</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="303"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="304"/>
         <source>Generating the file structure...</source>
         <translation>Production de l&apos;arborescence...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="461"/>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="837"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="462"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="840"/>
         <source>Generating the photos : </source>
         <translation>Production des photos : </translation>
     </message>
@@ -44,32 +44,32 @@
         <translation type="obsolete">Génération du thème...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="118"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="119"/>
         <source>Initialization...</source>
         <translation>Initialisation...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="478"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="479"/>
         <source>Cannot connect photoprocessor: </source>
         <translation>Impossible de se connecter au processeur de photos : </translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="642"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="643"/>
         <source>Skinning...</source>
         <translation>Application du thème...</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="764"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="767"/>
         <source>Photo gallery designed and generated using EZWebGallery.</source>
         <translation>Album photo conçu et produit avec EZWebGallery.</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="777"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="780"/>
         <source>Previous photo</source>
         <translation>Photo précédante</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="781"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="784"/>
         <source>Next photo</source>
         <translation>Photo suivante</translation>
     </message>
@@ -78,7 +78,7 @@
         <translation type="obsolete">Parcourir la galerie</translation>
     </message>
     <message>
-        <location filename="../../generation/CGalleryGenerator.cpp" line="853"/>
+        <location filename="../../generation/CGalleryGenerator.cpp" line="856"/>
         <source>Unspecified.</source>
         <translation>Indéfinie.</translation>
     </message>
@@ -144,6 +144,11 @@
     <message>
         <source> error: </source>
         <translation type="obsolete"> erreur: </translation>
+    </message>
+    <message>
+        <location filename="../../generation/CPhotoProcessor.cpp" line="157"/>
+        <source>Colours not converted to sRGB: </source>
+        <translation>Couleurs non converties en sRGB : </translation>
     </message>
 </context>
 <context>
@@ -1960,67 +1965,67 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation>Mauvaise dimension pour lerectangle.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="871"/>
+        <location filename="../../CPhoto.cpp" line="939"/>
         <source>Not Defined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="874"/>
+        <location filename="../../CPhoto.cpp" line="942"/>
         <source>Manual</source>
         <translation>Manuel</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="877"/>
+        <location filename="../../CPhoto.cpp" line="945"/>
         <source>Program</source>
         <translation>Programme</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="880"/>
+        <location filename="../../CPhoto.cpp" line="948"/>
         <source>Aperture priority</source>
         <translation>Priorité à l&apos;ouverture</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="883"/>
+        <location filename="../../CPhoto.cpp" line="951"/>
         <source>Shutter speed priority</source>
         <translation>Priorité à la vitesse</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="886"/>
+        <location filename="../../CPhoto.cpp" line="954"/>
         <source>Creative</source>
         <translation>Créatif</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="889"/>
+        <location filename="../../CPhoto.cpp" line="957"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="892"/>
+        <location filename="../../CPhoto.cpp" line="960"/>
         <source>Portrait</source>
         <translation>Portrait</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="895"/>
+        <location filename="../../CPhoto.cpp" line="963"/>
         <source>Landscape</source>
         <translation>Paysage</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="898"/>
+        <location filename="../../CPhoto.cpp" line="966"/>
         <source>Bulb</source>
         <translation>Bulb</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="901"/>
+        <location filename="../../CPhoto.cpp" line="969"/>
         <source>Undefined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="909"/>
+        <location filename="../../CPhoto.cpp" line="977"/>
         <source>Fired</source>
         <translation>Déclenché</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="912"/>
+        <location filename="../../CPhoto.cpp" line="980"/>
         <source>Not fired</source>
         <translation>Non déclenché</translation>
     </message>

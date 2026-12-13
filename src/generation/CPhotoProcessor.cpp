@@ -29,6 +29,7 @@
 #include "CPhotoProcessor.h"
 #include "CLogger.h"
 #include "CError.h"
+#include "CWarning.h"
 
 using namespace std;
 
@@ -150,6 +151,10 @@ void CPhotoProcessor::run()
         // Performed only if the photo is bigger than the targeted size
         if( photoMaster.size().width() > size.width() || photoMaster.size().height() > size.height() ) {
             photoResized.zoom( size ); //Default filter : Lancsoz
+        }
+        // The colours of the web: sRGB, with a profile, for the photo and its thumbnails
+        if( !photoResized.toSRGB() ) {
+            CLogger::getInstance().log( PtrMessage( new CWarning( tr("Colours not converted to sRGB: ") + photoResized.error(), m_photoProperties.fileInfo().absoluteFilePath() ) ) );
         }
         photoThumbMaster = photoResized; //Saving a copy before watermarking to generate the thumbnails
 
@@ -273,6 +278,7 @@ void CPhotoProcessor::run()
             photoResized = photoThumbMaster;  //Without watermark
             photoResized.zoom( size );
             photoResized.removeMetadata();    //To gain some space
+            photoResized.setSRGBProfile();    //But the colours stay right everywhere: 456 bytes
 
             //3c - Saving
             fileOutPath = m_outPath;

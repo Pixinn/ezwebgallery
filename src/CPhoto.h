@@ -111,6 +111,8 @@ class CPhoto : public CMagick
         void zoom( const QSize &size, Qt::TransformationMode filter = Qt::SmoothTransformation );             //Surchage d'Image::zoom Qt style
         double meanLightness( const QRect &rect );     //Cacule la luminosit moyenne dans un rectangle dfini
         bool orientationExif( );                    //Orientation automatique en fonction de l'exif
+        bool toSRGB( );                             //Converts the colours to sRGB, with a compact sRGB profile
+        void setSRGBProfile( );                     //Attaches the compact sRGB profile, without converting
         void removeMetadata( );                    //Enlve les mtadonnes d'une photo
         QSize size( );                              //Renvoie la taille de l'image
         QImage qimage( );                           //Conversion en QImage. Assez lent !        

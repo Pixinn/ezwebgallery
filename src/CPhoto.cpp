@@ -778,6 +778,74 @@ bool CPhoto::orientationExif( )
 
 
 /*******************************************************************
+* sRGBProfile( )
+* ---------
+* The compact sRGB profile (456 bytes) attached to the generated files
+********************************************************************/
+static Blob sRGBProfile( )
+{
+    static const QByteArray data = []() {
+        QFile file( ":/icc/sRGB.icc" );
+        file.open( QIODevice::ReadOnly );
+        return file.readAll();
+    }();
+    return Blob( data.constData(), static_cast<size_t>( data.size() ) );
+}
+
+
+/*******************************************************************
+* toSRGB( )
+* ---------
+* Converts the colours to sRGB, the colour space of the web, from the photo's profile
+* (Adobe RGB, Display P3, CMYK...), and attaches the compact sRGB profile.
+* Without a profile, the colours are taken as sRGB already, unless they are CMYK.
+* Return : false if the conversion failed
+********************************************************************/
+bool CPhoto::toSRGB( )
+{
+    try{
+        const Blob icc = this->iccColorProfile();
+        bool isSRGB = true;
+        if( icc.length() > 0 ) {
+            const QString description = QString::fromStdString( this->attribute( "icc:description" ) );
+            isSRGB = description.contains( "sRGB", Qt::CaseInsensitive ) || description == "uRGB";
+        }
+        if( !isSRGB ) {
+            this->profile( "ICC", sRGBProfile() );  //From the photo's profile to sRGB
+        }
+        else {
+            if( this->colorSpace() == CMYKColorspace ) {
+                this->colorSpace( sRGBColorspace );
+            }
+            this->setSRGBProfile();
+        }
+    }
+    catch( Magick::Exception &error ){
+        m_errors << QString( error.what() );
+        return false;
+    }
+    return true;
+}
+
+
+/*******************************************************************
+* setSRGBProfile( )
+* ---------
+* Replaces the photo's colour profile by the compact sRGB profile, without converting the colours
+********************************************************************/
+void CPhoto::setSRGBProfile( )
+{
+    try{
+        this->profile( "ICC", Blob() );
+        this->profile( "ICC", sRGBProfile() );
+    }
+    catch( Magick::Exception &error ){
+        m_errors << QString( error.what() );
+    }
+}
+
+
+/*******************************************************************
 * removeMetadata( )
 * ---------
 * Enlve les mtadonnes d'une photo
