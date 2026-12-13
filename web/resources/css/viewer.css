@@ -122,7 +122,7 @@
 
 
 /*********** CAPTION ****************/
-/* Over the bottom of the photo. skin.css sets its font and colour; the script, its background. */
+/* At the bottom of the screen. skin.css sets its font and colour; the script, its background. */
 div.photoCaption {
     position: absolute;
     left: 50%;
@@ -140,6 +140,13 @@ div.photoCaption {
     user-select: text;
     -webkit-user-select: text;
     transition: opacity var(--ezwg-transition);
+}
+
+/* On touch screens, away from the bottom edge: Safari (iOS 26) would colour its bottom bar with it */
+@media (pointer: coarse) {
+    div.photoCaption {
+        bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    }
 }
 
 /* A zoomed photo is moved by dragging it */
@@ -197,10 +204,6 @@ div.photoCaption {
 /* The photo grows or shrinks when the controls disappear or appear */
 #screenPhoto.photoResizing img.mainPhoto {
     transition: width var(--ezwg-transition), height var(--ezwg-transition);
-}
-
-#screenPhoto.photoResizing div.photoCaption {
-    transition: bottom var(--ezwg-transition);
 }
 
 /* Overrides the script's transition of the zoom, done by then */

@@ -332,9 +332,6 @@ class CViewer
             image.style.width = size.w + "px";
             image.style.height = size.h + "px";
             this.place( slide );
-            if( slide === this.carousel.currentSlide ) {
-                this.placeCaption( id );
-            }
             this.loadPhoto( slide, id, null, slide === this.carousel.currentSlide );
         }
     }
@@ -357,19 +354,6 @@ class CViewer
         const caption = this.photos[ p_id - 1 ].caption;
         this.caption.innerHTML = caption;
         this.caption.hidden = ( caption === "" );
-        this.placeCaption( p_id );
-    }
-
-    // The caption is over the bottom of the photo, away from the bottom of the screen:
-    // Safari (iOS 26) would colour its bar with it
-    placeCaption( p_id )
-    {
-        const height = this.viewport.clientHeight;
-        const margin = this.margin();
-        const frame = this.fit( p_id ).h + this.decoration;
-        const center = margin.top + ( height - margin.top - margin.bottom ) / 2;
-        const below = height - ( center + frame / 2 );
-        this.caption.style.bottom = Math.round( Math.max( below + 16, margin.bottom + 48 ) ) + "px";
     }
 
 
