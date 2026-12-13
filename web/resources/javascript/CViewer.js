@@ -219,7 +219,8 @@ class CViewer
             image.src = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
             p_slide.dataset.width = 0;
         }
-        this.loadPhoto( p_slide, p_id );
+        // The photo on the screen first, its neighbours after it
+        this.loadPhoto( p_slide, p_id, null, p_id === this.carousel.current );
     }
 
     // The file of a photo suited to its size on the screen without the controls:
@@ -232,19 +233,25 @@ class CViewer
     }
 
     // Loads the photo's file suited to its size on the screen, and displays it when ready.
-    // A slide never gets a smaller file than the one it has.
-    loadPhoto( p_slide, p_id, p_file )
+    // p_displayed: the photo is on the screen, its file is loaded before any other one. Otherwise, it is the
+    // first file loaded after it. A slide never gets a smaller file than the one it has.
+    loadPhoto( p_slide, p_id, p_file, p_displayed = true )
     {
         const file = p_file || this.fileFor( p_id );
         if( parseInt( p_slide.dataset.width, 10 ) >= file.width ) {
             return;
         }
-        this.loader.load( file ).then( ( entry ) => {
+        const loaded = p_displayed ? this.loader.load( file ) : this.loader.loadSoon( file );
+        loaded.then( ( entry ) => {
             if( p_slide.dataset.id === String( p_id ) && entry.width > parseInt( p_slide.dataset.width, 10 ) ) {
                 p_slide.dataset.width = entry.width;
                 p_slide.querySelector( "img.mainPhoto" ).src = entry.url;
             }
-        } ).catch( ( error ) => TOOLS.trace( error.message ) );
+        } ).catch( ( error ) => {
+            if( error.message !== "cancelled" ) {
+                TOOLS.trace( error.message );
+            }
+        } );
     }
 
     onResize()
@@ -279,7 +286,7 @@ class CViewer
             const image = slide.querySelector( "img.mainPhoto" );
             image.style.width = size.w + "px";
             image.style.height = size.h + "px";
-            this.loadPhoto( slide, id );
+            this.loadPhoto( slide, id, null, slide === this.carousel.currentSlide );
         }
     }
 
@@ -290,6 +297,12 @@ class CViewer
             this.url.onChanged( p_id );
         }
         this.loader.update( p_id, this.direction );
+        // The photo now on the screen comes before everything else, even if it was loading as a neighbour
+        for( const slide of this.carousel.slides ) {
+            if( slide.dataset.id === String( p_id ) ) {
+                this.loadPhoto( slide, p_id );
+            }
+        }
         this.$previous.toggleClass( "navHidden", p_id <= 1 );
         this.$next.toggleClass( "navHidden", p_id >= this.photos.length );
         const caption = this.photos[ p_id - 1 ].caption;

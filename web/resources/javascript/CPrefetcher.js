@@ -34,6 +34,7 @@ class CPrefetcher
         this.fileFor = p_fileFor;
         this.loading = new Map();   // url -> { file, image, promise, prefetch }
         this.queue = [];            // Files waiting to be prefetched, the first one first
+        this.waiting = new Map();   // url -> { file, promise, resolve, reject }: asked by loadSoon(), not started yet
     }
 
     // True if the cache has the photo in at least this file's resolution
@@ -43,7 +44,7 @@ class CPrefetcher
         return !!entry && entry.width >= p_file.width;
     }
 
-    // Loads a file to display it: before any prefetching. Resolved with the cache's entry.
+    // Loads a file to display it: at once, before any prefetching. Resolved with the cache's entry.
     load( p_file )
     {
         const entry = this.cache.get( p_file.id );
@@ -55,7 +56,35 @@ class CPrefetcher
             loading.prefetch = false;   // Not cancelled anymore by a new prefetching
             return loading.promise;
         }
+        this.queue = this.queue.filter( ( file ) => file.url !== p_file.url );
         return this.start( p_file, false );
+    }
+
+    // Loads a file shown soon (a slide beside the displayed one): the first prefetching, after the displayed
+    // photo. Resolved with the cache's entry, rejected if the user went elsewhere meanwhile.
+    loadSoon( p_file )
+    {
+        const entry = this.cache.get( p_file.id );
+        if( entry && entry.width >= p_file.width ) {
+            return Promise.resolve( entry );
+        }
+        const loading = this.loading.get( p_file.url );
+        if( loading ) {
+            return loading.promise;
+        }
+        let waiting = this.waiting.get( p_file.url );
+        if( !waiting ) {
+            waiting = { file: p_file };
+            waiting.promise = new Promise( ( resolve, reject ) => {
+                waiting.resolve = resolve;
+                waiting.reject = reject;
+            } );
+            waiting.promise.catch( () => {} );
+            this.waiting.set( p_file.url, waiting );
+        }
+        this.queue = [ p_file, ...this.queue.filter( ( file ) => file.url !== p_file.url ) ];
+        this.pump();
+        return waiting.promise;
     }
 
     start( p_file, p_prefetch )
@@ -89,6 +118,12 @@ class CPrefetcher
         } );
         loading.promise.catch( () => {} );   // A prefetching failing is not an error
         this.loading.set( p_file.url, loading );
+        // A slide waiting for this file (loadSoon) gets it
+        const waiting = this.waiting.get( p_file.url );
+        if( waiting ) {
+            this.waiting.delete( p_file.url );
+            loading.promise.then( waiting.resolve, waiting.reject );
+        }
         image.src = p_file.url;
         return loading.promise;
     }
@@ -118,8 +153,21 @@ class CPrefetcher
             }
         }
 
-        this.queue = wanted.map( ( id ) => this.fileFor( id ) )
-                           .filter( ( file ) => !this.has( file ) && !this.loading.has( file.url ) );
+        // The files asked by the slides come first, the others are given up
+        const soon = [];
+        for( const [ url, waiting ] of this.waiting ) {
+            if( wantedIds.has( waiting.file.id ) ) {
+                soon.push( waiting.file );
+            }
+            else {
+                this.waiting.delete( url );
+                waiting.reject( new Error( "cancelled" ) );
+            }
+        }
+        const soonUrls = new Set( soon.map( ( file ) => file.url ) );
+        this.queue = soon.concat( wanted.map( ( id ) => this.fileFor( id ) )
+                                        .filter( ( file ) => !soonUrls.has( file.url ) ) )
+                         .filter( ( file ) => !this.has( file ) && !this.loading.has( file.url ) );
         this.pump();
     }
 
