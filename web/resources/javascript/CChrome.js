@@ -21,7 +21,7 @@
 // shows or hides them. The caption has its own switch, remembered by the browser.
 class CChrome
 {
-    static get IDLE_DELAY() { return 2500; }
+    static get IDLE_DELAY() { return 1500; }
     static get STORAGE_KEY() { return "ezwg.captionHidden"; }
 
     constructor( p_$screen, p_nbPhotos, p_hasCaptions )
