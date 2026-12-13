@@ -87,8 +87,12 @@ bool CMagick::load( const QString & fileName )
             f_success = false;
         }
         catch( Magick::Warning &warning ){
-            CLogger::getInstance().log( PtrMessage( new CWarning(QObject::tr("Caught a Magick warning: "), warning.what() ) ) );
-            m_errors << QString( warning.what() );
+            // The XMP metadata written by Lightroom, Photoshop... is often reported as malformed by ImageMagick's
+            // XML parser. The photo is read all the same, and its XMP is not used: not worth a warning.
+            if( !QString( warning.what() ).contains( "NewXMLTree" ) ) {
+                CLogger::getInstance().log( PtrMessage( new CWarning(QObject::tr("Caught a Magick warning: "), warning.what() ) ) );
+                m_errors << QString( warning.what() );
+            }
         }
         catch( std::exception &error ) { // Process any other exceptions derived from standard C++ exception
             CLogger::getInstance().log( PtrMessage( new CError(QObject::tr("Caught a C++ STD exception: "), error.what() ) ) );
