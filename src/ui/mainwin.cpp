@@ -256,6 +256,7 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     m_p_skinDesignerWindow = new WinSkinDesigner( &m_skinParameters /*, this*/ ); //La connection des paramètres avec l'ui se fait dans ce constructeur
     //Fenêtre de Configuration
     m_p_configureWindow = new WinConfigure( this );
+    m_p_helpWindow = nullptr;   //Created when first opened: its web view takes time to start
     //Légendes
     m_ui->listView_Photos->setModel( (QStringListModel*)( &(m_photoDatabase.model()) ) );
 
@@ -282,7 +283,7 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     connect(this->m_ui->action_Preview, SIGNAL(triggered()), this, SLOT(onPreviewGallery()));
     connect(this->m_ui->action_OpenGalleryFolder, SIGNAL(triggered()), this, SLOT(onOpenGalleryFolder()));
     //Help
-    connect( this->m_ui->action_OnlineManual, SIGNAL(triggered()), this, SLOT(onlineManual()));
+    connect( this->m_ui->action_OnlineManual, SIGNAL(triggered()), this, SLOT(showManual()));
     connect( this->m_ui->action_About, SIGNAL(triggered()), this, SLOT(about()));
     connect( this->m_ui->action_AboutQt, SIGNAL(triggered()), qApp, SLOT(aboutQt()));
     connect( this->m_ui->action_AboutImageMagick, SIGNAL(triggered()), this, SLOT(aboutImageMagick()));   
@@ -713,10 +714,12 @@ void MainWin::showConfigureWindow( )
 }
 
 
-void MainWin::onlineManual( )
+void MainWin::showManual( )
 {
-    QUrl url = QUrl( "http://www.ezwebgallery.org/documentation/" );
-    QDesktopServices::openUrl( url );
+    if( m_p_helpWindow == nullptr ) {
+        m_p_helpWindow = new WinHelp( this );
+    }
+    m_p_helpWindow->showHelp();
 }
 
 void MainWin::about( )

@@ -65,6 +65,7 @@ set(UI_SRC
     src/ui/IUserInterface.h
     src/ui/mainwin.cpp                  src/ui/mainwin.h            src/ui/mainwin.ui
     src/ui/WinConfigure.cpp             src/ui/WinConfigure.h       src/ui/WinConfigure.ui
+    src/ui/WinHelp.cpp                  src/ui/WinHelp.h
     src/ui/WinPreview.cpp               src/ui/WinPreview.h         src/ui/WinPreview.ui
     src/ui/WinSkinDesigner.cpp          src/ui/WinSkinDesigner.h    src/ui/WinSkinDesigner.ui
 )
@@ -136,6 +137,13 @@ target_include_directories(EZWebGallery PRIVATE
     src/global
     ${EZWG_GENERATED_DIR}
 )
+
+# The help, in the resources: qrc:/help/index.html. Every file of docs, images included.
+file(GLOB EZWG_HELP_FILES CONFIGURE_DEPENDS
+    RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/docs
+    docs/*.html docs/*.css docs/images/*)
+list(TRANSFORM EZWG_HELP_FILES PREPEND docs/)
+qt_add_resources(EZWebGallery "help" PREFIX "/help" BASE docs FILES ${EZWG_HELP_FILES})
 
 target_link_libraries(EZWebGallery PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Xml Qt6::Svg Qt6::WebEngineWidgets

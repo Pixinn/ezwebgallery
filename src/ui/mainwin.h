@@ -47,6 +47,7 @@
 #include "WinSkinDesigner.h"
 #include "WinConfigure.h"
 #include "WinPreview.h"
+#include "WinHelp.h"
 #include "CCaptionManager.h"
 #include "CLanguageManager.h"
 #include "CPhotoFeederDirectory.h"
@@ -106,7 +107,7 @@ public slots:
     void showTagsWindow( void );
     void showLogWindow( void );
     void showConfigureWindow( void );
-    void onlineManual( void );    
+    void showManual( void );    
     void about( void );
     void aboutImageMagick( void );
     void aboutEasyExif(void);
@@ -158,6 +159,7 @@ private:
     QTextEdit* m_p_tagsWindow;
     WinSkinDesigner* m_p_skinDesignerWindow;
     WinConfigure* m_p_configureWindow;
+    WinHelp* m_p_helpWindow;
     WinPreview* m_p_winPreview;
     enum { eGenerating, eNotGenerating } m_stateGeneration;
     QStringList m_recentSessions;           //Liste contenant les NBMAXRECENTFILES derniers fichiers projets ouverts

@@ -2201,7 +2201,10 @@ Use it if photos were added or removed.</string>
      <normaloff>:/icons/images/help-contents-5.png</normaloff>:/icons/images/help-contents-5.png</iconset>
    </property>
    <property name="text">
-    <string>Online manual</string>
+    <string>Manual</string>
+   </property>
+   <property name="shortcut">
+    <string>F1</string>
    </property>
   </action>
   <action name="action_DisplayTags">

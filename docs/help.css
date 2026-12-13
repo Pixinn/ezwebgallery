@@ -1,0 +1,114 @@
+/* EZWebGallery's help: displayed in the application, follows the system's light or dark mode */
+:root {
+    color-scheme: light dark;
+    --text: #222;
+    --background: #fff;
+    --muted: #666;
+    --line: #ddd;
+    --link: #0b5cad;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #e4e4e4;
+        --background: #1e1e1e;
+        --muted: #a0a0a0;
+        --line: #3a3a3a;
+        --link: #6cb0ff;
+    }
+}
+
+body {
+    max-width: 50em;
+    margin: 0 auto;
+    padding: 1em 1.5em 3em;
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+nav {
+    margin-bottom: 1em;
+    font-size: 0.9em;
+}
+
+nav a::before {
+    content: "‹ ";
+}
+
+h1 {
+    margin: 0.2em 0 0.6em;
+    font-size: 1.9em;
+    font-weight: 600;
+}
+
+h2 {
+    margin-top: 1.8em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.35em;
+    font-weight: 600;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+li {
+    margin: 0.3em 0;
+}
+
+code {
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    background: rgba(127, 127, 127, 0.15);
+    font-family: Consolas, Menlo, monospace;
+    font-size: 0.9em;
+}
+
+figure {
+    margin: 1.5em 0;
+    text-align: center;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+figcaption {
+    margin-top: 0.5em;
+    font-size: 0.9em;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* An image within the text: a button */
+p img {
+    height: 1.6em;
+    vertical-align: middle;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+th, td {
+    padding: 0.4em 0.7em;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+td:first-child {
+    white-space: nowrap;
+}

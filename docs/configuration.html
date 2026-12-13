@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EZWebGallery – Configuration</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<nav><a href="index.html">Documentation</a></nav>
+<h1>Configuration</h1>
+<p>Some fields are mandatory to the generation process and must be filled before it occurs. The others are optional.</p>
+<figure><img alt="Configuration panel." src="images/Tab_Configuration.png"><figcaption>Configuration panel.</figcaption></figure>
+<h2>Mandatory fields</h2>
+<ul>
+<li><strong>Gallery Title</strong>: the title of your gallery.</li>
+<li><strong>Input directory</strong>: the folder containing the photos composing the gallery. All these photos will be included, alphabetically sorted (but can be reordered). The supported file formats are JPEG and 24bit TIFF.</li>
+<li><strong>Output directory</strong>: the folder containing the generated gallery. All its file tree structure is to be uploaded on a web server. The entry point to the gallery is the file <em>index.html</em>.</li>
+</ul>
+<h2>Optional fields</h2>
+<ul>
+<li><strong>Short description</strong>: Allows to describe the content of the gallery. It is used by search engines and social networks.</li>
+<li><strong>URL</strong>: The future address of the gallery, once on-line. It is used by some social network, such as <em>Facebook</em> to display a thumbnail.</li>
+<li><strong>Enable right-click</strong>: Enable right-clicking on the displayed photos, showing the corresponding contextual menu.</li>
+<li><strong>Go to fullscreen</strong>: A button will be added to the tool-bar, allowing the visitors to display the gallery in full screen.</li>
+<li><strong>Enable Google Analytics</strong>: Measure the visits of the gallery with <em>Google Analytics</em>, using your <strong>Tracking ID</strong>.</li>
+</ul>
+<h2>Advanced options</h2>
+<p><strong>About the smart prefetcher</strong></p>
+<p>EZWebGallery uses a smart caching system in order to hide the network latencies and make the navigation through the gallery more fluid.</p>
+<p>When a photo is displayed, EZWebGallery prefetchs the following photos. All the displayed and prefetched photos stays in the cache until it is full, allowing to quickly navigating backward. When the cache is full, the photos seen the longest time ago are discarded when the prefetcher claims space.</p>
+<figure><img alt="The smart prefetcher illustrated." src="images/Manual_CacheSystem.png"><figcaption>The smart prefetcher illustrated.</figcaption></figure>
+<ul>
+<li><strong>Nb photos to prefetch</strong>: is the number of photos which will be loaded in advance. A too high number may stress the network connection between your server and the visitor, without enhancing the fluidity that much.</li>
+<li><strong>Cache size</strong>: capacity of the cache. The memory consumption when visiting the gallery is proportional to it. If set too high, it can be problematic on some limited handheld devices such as a smartphone.</li>
+</ul>
+</body>
+</html>
