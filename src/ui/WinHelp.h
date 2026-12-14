@@ -48,7 +48,7 @@ public:
     explicit WinHelp( QWidget* parent = nullptr );
     void showHelp( );                       //Displays the window, in front of the others
 
-    static const QUrl s_home;               //The help's first page
+    static QUrl homeUrl();                  //The help's first page, in the language of the application
 
 private:
     QWebEngineView* m_view;

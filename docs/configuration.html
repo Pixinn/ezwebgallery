@@ -8,7 +8,7 @@
 <body>
 <nav><a href="index.html">Documentation</a></nav>
 <h1>Configuration</h1>
-<p>Some fields are mandatory to the generation process and must be filled before it occurs. The others are optional.</p>
+<p>Some fields are mandatory and must be filled before generating the gallery. The others are optional.</p>
 <figure><img alt="Configuration panel." src="images/Tab_Configuration.png"><figcaption>Configuration panel.</figcaption></figure>
 <h2>Mandatory fields</h2>
 <ul>
@@ -18,8 +18,8 @@
 </ul>
 <h2>Optional fields</h2>
 <ul>
-<li><strong>Short description</strong>: Allows to describe the content of the gallery. It is used by search engines and social networks.</li>
-<li><strong>URL</strong>: The future address of the gallery, once on-line. It is used by some social network, such as <em>Facebook</em> to display a thumbnail.</li>
+<li><strong>Short description</strong>: describes the content of the gallery. It is used by search engines and social networks.</li>
+<li><strong>URL</strong>: The future address of the gallery, once on-line. It is used by some social networks, such as <em>Facebook</em> to display a thumbnail.</li>
 <li><strong>Enable right-click</strong>: Enable right-clicking on the displayed photos, showing the corresponding contextual menu.</li>
 <li><strong>Go to fullscreen</strong>: A button will be added to the tool-bar, allowing the visitors to display the gallery in full screen.</li>
 <li><strong>Enable Google Analytics</strong>: Measure the visits of the gallery with <em>Google Analytics</em>, using your <strong>Tracking ID</strong>.</li>
@@ -27,7 +27,7 @@
 <h2>Advanced options</h2>
 <p><strong>About the smart prefetcher</strong></p>
 <p>EZWebGallery uses a smart caching system in order to hide the network latencies and make the navigation through the gallery more fluid.</p>
-<p>When a photo is displayed, EZWebGallery prefetchs the following photos. All the displayed and prefetched photos stays in the cache until it is full, allowing to quickly navigating backward. When the cache is full, the photos seen the longest time ago are discarded when the prefetcher claims space.</p>
+<p>When a photo is displayed, EZWebGallery prefetches the following photos. All the displayed and prefetched photos stay in the cache until it is full, so that going back is fast. When the cache is full, the photos seen the longest time ago are discarded when the prefetcher claims space.</p>
 <figure><img alt="The smart prefetcher illustrated." src="images/Manual_CacheSystem.svg"><figcaption>The smart prefetcher illustrated.</figcaption></figure>
 <ul>
 <li><strong>Nb photos to prefetch</strong>: is the number of photos which will be loaded in advance. A too high number may stress the network connection between your server and the visitor, without enhancing the fluidity that much.</li>

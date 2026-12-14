@@ -138,10 +138,10 @@ target_include_directories(EZWebGallery PRIVATE
     ${EZWG_GENERATED_DIR}
 )
 
-# The help, in the resources: qrc:/help/index.html. Every file of docs, images included.
+# The help, in the resources: qrc:/help/index.html, and qrc:/help/fr/index.html in French. Every file of docs, images included.
 file(GLOB EZWG_HELP_FILES CONFIGURE_DEPENDS
     RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/docs
-    docs/*.html docs/*.css docs/images/*)
+    docs/*.html docs/*.css docs/images/* docs/fr/*.html)
 list(TRANSFORM EZWG_HELP_FILES PREPEND docs/)
 qt_add_resources(EZWebGallery "help" PREFIX "/help" BASE docs FILES ${EZWG_HELP_FILES})
 

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>EZWebGallery – Apparence</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<nav><a href="index.html">Documentation</a></nav>
+<h1>Apparence</h1>
+<p>Cet onglet règle l’aspect de la galerie. Ses champs sont regroupés par catégorie.</p>
+<figure><img alt="L’onglet Apparence." src="../images/Tab_Appearance.png"><figcaption>L’onglet Apparence.</figcaption></figure>
+<h2>Thème</h2>
+<p>Le thème change radicalement l’aspect de la galerie une fois appliqué : couleurs, polices, tailles des bordures, etc. Un thème est un fichier <em>.skin</em> accompagné d’un répertoire contenant tous les fichiers nécessaires : icônes, fonds d’écran… Un thème est appliqué à chaque galerie. Par défaut, c’est le « <em>thème par défaut</em> ».</p>
+<p>Les deux boutons de la zone Thème servent à ouvrir un thème existant et à le modifier, ou à en concevoir un nouveau. Ouvrir un fichier .skin suffit à l’appliquer à la galerie. Pour concevoir un thème, voir <a href="designing-a-theme.html">Concevoir un thème</a>.</p>
+<h2>Vignettes</h2>
+<p>Les vignettes sont affichées sur l’<em>écran d’index</em>, en rangées occupant toute la largeur de l’écran. Chaque vignette garde les proportions de sa photo.</p>
+<ul>
+<li><strong>Taille (Petite / Moyenne / Grande)</strong> : la hauteur des rangées. Sur un écran étroit, comme celui d’un téléphone, les vignettes sont plus petites et moins nombreuses par rangée.</li>
+</ul>
+<h2>Photos</h2>
+<p>Ces champs règlent l’affichage des photos à l’écran. EZWebGallery produit un seul fichier par photo du répertoire source, au format <em>WebP</em>. La galerie l’affiche aussi grand que l’écran du visiteur le permet. Cochez <strong>Configuration Manuelle</strong> pour modifier ces champs.</p>
+<ul>
+<li><strong>Largeur / Hauteur</strong> <em>(pixels)</em> : taille maximale des photos produites par EZWebGallery. Une photo n’est jamais affichée plus grande. Par défaut : 2560 × 2560, ce qui convient aux écrans haute densité actuels.</li>
+<li><strong>Qualité</strong> <em>(%)</em> : liée au taux de compression appliqué aux photos. Meilleure est la qualité, plus les fichiers sont volumineux. Par défaut : 70 %. Le préchargement masque l’essentiel des latences, même si les photos à charger sont assez lourdes.</li>
+<li><strong>Rayon d’accentuation</strong> <em>(pixels)</em> : une accentuation est appliquée aux photos produites pour améliorer la qualité perçue, avec l’algorithme « <em>UnsharpMasking</em> ». Un petit rayon n’accentue que les petits détails. Au-delà de 1 ou 1,2 pixel, ce traitement peut devenir visible et donner un aspect artificiel aux photos.</li>
+<li><strong>Gain d’accentuation</strong> <em>(%)</em> : intensité de l’accentuation. 0 : aucune accentuation, 100 : accentuation maximale.</li>
+</ul>
+<p>Les couleurs des photos sont converties en <em>sRGB</em>, l’espace colorimétrique du web.</p>
+<h2>Filigrane</h2>
+<p>Un filigrane peut être ajouté à chaque photo.</p>
+<ul>
+<li><strong>Type (Image / Texte)</strong> : le filigrane peut être une image ou du texte.</li>
+<li><strong>Position</strong> : l’emplacement du filigrane. <em>Nord</em> signifie que le filigrane est centré sur le <strong>bord supérieur</strong> de la photo. <em>Nord Est</em> le place dans le <em>coin supérieur droit</em> et <em>Est</em> le centre sur le <strong>bord droit</strong>. Et ainsi de suite.</li>
+<li><strong>Orientation</strong> : le filigrane peut être tourné.</li>
+<li><strong>Opacité</strong> et <strong>Taille relative</strong> : la transparence du filigrane, et sa taille par rapport à la photo.</li>
+<li><strong>Texte</strong> : le texte du filigrane. Vous pouvez utiliser des <a href="tags.html"><strong>balises</strong></a>, remplacées par des métadonnées contenues dans les photos. Par exemple « <em>(c)[EXIF:Year] MrPhotographe</em> » donne « <em>(c) 2013 MrPhotographe</em> » sur toutes les photos prises en 2013.</li>
+<li><strong>Police</strong> : la police du filigrane textuel.</li>
+<li><strong>Couleur</strong> : la couleur du texte.</li>
+<li><strong>automatique</strong> : laisse EZWebGallery choisir la couleur (noir ou blanc, avec un contour) pour une meilleure lisibilité.</li>
+<li><strong>Image</strong> : l’image à utiliser comme filigrane.</li>
+</ul>
+</body>
+</html>

@@ -26,9 +26,17 @@
 #include <QWebEngineView>
 
 #include "WinHelp.h"
+#include "CPlatform.h"
 
 
-const QUrl WinHelp::s_home( QStringLiteral( "qrc:/help/index.html" ) );
+// The help is in English, and in French in the folder fr
+QUrl WinHelp::homeUrl()
+{
+    if( CPlatform::language() == QLatin1String( "fr" ) ) {
+        return QUrl( QStringLiteral( "qrc:/help/fr/index.html" ) );
+    }
+    return QUrl( QStringLiteral( "qrc:/help/index.html" ) );
+}
 
 
 /*************************
@@ -75,7 +83,7 @@ WinHelp::WinHelp( QWidget* parent )
     forward->setShortcut( QKeySequence::Forward );
     connect( back, &QAction::triggered, m_view, &QWebEngineView::back );
     connect( forward, &QAction::triggered, m_view, &QWebEngineView::forward );
-    connect( home, &QAction::triggered, this, [this]() { m_view->load( s_home ); } );
+    connect( home, &QAction::triggered, this, [this]() { m_view->load( homeUrl() ); } );
     // The history is up to date once the page is loaded, not yet when its address changes
     auto updateButtons = [this, back, forward]() {
         back->setEnabled( m_view->history()->canGoBack() );
@@ -86,7 +94,7 @@ WinHelp::WinHelp( QWidget* parent )
     back->setEnabled( false );
     forward->setEnabled( false );
 
-    m_view->load( s_home );
+    m_view->load( homeUrl() );
 }
 
 

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>EZWebGallery – Configuration</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<nav><a href="index.html">Documentation</a></nav>
+<h1>Configuration</h1>
+<p>Certains champs sont obligatoires et doivent être remplis avant de produire la galerie. Les autres sont optionnels.</p>
+<figure><img alt="L’onglet Configuration." src="../images/Tab_Configuration.png"><figcaption>L’onglet Configuration.</figcaption></figure>
+<h2>Champs obligatoires</h2>
+<ul>
+<li><strong>Titre de la galerie</strong> : le titre de votre galerie.</li>
+<li><strong>Répertoire source</strong> : le répertoire contenant les photos de la galerie. Toutes ces photos sont incluses, triées par ordre alphabétique (elles peuvent être réordonnées). Les formats acceptés sont JPEG et TIFF 24 bits.</li>
+<li><strong>Répertoire de sortie</strong> : le répertoire où la galerie est produite. Toute son arborescence est à envoyer sur un serveur web. Le point d’entrée de la galerie est le fichier <em>index.html</em>.</li>
+</ul>
+<h2>Champs optionnels</h2>
+<ul>
+<li><strong>Description succinte</strong> : décrit le contenu de la galerie. Elle est utilisée par les moteurs de recherche et les réseaux sociaux.</li>
+<li><strong>URL</strong> : l’adresse future de la galerie, une fois en ligne. Elle est utilisée par certains réseaux sociaux, comme <em>Facebook</em>, pour afficher une vignette.</li>
+<li><strong>Autoriser le clic droit</strong> : autorise le clic droit sur les photos affichées, qui montre alors le menu contextuel.</li>
+<li><strong>Afficher en plein écran</strong> : ajoute un bouton à la barre d’outils, permettant aux visiteurs d’afficher la galerie en plein écran.</li>
+<li><strong>Active Google Analytics</strong> : mesure les visites de la galerie avec <em>Google Analytics</em>, à l’aide de votre <strong>Tracking ID</strong>.</li>
+</ul>
+<h2>Options avancées</h2>
+<p><strong>Le préchargement intelligent</strong></p>
+<p>EZWebGallery utilise un système de cache intelligent pour masquer les latences du réseau et rendre la navigation dans la galerie plus fluide.</p>
+<p>Quand une photo est affichée, EZWebGallery précharge les photos suivantes. Les photos affichées et préchargées restent dans le cache jusqu’à ce qu’il soit plein, ce qui rend le retour en arrière rapide. Quand le cache est plein, les photos vues il y a le plus longtemps laissent la place aux nouvelles.</p>
+<figure><img alt="Le préchargement intelligent illustré." src="../images/Manual_CacheSystem.svg"><figcaption>Le préchargement intelligent illustré (schéma en anglais).</figcaption></figure>
+<ul>
+<li><strong>Nb de photos à précharger</strong> : le nombre de photos chargées à l’avance. Un nombre trop élevé peut surcharger la connexion entre votre serveur et le visiteur, sans beaucoup gagner en fluidité.</li>
+<li><strong>Taille du cache</strong> : la capacité du cache. La mémoire utilisée pendant la visite de la galerie lui est proportionnelle. Trop élevée, elle peut poser problème sur des appareils limités, comme un téléphone.</li>
+</ul>
+</body>
+</html>
