@@ -901,7 +901,7 @@ Some photos cannot be found. They will be removed from the project.
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="83"/>
-        <source>Optionnal toolbar actions</source>
+        <source>Optional toolbar actions</source>
         <translation>Actions optionnelles de la barre d&apos;outils</translation>
     </message>
     <message>
@@ -926,8 +926,8 @@ Some photos cannot be found. They will be removed from the project.
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="404"/>
-        <source>Optionnal behaviors</source>
-        <translation>Comportements optionels</translation>
+        <source>Optional behaviors</source>
+        <translation>Comportements optionnels</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="413"/>
@@ -1168,7 +1168,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2216"/>
-        <source>Display Shorcuts</source>
+        <source>Display Shortcuts</source>
         <translation>Afficher les raccourcis</translation>
     </message>
     <message>
@@ -1941,100 +1941,100 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../CPhoto.cpp" line="85"/>
-        <location filename="../../CPhoto.cpp" line="184"/>
+        <location filename="../../CPhoto.cpp" line="188"/>
         <source>Caught a Magick error: </source>
         <translation>Une erreur provenant de Magick est survenue : </translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="90"/>
-        <location filename="../../CPhoto.cpp" line="189"/>
+        <location filename="../../CPhoto.cpp" line="93"/>
+        <location filename="../../CPhoto.cpp" line="193"/>
         <source>Caught a Magick warning: </source>
         <translation>Un avertissement provenant de Magick est survenu :</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="94"/>
-        <location filename="../../CPhoto.cpp" line="193"/>
+        <location filename="../../CPhoto.cpp" line="98"/>
+        <location filename="../../CPhoto.cpp" line="197"/>
         <source>Caught a C++ STD exception: </source>
         <translation>Une exception C++ a été levée :</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="101"/>
+        <location filename="../../CPhoto.cpp" line="105"/>
         <source>File doesn&apos;t exist</source>
         <translation>Le fichier n&apos;éxiste pas</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="237"/>
+        <location filename="../../CPhoto.cpp" line="241"/>
         <source>Watermark not initialized.</source>
         <translation>Filigrane non initialisé.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="674"/>
-        <location filename="../../CPhoto.cpp" line="680"/>
+        <location filename="../../CPhoto.cpp" line="678"/>
+        <location filename="../../CPhoto.cpp" line="684"/>
         <source>Wrong rectangle dimension.</source>
         <translation>Mauvaise dimension pour lerectangle.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="956"/>
+        <location filename="../../CPhoto.cpp" line="960"/>
         <source>Not Defined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="959"/>
+        <location filename="../../CPhoto.cpp" line="963"/>
         <source>Manual</source>
         <translation>Manuel</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="962"/>
+        <location filename="../../CPhoto.cpp" line="966"/>
         <source>Program</source>
         <translation>Programme</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="965"/>
+        <location filename="../../CPhoto.cpp" line="969"/>
         <source>Aperture priority</source>
         <translation>Priorité à l&apos;ouverture</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="968"/>
+        <location filename="../../CPhoto.cpp" line="972"/>
         <source>Shutter speed priority</source>
         <translation>Priorité à la vitesse</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="971"/>
+        <location filename="../../CPhoto.cpp" line="975"/>
         <source>Creative</source>
         <translation>Créatif</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="974"/>
+        <location filename="../../CPhoto.cpp" line="978"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="977"/>
+        <location filename="../../CPhoto.cpp" line="981"/>
         <source>Portrait</source>
         <translation>Portrait</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="980"/>
+        <location filename="../../CPhoto.cpp" line="984"/>
         <source>Landscape</source>
         <translation>Paysage</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="983"/>
+        <location filename="../../CPhoto.cpp" line="987"/>
         <source>Bulb</source>
         <translation>Bulb</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="986"/>
+        <location filename="../../CPhoto.cpp" line="990"/>
         <source>Undefined</source>
         <translation>Indéfini</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="994"/>
+        <location filename="../../CPhoto.cpp" line="998"/>
         <source>Fired</source>
         <translation>Déclenché</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="997"/>
+        <location filename="../../CPhoto.cpp" line="1001"/>
         <source>Not fired</source>
         <translation>Non déclenché</translation>
     </message>
@@ -2043,7 +2043,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Impossible d&apos;ouvrir l&apos;image pour le filigrane.</translation>
     </message>
     <message>
-        <location filename="../../CPhoto.cpp" line="238"/>
+        <location filename="../../CPhoto.cpp" line="242"/>
         <source>Watermark string is cleared.</source>
         <translation>Le texte pour le filigrane est vide.</translation>
     </message>
@@ -2527,27 +2527,27 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
 <context>
     <name>WinHelp</name>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="54"/>
+        <location filename="../../ui/WinHelp.cpp" line="55"/>
         <source>EZWebGallery manual</source>
         <translation>Manuel d’EZWebGallery</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="63"/>
+        <location filename="../../ui/WinHelp.cpp" line="69"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="65"/>
+        <location filename="../../ui/WinHelp.cpp" line="71"/>
         <source>Back</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="66"/>
+        <location filename="../../ui/WinHelp.cpp" line="72"/>
         <source>Forward</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="67"/>
+        <location filename="../../ui/WinHelp.cpp" line="73"/>
         <source>Contents</source>
         <translation>Sommaire</translation>
     </message>

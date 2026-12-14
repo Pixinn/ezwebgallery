@@ -80,7 +80,7 @@
             <item row="2" column="0">
              <widget class="QGroupBox" name="groupBox_Buttons">
               <property name="title">
-               <string>Optionnal toolbar actions</string>
+               <string>Optional toolbar actions</string>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_12">
                <item>
@@ -401,7 +401,7 @@
                <bool>false</bool>
               </property>
               <property name="title">
-               <string>Optionnal behaviors</string>
+               <string>Optional behaviors</string>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_13">
                <item>
@@ -2213,7 +2213,7 @@ Use it if photos were added or removed.</string>
      <normaloff>:/icons/images/text-x-authors.png</normaloff>:/icons/images/text-x-authors.png</iconset>
    </property>
    <property name="text">
-    <string>Display Shorcuts</string>
+    <string>Display Shortcuts</string>
    </property>
    <property name="toolTip">
     <string>Display shortcuts you can use to write captions and watermark.</string>

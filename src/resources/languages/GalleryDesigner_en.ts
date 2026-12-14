@@ -849,8 +849,8 @@ Using default skin instead.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="83"/>
-        <source>Optionnal toolbar actions</source>
-        <translation>Optionnal toolbar actions</translation>
+        <source>Optional toolbar actions</source>
+        <translation>Optional toolbar actions</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="89"/>
@@ -874,8 +874,8 @@ Using default skin instead.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="404"/>
-        <source>Optionnal behaviors</source>
-        <translation>Optionnal behaviors</translation>
+        <source>Optional behaviors</source>
+        <translation>Optional behaviors</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="413"/>
@@ -1188,8 +1188,8 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2486"/>
-        <source>Display Shorcuts</source>
-        <translation>Display Shorcuts</translation>
+        <source>Display Shortcuts</source>
+        <translation>Display Shortcuts</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2510"/>
