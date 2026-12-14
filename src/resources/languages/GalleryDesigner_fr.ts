@@ -66,7 +66,7 @@
     <message>
         <location filename="../../generation/CGalleryGenerator.cpp" line="780"/>
         <source>Previous photo</source>
-        <translation>Photo précédante</translation>
+        <translation>Photo précédente</translation>
     </message>
     <message>
         <location filename="../../generation/CGalleryGenerator.cpp" line="784"/>
@@ -139,7 +139,7 @@
     </message>
     <message>
         <source>Error: </source>
-        <translation type="obsolete">Erreur: </translation>
+        <translation type="obsolete">Erreur : </translation>
     </message>
     <message>
         <source> error: </source>
@@ -155,7 +155,7 @@
     <name>CProjectParameters</name>
     <message>
         <source> doesn&apos;t exists</source>
-        <translation type="obsolete"> n&apos;éxiste pas</translation>
+        <translation type="obsolete"> n&apos;existe pas</translation>
     </message>
     <message>
         <location filename="../../CProjectParameters.cpp" line="335"/>
@@ -165,7 +165,7 @@
     <message>
         <location filename="../../CProjectParameters.cpp" line="390"/>
         <source>Importing deprecated project: </source>
-        <translation>Import d&apos;un ancien projet: </translation>
+        <translation>Import d&apos;un ancien projet : </translation>
     </message>
 </context>
 <context>
@@ -177,7 +177,7 @@
     <message>
         <location filename="../../CSkinParameters.cpp" line="585"/>
         <source>Cannot overwrite default skin.</source>
-        <translation>Imposible d&apos;écraser le thème par défaut.</translation>
+        <translation>Impossible d&apos;écraser le thème par défaut.</translation>
     </message>
     <message>
         <source>Destination folder doesn&apos;t exists.</source>
@@ -196,7 +196,7 @@
     <message>
         <location filename="../../CSkinParameters.cpp" line="729"/>
         <source>Button &quot;Previous&quot; - an image is required.</source>
-        <translation>Bouton &quot;Photo Précédante&quot; - une image est nécessaire.</translation>
+        <translation>Bouton &quot;Photo Précédente&quot; - une image est nécessaire.</translation>
     </message>
     <message>
         <location filename="../../CSkinParameters.cpp" line="732"/>
@@ -261,12 +261,12 @@
     <message>
         <location filename="../../ui/CTerminalUi.cpp" line="129"/>
         <source>Cannot load the project: </source>
-        <translation>Impossible de charger le projet: </translation>
+        <translation>Impossible de charger le projet : </translation>
     </message>
     <message>
         <location filename="../../ui/CTerminalUi.cpp" line="130"/>
         <source>Usage: ezwebgallery [project file to load]</source>
-        <translation>Usage: ezwebgallery [ficher projet]</translation>
+        <translation>Usage : ezwebgallery [fichier projet]</translation>
     </message>
     <message>
         <source>Usage: GalleryDesigner [project file to load]</source>
@@ -279,12 +279,12 @@
     <message>
         <location filename="../../ui/CTerminalUi.cpp" line="149"/>
         <source>Creating the output folder: </source>
-        <translation>Création du répertoire de sortie: </translation>
+        <translation>Création du répertoire de sortie : </translation>
     </message>
     <message>
         <location filename="../../ui/CTerminalUi.cpp" line="151"/>
         <source>Output folder successfully created.</source>
-        <translation>Répertoire de sortie créé avec succes.</translation>
+        <translation>Répertoire de sortie créé avec succès.</translation>
     </message>
     <message>
         <location filename="../../ui/CTerminalUi.cpp" line="171"/>
@@ -421,7 +421,7 @@ Some photos cannot be found in this folder.</source>
     </message>
     <message>
         <source>About EZWebGallery - svn version </source>
-        <translation type="obsolete">A propos d&apos;EZWebGallery - svn version </translation>
+        <translation type="obsolete">À propos d&apos;EZWebGallery - svn version </translation>
     </message>
     <message>
         <source>&lt;b&gt;EZWebGallery&lt;/b&gt;, copyright 2010 &lt;a href=&quot;http://www.pixinn.net/&quot;&gt;Christophe Meneboeuf&lt;/a&gt;.&lt;br&gt;&lt;br&gt;This program is a &lt;b&gt;FREEWARE&lt;/b&gt;. You can copy it and use it for any purpose but you are not allowed to modify it. It is provided &quot;as-is&quot; and cannot be held liable for any damage caused to your computer or your softwares.&lt;br&gt;Please read the provided &quot;ReadMe.txt&quot; file for further details.&lt;br&gt;&lt;br&gt;Download the latest version &lt;a href=&quot;http://ezwebgallery.pixinn.net/&quot;&gt;here&lt;/a&gt;.&lt;br&gt;Follow us on &lt;a href=&quot;http://www.twitter.com/pixinn/&quot;&gt;Twitter&lt;/a&gt;</source>
@@ -465,7 +465,7 @@ Some photos cannot be found in this folder.</source>
     <message>
         <location filename="../../ui/mainwin.cpp" line="853"/>
         <source>Please select the output directory.</source>
-        <translation>Choisissez le répertoire de sortie où sera générée la gallerie.</translation>
+        <translation>Choisissez le répertoire de sortie où sera générée la galerie.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="890"/>
@@ -572,11 +572,11 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.cpp" line="729"/>
         <source>About EZWebGallery - build date: </source>
-        <translation>A propos d&apos;EZWebGallery - date de compilation : </translation>
+        <translation>À propos d&apos;EZWebGallery - date de compilation : </translation>
     </message>
     <message>
         <source>About EasyExif</source>
-        <translation type="vanished">A propos d&apos;EasyExif</translation>
+        <translation type="vanished">À propos d&apos;EasyExif</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="948"/>
@@ -602,7 +602,7 @@ Some photos cannot be found. They will be removed from the project.
         <location filename="../../ui/mainwin.cpp" line="1137"/>
         <source>The input directory does not exist.</source>
         <comment>Check before gallery generation</comment>
-        <translation>Le répertoire d&apos;entrée n&apos;éxiste pas.</translation>
+        <translation>Le répertoire d&apos;entrée n&apos;existe pas.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="1141"/>
@@ -619,7 +619,7 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.cpp" line="1206"/>
         <source>Do you want to save your changes?</source>
-        <translation>Voulez vous enregistrer les changements?</translation>
+        <translation>Voulez-vous enregistrer les changements ?</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="1212"/>
@@ -634,12 +634,12 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.cpp" line="1252"/>
         <source>You are opening a project made with a version of EZWebGallery more recent than this one. Some parameters may get lost.</source>
-        <translation>Vous essayer d&apos;ouvrir un projet réalisé avec une version d&apos;EZWebGallery plus récente. Certains paramètres pourraient être perdus.</translation>
+        <translation>Vous essayez d&apos;ouvrir un projet réalisé avec une version d&apos;EZWebGallery plus récente. Certains paramètres pourraient être perdus.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="1337"/>
         <source>this directory does not exist.</source>
-        <translation>ce répertoire n&apos;éxiste pas.</translation>
+        <translation>ce répertoire n&apos;existe pas.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1982"/>
@@ -850,7 +850,7 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.ui" line="547"/>
         <source>Design a new skin to personalize your gallery.</source>
-        <translation>Concevez un nouveau thème pour personaliser votre galerie.</translation>
+        <translation>Concevez un nouveau thème pour personnaliser votre galerie.</translation>
     </message>
     <message>
         <source>Rows</source>
@@ -917,12 +917,12 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.ui" line="110"/>
         <source>Basic options:</source>
-        <translation>Options de base:</translation>
+        <translation>Options de base :</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="322"/>
         <source>Short description :</source>
-        <translation>Description succinte</translation>
+        <translation>Description succincte</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="404"/>
@@ -937,7 +937,7 @@ Some photos cannot be found. They will be removed from the project.
     <message>
         <location filename="../../ui/mainwin.ui" line="416"/>
         <source>Enable Google Analytics</source>
-        <translation>Active Google Analytics</translation>
+        <translation>Activer Google Analytics</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="428"/>
@@ -1195,14 +1195,14 @@ p, li { white-space: pre-wrap; }
         <location filename="../../ui/mainwin.ui" line="2260"/>
         <location filename="../../ui/mainwin.cpp" line="750"/>
         <source>About easyexif</source>
-        <translation>A propos d&apos;easyexif</translation>
+        <translation>À propos d&apos;easyexif</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1383"/>
         <location filename="../../ui/mainwin.ui" line="1620"/>
         <location filename="../../ui/mainwin.ui" line="2219"/>
         <source>Display shortcuts you can use to write captions and watermark.</source>
-        <translation>Afficher les raccourcis que vous pouvez utiliser pour vos légende et votre filigrane.</translation>
+        <translation>Afficher les raccourcis que vous pouvez utiliser pour vos légendes et votre filigrane.</translation>
     </message>
     <message>
         <source>Display Tags</source>
@@ -1652,13 +1652,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../../ui/mainwin.ui" line="1913"/>
         <source>Update the content of the input directory.
 Use it if photos were added or removed.</source>
-        <translation>Raffraichi le contenu du répertoire d&apos;entrée.
+        <translation>Rafraîchit le contenu du répertoire d&apos;entrée.
 Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1917"/>
         <source>Update</source>
-        <translation>Rafraichir</translation>
+        <translation>Rafraîchir</translation>
     </message>
     <message>
         <source>Online manual</source>
@@ -1671,7 +1671,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/mainwin.ui" line="1699"/>
         <source>Previous</source>
-        <translation>Photo précédante</translation>
+        <translation>Photo précédente</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1762"/>
@@ -1733,12 +1733,12 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/mainwin.ui" line="2138"/>
         <source>About</source>
-        <translation>A propos</translation>
+        <translation>À propos</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2150"/>
         <source>About Qt</source>
-        <translation>A propos de Qt</translation>
+        <translation>À propos de Qt</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2183"/>
@@ -1749,7 +1749,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <location filename="../../ui/mainwin.ui" line="2192"/>
         <location filename="../../ui/mainwin.cpp" line="740"/>
         <source>About ImageMagick</source>
-        <translation>A propos d&apos;ImageMagick</translation>
+        <translation>À propos d&apos;ImageMagick</translation>
     </message>
     <message>
         <source>Language</source>
@@ -1765,7 +1765,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinPreview.ui" line="39"/>
         <source>... BUILDING PREVIEW ...</source>
-        <translation>...CONSTRUCTION DE L&apos;APERCU...</translation>
+        <translation>...CONSTRUCTION DE L&apos;APERÇU...</translation>
     </message>
     <message>
         <source>about:blank</source>
@@ -1778,7 +1778,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinPreview.ui" line="26"/>
         <source>PREVIEW (!!experimental!!)</source>
-        <translation>APERCU (!!experimental!!)</translation>
+        <translation>APERÇU (!!expérimental!!)</translation>
     </message>
     <message>
         <location filename="../../ui/WinPreview.ui" line="73"/>
@@ -1833,7 +1833,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <source>Cannot overwrite default skin.</source>
-        <translation type="obsolete">Imposible d&apos;écraser le thème par défaut.</translation>
+        <translation type="obsolete">Impossible d&apos;écraser le thème par défaut.</translation>
     </message>
     <message>
         <source>Destination folder doesn&apos;t exists.</source>
@@ -1960,7 +1960,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../CPhoto.cpp" line="105"/>
         <source>File doesn&apos;t exist</source>
-        <translation>Le fichier n&apos;éxiste pas</translation>
+        <translation>Le fichier n&apos;existe pas</translation>
     </message>
     <message>
         <location filename="../../CPhoto.cpp" line="241"/>
@@ -1971,7 +1971,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <location filename="../../CPhoto.cpp" line="678"/>
         <location filename="../../CPhoto.cpp" line="684"/>
         <source>Wrong rectangle dimension.</source>
-        <translation>Mauvaise dimension pour lerectangle.</translation>
+        <translation>Mauvaise dimension pour le rectangle.</translation>
     </message>
     <message>
         <location filename="../../CPhoto.cpp" line="960"/>
@@ -2236,7 +2236,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="462"/>
         <source>Screen</source>
-        <translation>Ecran</translation>
+        <translation>Écran</translation>
     </message>
     <message>
         <source>Photo Page Background</source>
@@ -2319,7 +2319,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="698"/>
         <source>Font Weight</source>
-        <translation>Poid de la police</translation>
+        <translation>Poids de la police</translation>
     </message>
     <message>
         <source>normal</source>
@@ -2380,7 +2380,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="525"/>
         <source>Previous</source>
-        <translation>Photo précédante</translation>
+        <translation>Photo précédente</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="539"/>
@@ -2414,7 +2414,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="763"/>
         <source>Box</source>
-        <translation>Boite</translation>
+        <translation>Boîte</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="851"/>
@@ -2557,7 +2557,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinPreview.cpp" line="171"/>
         <source>THIS IS NOT A REALTIME PREVIEW! Click on &quot;Refresh&quot; or &quot;Generate&quot; to produce a gallery reflecting any change.</source>
-        <translation>CE N&apos;EST PAS UNE PREVUALISATION EN TEMPS REEL. Cliquez sur &quot;Mise à jour&quot; ou &quot;Produire&quot; pour voir les changements.</translation>
+        <translation>CE N&apos;EST PAS UNE PRÉVISUALISATION EN TEMPS RÉEL. Cliquez sur &quot;Mise à jour&quot; ou &quot;Produire&quot; pour voir les changements.</translation>
     </message>
     <message>
         <location filename="../../ui/WinPreview.cpp" line="185"/>
@@ -2595,27 +2595,27 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="147"/>
         <source>Do you want to save your changes?</source>
-        <translation>Voulez-vous enregistrer les changements?</translation>
+        <translation>Voulez-vous enregistrer les changements ?</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="163"/>
         <source>You are opening a skin made with a version of EZWebGallery more recent than this one. Some parameters may get lost.</source>
-        <translation>Vous essayez d&apos;ouvrir un thème réalisé avec une version plus récente d&apos;EZWebGallery. Certain paramètres seront peut-être perdus.</translation>
+        <translation>Vous essayez d&apos;ouvrir un thème réalisé avec une version plus récente d&apos;EZWebGallery. Certains paramètres seront peut-être perdus.</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="386"/>
         <source>Error: </source>
-        <translation>Erreur: </translation>
+        <translation>Erreur : </translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="392"/>
         <source>Warning: </source>
-        <translation>Avertissement: </translation>
+        <translation>Avertissement : </translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="401"/>
         <source>Failure</source>
-        <translation>Echec</translation>
+        <translation>Échec</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.cpp" line="402"/>
