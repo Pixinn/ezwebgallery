@@ -19,6 +19,7 @@
 #include <QAction>
 #include <QDesktopServices>
 #include <QIcon>
+#include <QScreen>
 #include <QStyle>
 #include <QToolBar>
 #include <QWebEngineHistory>
@@ -52,7 +53,12 @@ WinHelp::WinHelp( QWidget* parent )
     : QMainWindow( parent )
 {
     setWindowTitle( tr( "EZWebGallery manual" ) );
-    resize( 900, 750 );
+    // Wide enough for the pages and their screen captures, tall enough to read; within the screen
+    QSize size( 1040, 1000 );
+    if( parent != nullptr && parent->screen() != nullptr ) {
+        size = size.boundedTo( parent->screen()->availableGeometry().size() * 0.9 );
+    }
+    resize( size );
 
     m_view = new QWebEngineView( this );
     m_view->setPage( new CHelpPage( m_view ) );

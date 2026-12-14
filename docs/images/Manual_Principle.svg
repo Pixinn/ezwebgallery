@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="968" height="530" viewBox="0 0 968 530" font-family="Arial, Helvetica, sans-serif">
+  <title>Basic principle of the gallery generation</title>
+  <defs>
+    <!-- An arrow pointing right, 76 x 60, its tip at x=76 -->
+    <path id="arrow" d="M0 17 H44 V0 L76 30 L44 60 V43 H0 Z"/>
+  </defs>
+
+  <!-- Input and output directories -->
+  <rect x="5" y="32" width="172" height="103" fill="#f2f4ea" stroke="#4f6fa8" stroke-width="1.5"/>
+  <text x="91" y="79" font-size="14" text-anchor="middle">Input directory</text>
+  <text x="91" y="97" font-size="14" text-anchor="middle">containing your photos.</text>
+  <rect x="790" y="36" width="172" height="103" fill="#f2f4ea" stroke="#4f6fa8" stroke-width="1.5"/>
+  <text x="876" y="74" font-size="14" text-anchor="middle">Output directory</text>
+  <text x="876" y="92" font-size="14" text-anchor="middle">containing the generated</text>
+  <text x="876" y="110" font-size="14" text-anchor="middle">photo gallery.</text>
+
+  <!-- EZWebGallery, a box in relief -->
+  <path d="M270 175 L286 191 H722 V17 L706 1 V175 Z" fill="#3f6fb0"/>
+  <rect x="270" y="1" width="436" height="174" fill="#6d9fe0" stroke="#3f6fb0" stroke-width="1.5"/>
+  <text x="488" y="98" font-size="30" font-weight="bold" text-anchor="middle">EZWebGallery</text>
+
+  <!-- Photos in, gallery out -->
+  <use href="#arrow" x="186" y="58" fill="#c00000" stroke="#7a0000" stroke-width="1.5"/>
+  <use href="#arrow" x="714" y="58" fill="#92d050" stroke="#5f8f2f" stroke-width="1.5"/>
+
+  <!-- The user's settings -->
+  <rect x="88" y="260" width="810" height="268" fill="#d3d3a9" stroke="#8a8a5c" stroke-width="1.5"/>
+  <text x="493" y="497" font-size="24" text-anchor="middle">USER</text>
+
+  <g fill="#a9c467" stroke="#4f6fa8" stroke-width="1.5">
+    <rect x="212" y="292" width="173" height="58"/>
+    <rect x="408" y="292" width="174" height="58"/>
+    <rect x="597" y="292" width="174" height="58"/>
+    <rect x="434" y="396" width="110" height="58"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="298" y="316" font-weight="bold" text-decoration="underline">General Parameters</text>
+    <text x="298" y="335">Title, description, URL...</text>
+    <text x="495" y="316" font-weight="bold" text-decoration="underline">Appearance</text>
+    <text x="495" y="335">Photo size, colors...</text>
+    <text x="684" y="326" font-weight="bold">Captions</text>
+    <text x="489" y="429" font-weight="bold">Skin</text>
+  </g>
+
+  <!-- The settings go to EZWebGallery; the skin, to the appearance -->
+  <g fill="#c00000" stroke="#7a0000" stroke-width="1.5">
+    <use href="#arrow" transform="translate(296 282) rotate(-90) scale(1.32 1.25)"/>
+    <use href="#arrow" transform="translate(462 286) rotate(-90) scale(1.37 1.25)"/>
+    <use href="#arrow" transform="translate(649 286) rotate(-90) scale(1.37 1.25)"/>
+    <use href="#arrow" transform="translate(459 394) rotate(-90) scale(0.58 1.0)"/>
+  </g>
+</svg>
