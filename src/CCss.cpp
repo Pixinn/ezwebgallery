@@ -111,6 +111,12 @@ void CCssSheet::addSelection( CCssSelection &selection )
 }
 
 
+void CCssSheet::removeSelection( const QString &selector )
+{
+    m_selections.remove( selector );
+}
+
+
 QMap<QString,CCssSelection> CCssSheet::selections( )
 {
 	return m_selections;

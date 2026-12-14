@@ -175,7 +175,7 @@
         <translation type="obsolete">Pas d&apos;erreur.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="585"/>
+        <location filename="../../CSkinParameters.cpp" line="543"/>
         <source>Cannot overwrite default skin.</source>
         <translation>Impossible d&apos;écraser le thème par défaut.</translation>
     </message>
@@ -184,22 +184,22 @@
         <translation type="obsolete">Le répertoire de destination n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="702"/>
+        <location filename="../../CSkinParameters.cpp" line="660"/>
         <source>An error occurred while loading the skin file </source>
         <translation>Une erreur est survenue lors du chargement du thème </translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="724"/>
+        <location filename="../../CSkinParameters.cpp" line="682"/>
         <source>invalid character in filename.</source>
         <translation>caractère non valide dans le nom du fichier.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="729"/>
+        <location filename="../../CSkinParameters.cpp" line="687"/>
         <source>Button &quot;Previous&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Précédente&quot; - une image est nécessaire.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="732"/>
+        <location filename="../../CSkinParameters.cpp" line="690"/>
         <source>Button &quot;Next&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Suivante&quot; - une image est nécessaire.</translation>
     </message>
@@ -2111,7 +2111,6 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <location filename="../../ui/WinSkinDesigner.ui" line="69"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="227"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="483"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="827"/>
         <source>Background Color</source>
         <translation>Couleur du fond</translation>
     </message>
@@ -2126,7 +2125,6 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="157"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="705"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="781"/>
         <source>Text Color</source>
         <translation>Couleur du texte</translation>
     </message>
@@ -2137,16 +2135,12 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="330"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="389"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="791"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="902"/>
         <source>Border Width</source>
         <translation>Largeur de la bordure</translation>
     </message>
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="356"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="415"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="817"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="928"/>
         <source>Border Color</source>
         <translation>Couleur de la bordure</translation>
     </message>
@@ -2277,9 +2271,8 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation>Couleur de la marge interne</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="751"/>
         <source>Loader</source>
-        <translation>Chargement</translation>
+        <translation type="vanished">Chargement</translation>
     </message>
     <message>
         <source>Texts</source>
@@ -2292,7 +2285,6 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     <message>
         <location filename="../../ui/WinSkinDesigner.ui" line="115"/>
         <location filename="../../ui/WinSkinDesigner.ui" line="677"/>
-        <location filename="../../ui/WinSkinDesigner.ui" line="774"/>
         <source>Font Family</source>
         <translation>Polices</translation>
     </message>
@@ -2412,34 +2404,28 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Ecran de chargement</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="763"/>
         <source>Box</source>
-        <translation>Boîte</translation>
+        <translation type="vanished">Boîte</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="851"/>
         <source>Progress Bar</source>
-        <translation>Barre de chargement</translation>
+        <translation type="vanished">Barre de chargement</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="862"/>
         <source>&quot;Unloaded Text&quot; Color</source>
-        <translation>Couleur du texte pour &quot;Non-Chargé&quot;</translation>
+        <translation type="vanished">Couleur du texte pour &quot;Non-Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="872"/>
         <source>&quot;Unloaded Background&quot; Color</source>
-        <translation>Couleur du fond pour &quot;Non-Chargé&quot;</translation>
+        <translation type="vanished">Couleur du fond pour &quot;Non-Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="882"/>
         <source>&quot;Loaded Text&quot; Color</source>
-        <translation>Couleur du texte pour &quot;Chargé&quot;</translation>
+        <translation type="vanished">Couleur du texte pour &quot;Chargé&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="892"/>
         <source>&quot;Loaded Background&quot; Color</source>
-        <translation>Couleur du fond pour &quot;Chargé&quot;</translation>
+        <translation type="vanished">Couleur du fond pour &quot;Chargé&quot;</translation>
     </message>
     <message>
         <source>Display Vertical Title</source>
@@ -2466,52 +2452,52 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="obsolete">Taille de l&apos;interligne</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="983"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="777"/>
         <source>&amp;File</source>
         <translation>&amp;Fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="993"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="787"/>
         <source>&amp;Tools</source>
         <translation>&amp;Outils</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1003"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="797"/>
         <source>toolBar</source>
         <translation>Barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1026"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="820"/>
         <source>&amp;Open</source>
         <translation>&amp;Ouvrir</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1035"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="829"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1044"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="838"/>
         <source>&amp;Check the Skin</source>
         <translation>&amp;Vérifier le thème</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1047"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="841"/>
         <source>Check your skin</source>
         <translation>Vérifier votre thème</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1056"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="850"/>
         <source>New</source>
         <translation>Nouveau</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1059"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="853"/>
         <source>Create a new skin.</source>
         <translation>Créer un nouveau thème.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.ui" line="1068"/>
+        <location filename="../../ui/WinSkinDesigner.ui" line="862"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
@@ -2527,27 +2513,27 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
 <context>
     <name>WinHelp</name>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="55"/>
+        <location filename="../../ui/WinHelp.cpp" line="63"/>
         <source>EZWebGallery manual</source>
         <translation>Manuel d’EZWebGallery</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="69"/>
+        <location filename="../../ui/WinHelp.cpp" line="77"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="71"/>
+        <location filename="../../ui/WinHelp.cpp" line="79"/>
         <source>Back</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="72"/>
+        <location filename="../../ui/WinHelp.cpp" line="80"/>
         <source>Forward</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="73"/>
+        <location filename="../../ui/WinHelp.cpp" line="81"/>
         <source>Contents</source>
         <translation>Sommaire</translation>
     </message>
@@ -2568,79 +2554,79 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
 <context>
     <name>WinSkinDesigner</name>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="146"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="145"/>
         <source>Your skin has been modified.</source>
         <translation>Votre thème a été modifié.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="311"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="310"/>
         <source>Choose a skin to open.</source>
         <translation>Choisissez un thème à ouvrir.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="353"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="352"/>
         <source>Choose a file to save your skin.</source>
         <translation>Choisissez un fichier pour enregistrer votre thème.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="355"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="354"/>
         <source>Skin Files</source>
         <translation>Fichiers Thème</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="215"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="214"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="147"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="146"/>
         <source>Do you want to save your changes?</source>
         <translation>Voulez-vous enregistrer les changements ?</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="163"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="162"/>
         <source>You are opening a skin made with a version of EZWebGallery more recent than this one. Some parameters may get lost.</source>
         <translation>Vous essayez d&apos;ouvrir un thème réalisé avec une version plus récente d&apos;EZWebGallery. Certains paramètres seront peut-être perdus.</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="386"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="385"/>
         <source>Error: </source>
         <translation>Erreur : </translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="392"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="391"/>
         <source>Warning: </source>
         <translation>Avertissement : </translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="401"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="400"/>
         <source>Failure</source>
         <translation>Échec</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="402"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="401"/>
         <source>Your skin is not valid.                                                                                </source>
         <comment>Please leave 60 blank space !</comment>
         <translation>Votre thème n&apos;est pas valide.                                                                                </translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="409"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="408"/>
         <source>Warnings</source>
         <translation>Avertissements</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="410"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="409"/>
         <source>Some warnings were found.                                                                                </source>
         <comment>Please leave 60 blank space !</comment>
         <translation>Des avertissements ont été générés.                                                                                </translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="418"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="417"/>
         <source>Success</source>
         <translation>Succès</translation>
     </message>
     <message>
-        <location filename="../../ui/WinSkinDesigner.cpp" line="419"/>
+        <location filename="../../ui/WinSkinDesigner.cpp" line="418"/>
         <source>Your skin is valid !</source>
         <translation>Votre thème est valide !</translation>
     </message>

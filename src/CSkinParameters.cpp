@@ -273,26 +273,6 @@ void CSkinParameters::fromUi( )
     CCssSelection toolbarCss = CToolbarStyleFactory::GetInstance().getStyle( m_p_ui->cColorPicker_PhotoFraming_Color->value() ).getCss();
     m_styleSheet.addSelection( toolbarCss );
     
-    //--- Css
-    //#progressbarWrapper
-    CCssSelection progressBarWrapper( QString( "#progressbarWrapper" ) );
-        progressBarWrapper.setProperty( QString("font-family"), m_p_ui->comboBox_Box_FontFamily->currentText() );
-        progressBarWrapper.setProperty( QString("color"), m_p_ui->cColorPicker_Box_TextColor->value() );
-        progressBarWrapper.setProperty( QString("background-color"), m_p_ui->cColorPicker_Box_BackgroundColor->value() );
-        progressBarWrapper.setProperty( QString("border-color"), m_p_ui->cColorPicker_Box_BorderColor->value() );
-        progressBarWrapper.setProperty( QString("border-width"), QString::number( m_p_ui->spinBox_Box_BorderWidth->value() )  + QString("px") );
-    m_styleSheet.addSelection( progressBarWrapper ); 
-    //#progressbar (= partie non charge )
-    CCssSelection progressBar( QString( "#progressbar" ) );
-        progressBar.setProperty( QString("color"), m_p_ui->cColorPicker_ProgressBar_UnloadedTextColor->value() );
-        progressBar.setProperty( QString("background-color"), m_p_ui->cColorPicker_ProgressBar_UnloadedBackgroundColor->value() );
-        progressBar.setProperty( QString("border-color"), m_p_ui->cColorPicker_ProgressBar_BorderColor->color().name() );
-        progressBar.setProperty( QString("border-width"), QString::number( m_p_ui->spinBox_ProgressBar_BorderWidth->value() ) + QString("px") );        
-        CCssSelection progressBarLoaded( QString( "div.progress" ) );
-            progressBarLoaded.setProperty( QString("color"), m_p_ui->cColorPicker_ProgressBar_LoadedTextColor->value() );
-            progressBarLoaded.setProperty( QString("background-color"), m_p_ui->cColorPicker_ProgressBar_LoadedBackgroundColor->value() );
-        progressBar.addSubSelection( progressBarLoaded );
-    m_styleSheet.addSelection( progressBar );
      
 }
 
@@ -320,6 +300,9 @@ void CSkinParameters::fromDomDocument( QDomDocument &document )
     //Css
     QDomElement styleSheetElement = root.firstChildElement( STYLESHEET_TAG_NAME );
     m_styleSheet = CCssSheet( styleSheetElement );
+    // The loading screen is gone from the galleries: the skins saved before still have its style
+    m_styleSheet.removeSelection( QStringLiteral( "#progressbarWrapper" ) );
+    m_styleSheet.removeSelection( QStringLiteral( "#progressbar" ) );
     //Attributs utiles pour calculs
     QStringList selectors;
     selectors << ".thumbBox";
@@ -494,28 +477,6 @@ void CSkinParameters::toUi(  )
     m_p_ui->CImagePicker_PreviousButton_Icon->setImage( getImagePath( m_resources.value("PhotoButtonPrevious").absoluteFilePath() ));
     m_p_ui->CImagePicker_NextButton_Icon->setImage( getImagePath( m_resources.value("PhotoButtonNext").absoluteFilePath() ));
 
-    //-------------- ///////////////// MISC //////////////// ----------------//
-    path.clear();
-    //--- Progress Bar ---//
-    path << "#progressbarWrapper";
-    CCssSelection progressBar = m_styleSheet.selection( path );
-        index = m_p_ui->comboBox_Box_FontFamily->findText( progressBar.property("font-family") );
-        m_p_ui->comboBox_Box_FontFamily->setCurrentIndex( index );
-        m_p_ui->cColorPicker_Box_TextColor->setColor( progressBar.property("color") );
-        m_p_ui->spinBox_Box_BorderWidth->setValue( progressBar.property("border-width").remove("px").toInt() );
-        m_p_ui->cColorPicker_Box_BorderColor->setColor( progressBar.property("border-color") );
-        m_p_ui->cColorPicker_Box_BackgroundColor->setColor(  progressBar.property("background-color") );
-    path.clear();
-    path << "#progressbar";
-    progressBar = m_styleSheet.selection( path );
-        m_p_ui->spinBox_ProgressBar_BorderWidth->setValue(progressBar.property("border-width").remove("px").toInt() );
-        m_p_ui->cColorPicker_ProgressBar_BorderColor->setColor(progressBar.property("border-color") );
-        m_p_ui->cColorPicker_ProgressBar_UnloadedTextColor->setColor( progressBar.property("color") );
-        m_p_ui->cColorPicker_ProgressBar_UnloadedBackgroundColor->setColor( progressBar.property("background-color") );
-        path << "div.progress";
-        progressBar = m_styleSheet.selection( path );
-            m_p_ui->cColorPicker_ProgressBar_LoadedTextColor->setColor( progressBar.property("color") );
-            m_p_ui->cColorPicker_ProgressBar_LoadedBackgroundColor->setColor( progressBar.property("background-color") );        
 }
 
 

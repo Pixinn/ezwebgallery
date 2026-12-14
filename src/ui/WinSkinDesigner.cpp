@@ -51,7 +51,6 @@ WinSkinDesigner::WinSkinDesigner( CSkinParameters* skinParameters, QWidget *pare
     //UI
     m_ui->setupUi(this);
     //Filling the text comboboxes
-    m_ui->comboBox_Box_FontFamily->insertItems( 0, WinSkinDesigner::FontFamilies );
     m_ui->comboBox_PhotoCaption_FontFamily->insertItems( 0, WinSkinDesigner::FontFamilies );
     m_ui->comboBox_VTitleText_FontFamily->insertItems( 0, WinSkinDesigner::FontFamilies );
     m_ui->comboBox_PhotoCaption_FontWeight->insertItems( 0, WinSkinDesigner::FontWeights );

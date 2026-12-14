@@ -77,6 +77,7 @@ public:
     void clear( );                              //Efface le contenu de la feuille
     CCssSelection selection( QStringList selectors ) const; //Rcupre une slection de la feuille de style
     void addSelection( CCssSelection &selection );
+    void removeSelection( const QString &selector );
     QMap<QString,CCssSelection> selections( );
     QString name( );
     void toStream( QTextStream & stream );
