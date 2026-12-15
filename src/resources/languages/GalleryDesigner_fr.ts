@@ -175,7 +175,7 @@
         <translation type="obsolete">Pas d&apos;erreur.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="543"/>
+        <location filename="../../CSkinParameters.cpp" line="546"/>
         <source>Cannot overwrite default skin.</source>
         <translation>Impossible d&apos;écraser le thème par défaut.</translation>
     </message>
@@ -184,22 +184,22 @@
         <translation type="obsolete">Le répertoire de destination n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="660"/>
+        <location filename="../../CSkinParameters.cpp" line="663"/>
         <source>An error occurred while loading the skin file </source>
         <translation>Une erreur est survenue lors du chargement du thème </translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="682"/>
+        <location filename="../../CSkinParameters.cpp" line="685"/>
         <source>invalid character in filename.</source>
         <translation>caractère non valide dans le nom du fichier.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="687"/>
+        <location filename="../../CSkinParameters.cpp" line="690"/>
         <source>Button &quot;Previous&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Précédente&quot; - une image est nécessaire.</translation>
     </message>
     <message>
-        <location filename="../../CSkinParameters.cpp" line="690"/>
+        <location filename="../../CSkinParameters.cpp" line="693"/>
         <source>Button &quot;Next&quot; - an image is required.</source>
         <translation>Bouton &quot;Photo Suivante&quot; - une image est nécessaire.</translation>
     </message>
@@ -2513,27 +2513,27 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
 <context>
     <name>WinHelp</name>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="63"/>
+        <location filename="../../ui/WinHelp.cpp" line="150"/>
         <source>EZWebGallery manual</source>
         <translation>Manuel d’EZWebGallery</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="77"/>
+        <location filename="../../ui/WinHelp.cpp" line="151"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="79"/>
+        <location filename="../../ui/WinHelp.cpp" line="152"/>
         <source>Back</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="80"/>
+        <location filename="../../ui/WinHelp.cpp" line="153"/>
         <source>Forward</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../../ui/WinHelp.cpp" line="81"/>
+        <location filename="../../ui/WinHelp.cpp" line="154"/>
         <source>Contents</source>
         <translation>Sommaire</translation>
     </message>

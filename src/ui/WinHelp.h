@@ -23,6 +23,8 @@
 #include <QUrl>
 #include <QWebEnginePage>
 
+class QAction;
+class QToolBar;
 class QWebEngineView;
 
 
@@ -49,9 +51,20 @@ public:
     void showHelp( );                       //Displays the window, in front of the others
 
     static QUrl homeUrl();                  //The help's first page, in the language of the application
+    static QUrl inLanguage( const QUrl& );  //The same help page, in the language of the application
+
+protected:
+    void changeEvent( QEvent* ) override;
 
 private:
+    void retranslate( );                    //The texts of the window, in the language of the application
+    void followLanguage( );                 //Displays the page in the language of the application
+
     QWebEngineView* m_view;
+    QToolBar* m_toolbar;
+    QAction* m_back;
+    QAction* m_forward;
+    QAction* m_home;
 };
 
 #endif // WINHELP_H

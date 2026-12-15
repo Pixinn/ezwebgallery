@@ -18,6 +18,7 @@
 
 #include <QAction>
 #include <QDesktopServices>
+#include <QEvent>
 #include <QIcon>
 #include <QScreen>
 #include <QStyle>
@@ -32,10 +33,27 @@
 // The help is in English, and in French in the folder fr
 QUrl WinHelp::homeUrl()
 {
-    if( CPlatform::language() == QLatin1String( "fr" ) ) {
-        return QUrl( QStringLiteral( "qrc:/help/fr/index.html" ) );
+    return inLanguage( QUrl( QStringLiteral( "qrc:/help/index.html" ) ) );
+}
+
+
+QUrl WinHelp::inLanguage( const QUrl& url )
+{
+    static const QString english = QStringLiteral( "/help/" );
+    static const QString french = QStringLiteral( "/help/fr/" );
+    QString path = url.path();
+    if( path.startsWith( french ) ) {
+        path.remove( 0, french.length() );
     }
-    return QUrl( QStringLiteral( "qrc:/help/index.html" ) );
+    else if( path.startsWith( english ) ) {
+        path.remove( 0, english.length() );
+    }
+    else {
+        return url; // Not a page of the help
+    }
+    QUrl translated( url );
+    translated.setPath( ( CPlatform::language() == QLatin1String( "fr" ) ? french : english ) + path );
+    return translated;
 }
 
 
@@ -60,7 +78,6 @@ bool CHelpPage::acceptNavigationRequest( const QUrl& url, NavigationType type, b
 WinHelp::WinHelp( QWidget* parent )
     : QMainWindow( parent )
 {
-    setWindowTitle( tr( "EZWebGallery manual" ) );
     // Wide enough for the pages and their screen captures, tall enough to read; within the screen
     QSize size( 1040, 1000 );
     if( parent != nullptr && parent->screen() != nullptr ) {
@@ -74,11 +91,12 @@ WinHelp::WinHelp( QWidget* parent )
     setCentralWidget( m_view );
 
     // Back, forward and the contents
-    QToolBar* toolbar = addToolBar( tr( "Navigation" ) );
-    toolbar->setMovable( false );
-    QAction* back = toolbar->addAction( style()->standardIcon( QStyle::SP_ArrowBack ), tr( "Back" ) );
-    QAction* forward = toolbar->addAction( style()->standardIcon( QStyle::SP_ArrowForward ), tr( "Forward" ) );
-    QAction* home = toolbar->addAction( QIcon( QStringLiteral( ":/icons/images/help-contents-5.png" ) ), tr( "Contents" ) );
+    m_toolbar = addToolBar( QString() );
+    m_toolbar->setMovable( false );
+    QAction* back = m_back = m_toolbar->addAction( style()->standardIcon( QStyle::SP_ArrowBack ), QString() );
+    QAction* forward = m_forward = m_toolbar->addAction( style()->standardIcon( QStyle::SP_ArrowForward ), QString() );
+    QAction* home = m_home = m_toolbar->addAction( QIcon( QStringLiteral( ":/icons/images/help-contents-5.png" ) ), QString() );
+    retranslate();
     back->setShortcut( QKeySequence::Back );
     forward->setShortcut( QKeySequence::Forward );
     connect( back, &QAction::triggered, m_view, &QWebEngineView::back );
@@ -105,7 +123,43 @@ WinHelp::WinHelp( QWidget* parent )
 **************************/
 void WinHelp::showHelp( )
 {
+    followLanguage();
     show();
     raise();
     activateWindow();
+}
+
+
+/*************************
+* changeEvent( )
+*----------------------
+* The language of the application changed: the window and its page follow
+**************************/
+void WinHelp::changeEvent( QEvent* event )
+{
+    if( event->type() == QEvent::LanguageChange ) {
+        retranslate();
+        followLanguage();
+    }
+    QMainWindow::changeEvent( event );
+}
+
+
+void WinHelp::retranslate( )
+{
+    setWindowTitle( tr( "EZWebGallery manual" ) );
+    m_toolbar->setWindowTitle( tr( "Navigation" ) );
+    m_back->setText( tr( "Back" ) );
+    m_forward->setText( tr( "Forward" ) );
+    m_home->setText( tr( "Contents" ) );
+}
+
+
+void WinHelp::followLanguage( )
+{
+    const QUrl current = m_view->url();
+    const QUrl translated = inLanguage( current );
+    if( !current.isEmpty() && translated != current ) {
+        m_view->load( translated );
+    }
 }
