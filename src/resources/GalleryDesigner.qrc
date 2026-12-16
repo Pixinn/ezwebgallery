@@ -6,11 +6,6 @@
   <qresource prefix="/icc">
     <file alias="sRGB.icc">icc/sRGB-v2-micro.icc</file>
   </qresource>
-  <qresource prefix="/toolbar">
-    <file>../../web/resources/images/toolbar_icon_black_fullscreen.svg</file>
-    <file>../../web/resources/images/toolbar_icon_black_map.svg</file>
-    <file>../../web/resources/images/toolbar_icon_black_share.svg</file>
-  </qresource>
   <qresource prefix="/icons">
     <file>images/emblem-photos.png</file>
     <file>images/folder-image.png</file>
