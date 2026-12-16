@@ -18,11 +18,11 @@
 
 /* The index screen: its background is set by skin.css */
 
-/* The index scrolls, below the toolbar. Its background is the index's (skin.css): it shows around the mosaic. */
+/* The index scrolls, below the toolbar or right of it. Its background is the index's (skin.css): it shows around the mosaic. */
 #indexScroller {
     position: absolute;
-    top: calc(var(--ezwg-toolbar-height) + env(safe-area-inset-top, 0px));
-    left: 0;
+    top: var(--ezwg-toolbar-top);
+    left: var(--ezwg-toolbar-left);
     right: 0;
     bottom: 0;
     overflow-x: hidden;
@@ -30,7 +30,7 @@
     overscroll-behavior: contain;
     scrollbar-gutter: stable;   /* The width does not change when the scrollbar appears */
     -webkit-overflow-scrolling: touch;
-    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) max(0px, env(safe-area-inset-left, 0px) - var(--ezwg-toolbar-left));
 }
 
 /* The title and the thumbnails, with the skin's mosaic background and border.

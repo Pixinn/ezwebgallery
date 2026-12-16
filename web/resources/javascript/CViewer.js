@@ -167,8 +167,8 @@ class CViewer
     fit( p_id, p_fullScreen = false )
     {
         const largest = this.largestSize( p_id );
-        const margin = p_fullScreen ? { x: 0, top: 0, bottom: 0 } : this.margin();
-        const width = Math.max( 1, this.viewport.clientWidth - 2 * margin.x - this.decoration );
+        const margin = p_fullScreen ? { left: 0, right: 0, top: 0, bottom: 0 } : this.margin();
+        const width = Math.max( 1, this.viewport.clientWidth - margin.left - margin.right - this.decoration );
         const height = Math.max( 1, this.viewport.clientHeight - margin.top - margin.bottom - this.decoration );
         const scale = Math.min( width / largest.width, height / largest.height, 1 );
         return { w: Math.round( largest.width * scale ), h: Math.round( largest.height * scale ) };
@@ -177,19 +177,34 @@ class CViewer
     // Around the photo: it is centered in the rest of the screen.
     // Never in the parts of the screen the device keeps (a phone's status bar, notch, home bar).
     // While the controls are displayed, the photo is not under the toolbar; on a large screen, it is also
-    // away from the sides, and as far from the bottom as from the top. Without the controls, it takes
-    // all the rest of the screen.
+    // away from the edges, and as far from the edge opposite the toolbar as from the toolbar's. Without the
+    // controls, it takes all the rest of the screen.
     margin()
     {
         const safe = this.safeArea();
-        const margin = { x: Math.max( safe.left, safe.right ), top: safe.top, bottom: safe.bottom };
+        const x = Math.max( safe.left, safe.right );
+        const margin = { left: x, right: x, top: safe.top, bottom: safe.bottom };
         if( this.chrome.visible ) {
-            // Its height includes the status bar's
-            const toolbar = $( this.screen ).children( ".toolbar" ).outerHeight() || 0;
-            margin.top = Math.max( margin.top, toolbar );
-            if( this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500 ) {
-                margin.x = Math.max( margin.x, 16 );
-                margin.bottom = Math.max( margin.bottom, toolbar );
+            // At the top, or on the left of wide screens (common.css). Its size includes the status bar's, or the notch's.
+            const toolbar = this.screen.querySelector( ".toolbar" );
+            const box = toolbar ? toolbar.getBoundingClientRect() : { width: 0, height: 0 };
+            const onLeft = box.height > box.width;
+            const large = this.viewport.clientWidth >= 700 && this.viewport.clientHeight >= 500;
+            if( onLeft ) {
+                margin.left = Math.max( margin.left, box.width );
+                if( large ) {
+                    margin.right = Math.max( margin.right, box.width );
+                    margin.top = Math.max( margin.top, 16 );
+                    margin.bottom = Math.max( margin.bottom, 16 );
+                }
+            }
+            else {
+                margin.top = Math.max( margin.top, box.height );
+                if( large ) {
+                    margin.left = Math.max( margin.left, 16 );
+                    margin.right = Math.max( margin.right, 16 );
+                    margin.bottom = Math.max( margin.bottom, box.height );
+                }
             }
         }
         return margin;
@@ -201,8 +216,7 @@ class CViewer
         const wrapper = p_slide.querySelector( ".zoomWrapper" );
         if( wrapper ) {
             const margin = this.margin();
-            wrapper.style.paddingTop = margin.top + "px";
-            wrapper.style.paddingBottom = margin.bottom + "px";
+            wrapper.style.padding = margin.top + "px " + margin.right + "px " + margin.bottom + "px " + margin.left + "px";
         }
     }
 

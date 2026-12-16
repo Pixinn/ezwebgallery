@@ -21,8 +21,11 @@
 :root {
     --ezwg-overlay-bg: rgba(0, 0, 0, 0.55);
     --ezwg-overlay-fg: #ffffff;
-    /* The size of the former galleries' toolbar: 4% of the screen, at least 50px, 7% on phones */
-    --ezwg-toolbar-height: max(50px, 4vw);
+    /* The thickness of the former galleries' toolbar: 4% of the screen, at least 50px, 7% on phones */
+    --ezwg-toolbar-size: max(50px, 4vw);
+    /* The room the toolbar takes at the top of the screen, or on its left on wide screens */
+    --ezwg-toolbar-top: calc(var(--ezwg-toolbar-size) + env(safe-area-inset-top, 0px));
+    --ezwg-toolbar-left: 0px;
     --ezwg-transition: 300ms ease-out;
     --ezwg-index-max-width: 1600px;  /* Of the thumbnails, on large screens */
     --ezwg-focus-color: #4d90fe;
@@ -65,7 +68,7 @@ a:link, a:visited, a:active {
 
 
 /*********** TOOLBAR ****************/
-/* An overlay bar at the top of each screen. skin.css sets its background colour. */
+/* An overlay bar at the top of each screen, on its left on wide screens. skin.css sets its background colour. */
 .toolbar {
     position: absolute;
     top: 0;
@@ -75,7 +78,7 @@ a:link, a:visited, a:active {
     display: flex;
     align-items: center;
     gap: 0.5em;
-    height: calc(var(--ezwg-toolbar-height) + env(safe-area-inset-top, 0px));
+    height: var(--ezwg-toolbar-top);
     margin: 0;
     padding: env(safe-area-inset-top, 0px) calc(0.5em + env(safe-area-inset-right, 0px)) 0 calc(0.5em + env(safe-area-inset-left, 0px));
     list-style: none;
@@ -105,22 +108,55 @@ a:link, a:visited, a:active {
     cursor: not-allowed;
 }
 
+/* Wide screens: on the left, the buttons from top to bottom, as in the former galleries */
+@media (min-aspect-ratio: 6/5) {
+    :root {
+        --ezwg-toolbar-top: 0px;
+        --ezwg-toolbar-left: calc(var(--ezwg-toolbar-size) + env(safe-area-inset-left, 0px));
+    }
+
+    .toolbar {
+        right: auto;
+        bottom: 0;
+        flex-direction: column;
+        width: var(--ezwg-toolbar-left);
+        height: auto;
+        padding: calc(0.5em + env(safe-area-inset-top, 0px)) 0 calc(0.5em + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+    }
+
+    .toolbar li {
+        width: 100%;
+        height: auto;
+    }
+
+    .toolbar li img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* The EZWebGallery link sits at the bottom */
+    .toolbar li:last-child {
+        margin-left: 0;
+        margin-top: auto;
+    }
+}
+
 
 @media (orientation: portrait) {
     :root {
-        --ezwg-toolbar-height: max(50px, 4vh);
+        --ezwg-toolbar-size: max(50px, 4vh);
     }
 }
 
 @media (pointer: coarse) and (max-width: 960px) and (orientation: landscape) {
     :root {
-        --ezwg-toolbar-height: max(50px, 7vw);
+        --ezwg-toolbar-size: max(50px, 7vw);
     }
 }
 
 @media (pointer: coarse) and (max-width: 960px) and (orientation: portrait) {
     :root {
-        --ezwg-toolbar-height: max(50px, 7vh);
+        --ezwg-toolbar-size: max(50px, 7vh);
     }
 }
 

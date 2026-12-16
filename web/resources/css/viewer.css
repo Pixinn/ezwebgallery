@@ -107,7 +107,7 @@
 }
 
 .navPrevious {
-    left: calc(0.5em + env(safe-area-inset-left, 0px));
+    left: calc(0.5em + max(env(safe-area-inset-left, 0px), var(--ezwg-toolbar-left)));
 }
 
 .navNext {
@@ -122,13 +122,14 @@
 
 
 /*********** CAPTION ****************/
-/* At the bottom of the screen. skin.css sets its font and colour; the script, its background. */
+/* At the bottom of the screen, right of the toolbar when it is on the left.
+   skin.css sets its font and colour; the script, its background. */
 div.photoCaption {
     position: absolute;
-    left: 50%;
+    left: calc(50% + var(--ezwg-toolbar-left) / 2);
     bottom: calc(1em + env(safe-area-inset-bottom, 0px));
     z-index: 90;
-    max-width: min(90%, 60em);
+    max-width: min(90% - var(--ezwg-toolbar-left), 60em);
     max-height: 35%;
     overflow-y: auto;
     padding: 0.5em 1em;
@@ -165,6 +166,12 @@ div.photoCaption {
     opacity: 0;
     transform: translateY(-100%);
     pointer-events: none;
+}
+
+@media (min-aspect-ratio: 6/5) {
+    #screenPhoto.chromeHidden .toolbar {
+        transform: translateX(-100%);
+    }
 }
 
 #screenPhoto.chromeHidden .navButton {

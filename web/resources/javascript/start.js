@@ -63,7 +63,7 @@ function showLayout( p_viewer )
             "viewport " + rect( p_viewer.viewport ),
             "toolbar " + rect( p_viewer.screen.querySelector( ".toolbar" ) ),
             "safe t" + safe.top + " r" + safe.right + " b" + safe.bottom + " l" + safe.left,
-            "margin t" + Math.round( margin.top ) + " b" + Math.round( margin.bottom ) + " x" + margin.x + ( p_viewer.chrome.visible ? "" : " (no controls)" ),
+            "margin t" + Math.round( margin.top ) + " r" + Math.round( margin.right ) + " b" + Math.round( margin.bottom ) + " l" + Math.round( margin.left ) +( p_viewer.chrome.visible ? "" : " (no controls)" ),
             "frame " + rect( slide && slide.querySelector( ".cadrePhoto" ) )
         ].join( "\n" );
     };
