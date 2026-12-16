@@ -368,6 +368,16 @@
 </context>
 <context>
     <name>MainWin</name>
+    <message numerus="yes">
+        <source>The folder %1 contains %n photo(s) not in the gallery.
+Do you want to add them?</source>
+        <translation>
+            <numerusform>The folder %1 contains %n photo not in the gallery.
+Do you want to add it?</numerusform>
+            <numerusform>The folder %1 contains %n photos not in the gallery.
+Do you want to add them?</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Generation completed.</source>
         <translation type="obsolete">Generation completed.</translation>

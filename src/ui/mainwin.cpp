@@ -268,6 +268,7 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     connect( this->m_ui->action_SaveSessionAs, SIGNAL(triggered()), this, SLOT(onSaveSessionAs()));
     connect( this->m_ui->action_Quit, SIGNAL(triggered()), this, SLOT(close()) );
     //Paramètres (=Session)
+    m_projectParameters.m_relocateInputDir = [this]( const QString& missingDir ) { return askPhotosDirLocation( missingDir ); };
     connect( &m_projectParameters, SIGNAL(loaded(QString)), this, SLOT(sessionLoaded(QString)));
     connect( &m_projectParameters, SIGNAL(saved(QString)), this, SLOT(sessionSaved(QString)));
     connect( &m_projectParameters, SIGNAL(warning(PtrMessage)), this, SLOT(warning(PtrMessage)));
@@ -759,7 +760,29 @@ void MainWin::sessionLoaded( QString fileLoaded )
     QSettings settings;
     //Setting feeder and updating photo db with new / missing files
     m_photoFeeder.setDirectory( m_projectParameters.m_galleryConfig.inputDir );
-    m_photoDatabase.refresh( m_photoFeeder.getPhotoList() );
+    const QStringList photoList = m_photoFeeder.getPhotoList();
+    const bool f_relocated = !m_projectParameters.relocatedFrom().isEmpty();
+    if( !f_relocated ) {
+        m_photoDatabase.refresh( photoList );
+    }
+    else {
+        //The photo folder was moved: the photos it has but the gallery not are only added if the user agrees.
+        //Otherwise they can be later, with "Update" in the "Photos and Captions" tab.
+        int nbNewPhotos = 0;
+        for( const QString& photo : photoList ) {
+            if( m_photoDatabase.id( QFileInfo( photo ).fileName() ) < 0 ) {
+                nbNewPhotos++;
+            }
+        }
+        if( nbNewPhotos > 0
+            && QMessageBox::question( this, tr("New photos"),
+                                      tr("The folder %1 contains %n photo(s) not in the gallery.\nDo you want to add them?", "", nbNewPhotos)
+                                          .arg( QDir::toNativeSeparators( m_projectParameters.m_galleryConfig.inputDir ) ) )
+               == QMessageBox::Yes )
+        {
+            m_photoDatabase.refresh( photoList );
+        }
+    }
     //Insertion du fichier dans la liste des fichiers récemment utilisés
     m_recentSessions.removeAll(fileLoaded);
     m_recentSessions.prepend(fileLoaded);
@@ -769,12 +792,15 @@ void MainWin::sessionLoaded( QString fileLoaded )
     settings.setValue( SETTINGS_RECENTPROJECTS, m_recentSessions );
     //saving a reference state
     m_referenceProjectParameters = m_projectParameters;
+    if( f_relocated ) { //The project has to be saved with its new photo folder
+        m_referenceProjectParameters.m_galleryConfig.inputDir = m_projectParameters.relocatedFrom();
+    }
     m_photoDatabase.saveState();
 
     m_captionManager.captionsEditedReset();
     //Affichage
     m_ui->action_SaveSession->setDisabled( false );
-    m_projectParameters.toUi( );   
+    m_projectParameters.toUi( );
 
     displayRecentFiles();
     watermarkTypeChanged( m_projectParameters.m_photosConfig.watermark.type );
@@ -800,6 +826,37 @@ void MainWin::sessionSaved( QString fileSaved )
     m_ui->action_SaveSession->setDisabled( false );
     displayRecentFiles();
 }
+//--------------------------------
+//------ Photo folder of a project not found at loading
+//------ Returns its new location chosen by the user, or an empty string
+//--------------------------------
+QString MainWin::askPhotosDirLocation( const QString& missingDir )
+{
+    if( QMessageBox::question( this, tr("Photo folder not found"),
+                               tr("The photo folder of this gallery does not exist anymore:\n%1\n\nDo you want to select its new location?")
+                                   .arg( QDir::toNativeSeparators( missingDir ) ) )
+        != QMessageBox::Yes ) {
+        return QString();
+    }
+    //The file picker opens in the closest folder that still exists
+    QString startDir = QDir::cleanPath( missingDir );
+    while( !startDir.isEmpty() && !QDir( startDir ).exists() ) {
+        const QString parent = QFileInfo( startDir ).absolutePath();
+        startDir = ( parent == startDir ) ? QString() : parent;
+    }
+    if( startDir.isEmpty() ) {
+        startDir = m_lastSelectedDir;
+    }
+    QString dir = QFileDialog::getExistingDirectory( this,
+                                                     tr("Please select the new location of the photo folder."),
+                                                     startDir,
+                                                     QFileDialog::ShowDirsOnly );
+    if( !dir.isEmpty() ) {
+        m_lastSelectedDir = dir;
+    }
+    return dir;
+}
+
 //--------------------------------
 //------ Sélection Répertoire Source
 //--------------------------------

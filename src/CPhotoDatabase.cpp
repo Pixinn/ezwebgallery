@@ -121,12 +121,14 @@ QStringList CPhotoDatabase::build( const QStringList& photoList )
 
 
 /*******************************************************************
-* build( const QDomElement & )
+* build( const QDomElement &, const QString & )
 * ---------
 * Build from an xml dom element. All previous data are erased.
+* relocatedDir: if not empty, the photo folder's new location, where the
+* photos are looked for by their file names.
 * Returns the list of invalid files
 ********************************************************************/
-QStringList CPhotoDatabase::build( const QDomElement & xmlElem )
+QStringList CPhotoDatabase::build( const QDomElement & xmlElem, const QString & relocatedDir )
 {
     QStringList invalidFiles;
     clear();
@@ -136,6 +138,9 @@ QStringList CPhotoDatabase::build( const QDomElement & xmlElem )
         QDomNode node = photosNode.item( iteratorDomList );
         CPhotoProperties properties( node ); //this constructor sets the caption!
         QFileInfo fileInfo( node.firstChildElement( XMLTAG_FILEPATH ).text() );
+        if( !relocatedDir.isEmpty() ) {
+            fileInfo.setFile( QDir( relocatedDir ), fileInfo.fileName() );
+        }
         //properties.setLastModificationTime( QDateTime::fromString( node.firstChildElement( XMLTAG_LASTMODIFICATIONTIME ).text() ));
         properties.setFileInfo( fileInfo );
         properties.setId( iteratorDomList );

@@ -326,6 +326,16 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     QDomElement buttonFullscreenElem = galleryConfElem.firstChildElement( "buttonFullscreen" );
     m_galleryConfig.f_buttonFullscreen = buttonFullscreenElem.isNull() ? true : (bool)buttonFullscreenElem.text().toInt();
     QString inputFolder =  galleryConfElem.firstChildElement( "inputFolder" ).text();
+    //The photo folder was moved or renamed: its new location is asked for, and the photos are looked for there
+    m_relocatedFrom.clear();
+    if( !QDir( inputFolder ).exists() && m_relocateInputDir ) {
+        const QString newFolder = m_relocateInputDir( inputFolder );
+        if( !newFolder.isEmpty() && QDir( newFolder ).exists() ) {
+            m_relocatedFrom = inputFolder;
+            inputFolder = QDir( newFolder ).absolutePath();
+            CLogger::getInstance().log( PtrMessage( new CMessage( tr("Photo folder moved: "), m_relocatedFrom + " -> " + inputFolder ) ) );
+        }
+    }
     if( m_feeder.setDirectory( inputFolder ) ) {
         m_galleryConfig.inputDir = inputFolder;
     }
@@ -341,6 +351,9 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     m_galleryConfig.skinPath = galleryConfElem.firstChildElement( "Skin" ).firstChildElement( "Path" ).text();
     m_p_skin->setName( galleryConfElem.firstChildElement( "Skin" ).attribute("name") );
     m_galleryConfig.thumbPhoto = galleryConfElem.firstChildElement( "thumbnail" ).text();
+    if( !m_relocatedFrom.isEmpty() && !m_galleryConfig.thumbPhoto.isEmpty() ) {
+        m_galleryConfig.thumbPhoto = QDir( inputFolder ).absoluteFilePath( QFileInfo( m_galleryConfig.thumbPhoto ).fileName() );
+    }
     m_galleryConfig.analytics.enabled = galleryConfElem.firstChildElement("analytics").firstChildElement("enabled").text() == "True" ? true : false;
     m_galleryConfig.analytics.id = m_galleryConfig.analytics.enabled ? galleryConfElem.firstChildElement("analytics").firstChildElement("id").text() : "";
 
@@ -394,7 +407,7 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     //current file format
     else
     {
-        QStringList missingFiles = CPhotoDatabase::getInstance().build( photoListElem );
+        QStringList missingFiles = CPhotoDatabase::getInstance().build( photoListElem, m_relocatedFrom.isEmpty() ? QString() : inputFolder );
         if( !missingFiles.isEmpty() )
         {   //Some files were not found
             QString details;

@@ -158,12 +158,17 @@
         <translation type="obsolete"> n&apos;existe pas</translation>
     </message>
     <message>
-        <location filename="../../CProjectParameters.cpp" line="335"/>
+        <location filename="../../CProjectParameters.cpp" line="336"/>
+        <source>Photo folder moved: </source>
+        <translation>Dossier des photos déplacé : </translation>
+    </message>
+    <message>
+        <location filename="../../CProjectParameters.cpp" line="345"/>
         <source>Folder doesnt exist: </source>
         <translation>Répertoire inexistant : </translation>
     </message>
     <message>
-        <location filename="../../CProjectParameters.cpp" line="390"/>
+        <location filename="../../CProjectParameters.cpp" line="403"/>
         <source>Importing deprecated project: </source>
         <translation>Import d&apos;un ancien projet : </translation>
     </message>
@@ -390,7 +395,7 @@
         <translation type="obsolete">Votre thème a été modifié.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="502"/>
+        <location filename="../../ui/mainwin.cpp" line="503"/>
         <source>Open a project</source>
         <translation>Ouvrir un projet</translation>
     </message>
@@ -415,7 +420,7 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete">Veuillez indiquer l&apos;emplacement des photos du projet.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="639"/>
+        <location filename="../../ui/mainwin.cpp" line="640"/>
         <source>Save a project</source>
         <translation>Enregistrer un projet</translation>
     </message>
@@ -448,8 +453,8 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete"> Certaines photos sont introuvables dans ce répertoire.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="619"/>
-        <location filename="../../ui/mainwin.cpp" line="657"/>
+        <location filename="../../ui/mainwin.cpp" line="620"/>
+        <location filename="../../ui/mainwin.cpp" line="658"/>
         <source>The session could not be saved.</source>
         <translation>La session n&apos;a pas pu être sauvée.</translation>
     </message>
@@ -458,28 +463,28 @@ Some photos cannot be found in this folder.</source>
         <translation type="obsolete">&lt;b&gt;EZWebGallery&lt;/b&gt;, copyright 2010 &lt;a href=&quot;http://www.pixinn.net/&quot;&gt;Christophe Meneboeuf&lt;/a&gt;.&lt;br&gt;&lt;br&gt;Ce logiciel est un &lt;b&gt;FREEWARE&lt;/b&gt;. Vous pouvez le copier et l&apos;utiliser sans condition, mais vous n&apos;êtes pas autorisé à le modifier. Il est fourni en l&apos;état et nous déclinons toute responsabilité en cas de dommage causé à votre ordinateur ou à vos logiciels.&lt;br&gt;Veuillez lire le fichier &quot;ReadMe.txt&quot; pour de plus amples détails.&lt;br&gt;&lt;br&gt;Téléchargez la dernière version &lt;a href=&quot;http://ezwebgallery.pixinn.net/&quot;&gt;ici&lt;/a&gt;.&lt;br&gt;Suivez les nouveautés sur &lt;a href=&quot;http://www.twitter.com/pixinn/&quot;&gt;Twitter&lt;/a&gt;.&lt;br&gt;Vous pouvez nous joindre à cette adresse: ezwebgallery@pixinn.net</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="809"/>
+        <location filename="../../ui/mainwin.cpp" line="866"/>
         <source>Please select an input directory containing your pictures.</source>
         <translation>Choisissez le répertoire d&apos;entrée contenant vos photos.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="853"/>
+        <location filename="../../ui/mainwin.cpp" line="910"/>
         <source>Please select the output directory.</source>
         <translation>Choisissez le répertoire de sortie où sera générée la galerie.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="890"/>
+        <location filename="../../ui/mainwin.cpp" line="947"/>
         <source>Some configuration fields were not properly set.</source>
         <translation>Certains champs de configuration n&apos;ont pas été remplis correctement.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="914"/>
+        <location filename="../../ui/mainwin.cpp" line="971"/>
         <source>Your skin is not valid.                                                                                </source>
         <comment>Please leave 60 blank space !</comment>
         <translation>Votre thème n&apos;est pas valide.                                                                                </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="922"/>
+        <location filename="../../ui/mainwin.cpp" line="979"/>
         <source>Building photo list.</source>
         <translation>Construction de la liste de photos.</translation>
     </message>
@@ -565,12 +570,12 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Chargement du thème par défault.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="579"/>
+        <location filename="../../ui/mainwin.cpp" line="580"/>
         <source>Skin loaded: </source>
         <translation>Thème chargé : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="729"/>
+        <location filename="../../ui/mainwin.cpp" line="730"/>
         <source>About EZWebGallery - build date: </source>
         <translation>À propos d&apos;EZWebGallery - date de compilation : </translation>
     </message>
@@ -579,81 +584,118 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="vanished">À propos d&apos;EasyExif</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="948"/>
+        <location filename="../../ui/mainwin.cpp" line="778"/>
+        <source>New photos</source>
+        <translation>Nouvelles photos</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../ui/mainwin.cpp" line="779"/>
+        <source>The folder %1 contains %n photo(s) not in the gallery.
+Do you want to add them?</source>
+        <translation>
+            <numerusform>Le dossier %1 contient %n photo absente de la galerie.
+Voulez-vous l&apos;ajouter ?</numerusform>
+            <numerusform>Le dossier %1 contient %n photos absentes de la galerie.
+Voulez-vous les ajouter ?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.cpp" line="835"/>
+        <source>Photo folder not found</source>
+        <translation>Dossier des photos introuvable</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.cpp" line="836"/>
+        <source>The photo folder of this gallery does not exist anymore:
+%1
+
+Do you want to select its new location?</source>
+        <translation>Le dossier des photos de cette galerie n&apos;existe plus :
+%1
+
+Voulez-vous sélectionner son nouvel emplacement ?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.cpp" line="851"/>
+        <source>Please select the new location of the photo folder.</source>
+        <translation>Veuillez sélectionner le nouvel emplacement du dossier des photos.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/mainwin.cpp" line="1005"/>
         <source>No photo to process!</source>
         <translation>Pas de photo à traiter !</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="972"/>
+        <location filename="../../ui/mainwin.cpp" line="1029"/>
         <source>Displaying thumbnail: </source>
         <translation>Affichage de la vignette : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1019"/>
+        <location filename="../../ui/mainwin.cpp" line="1076"/>
         <source>Clearing thumbnails</source>
         <translation>Effacement des vignettes</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1120"/>
+        <location filename="../../ui/mainwin.cpp" line="1177"/>
         <source>Skin Path: </source>
         <translation>Fichier thème : </translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1137"/>
+        <location filename="../../ui/mainwin.cpp" line="1194"/>
         <source>The input directory does not exist.</source>
         <comment>Check before gallery generation</comment>
         <translation>Le répertoire d&apos;entrée n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1141"/>
+        <location filename="../../ui/mainwin.cpp" line="1198"/>
         <source>You have to define a title for your gallery.</source>
         <comment>Check before gallery generation</comment>
         <translation>Vous devez donner un titre à votre galerie.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1145"/>
+        <location filename="../../ui/mainwin.cpp" line="1202"/>
         <source>The output directory does not exist.</source>
         <comment>Check before gallery generation</comment>
         <translation>Le répertoire de destination n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1206"/>
+        <location filename="../../ui/mainwin.cpp" line="1263"/>
         <source>Do you want to save your changes?</source>
         <translation>Voulez-vous enregistrer les changements ?</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1212"/>
+        <location filename="../../ui/mainwin.cpp" line="1269"/>
         <source>Your project has been modified.</source>
         <translation>Votre projet a été modifié.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1226"/>
+        <location filename="../../ui/mainwin.cpp" line="1283"/>
         <source>Your project and your skin have been modified.</source>
         <translation>Votre projet et votre thème ont été modifiés.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1252"/>
+        <location filename="../../ui/mainwin.cpp" line="1309"/>
         <source>You are opening a project made with a version of EZWebGallery more recent than this one. Some parameters may get lost.</source>
         <translation>Vous essayez d&apos;ouvrir un projet réalisé avec une version d&apos;EZWebGallery plus récente. Certains paramètres pourraient être perdus.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1337"/>
+        <location filename="../../ui/mainwin.cpp" line="1394"/>
         <source>this directory does not exist.</source>
         <translation>ce répertoire n&apos;existe pas.</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1982"/>
-        <location filename="../../ui/mainwin.cpp" line="1156"/>
+        <location filename="../../ui/mainwin.cpp" line="1213"/>
         <source>&amp;Generate</source>
         <translation>&amp;Produire</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1162"/>
+        <location filename="../../ui/mainwin.cpp" line="1219"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Annuler</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="841"/>
+        <location filename="../../ui/mainwin.cpp" line="898"/>
         <source>Invalid directory.</source>
         <translation>Répertoire non-valide.</translation>
     </message>
@@ -677,15 +719,15 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Le répertoire de sortie n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="1338"/>
+        <location filename="../../ui/mainwin.cpp" line="1395"/>
         <source>Do you want to create it ?</source>
         <translation>Voulez-vous le créer ?</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.cpp" line="169"/>
-        <location filename="../../ui/mainwin.cpp" line="586"/>
-        <location filename="../../ui/mainwin.cpp" line="913"/>
-        <location filename="../../ui/mainwin.cpp" line="1351"/>
+        <location filename="../../ui/mainwin.cpp" line="587"/>
+        <location filename="../../ui/mainwin.cpp" line="970"/>
+        <location filename="../../ui/mainwin.cpp" line="1408"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -698,12 +740,12 @@ Some photos cannot be found. They will be removed from the project.
         <translation type="obsolete">Le répertoire d&apos;entrée ne contient pas de photo !</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="956"/>
+        <location filename="../../ui/mainwin.cpp" line="1013"/>
         <source>Canceling...</source>
         <translation>Annulation en cours...</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.cpp" line="984"/>
+        <location filename="../../ui/mainwin.cpp" line="1041"/>
         <source>No preview available.</source>
         <translation>Pas de vignette disponible.</translation>
     </message>
@@ -1193,7 +1235,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2260"/>
-        <location filename="../../ui/mainwin.cpp" line="750"/>
+        <location filename="../../ui/mainwin.cpp" line="751"/>
         <source>About easyexif</source>
         <translation>À propos d&apos;easyexif</translation>
     </message>
@@ -1747,7 +1789,7 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="2192"/>
-        <location filename="../../ui/mainwin.cpp" line="740"/>
+        <location filename="../../ui/mainwin.cpp" line="741"/>
         <source>About ImageMagick</source>
         <translation>À propos d&apos;ImageMagick</translation>
     </message>

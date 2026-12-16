@@ -23,6 +23,7 @@
 
 #include <QDomDocument>
 #include <QColor>
+#include <functional>
 
 #include "IParameters.h"
 #include "GlobalDefinitions.h"
@@ -180,6 +181,12 @@ public:
     bool save( const QString & );                                //Sauvegarde d'un fichier de paramtres
     unsigned int version( void ) {return m_version;}             //Retoune le status du projet
     inline bool initialized( void ) { return f_initialized; }
+    //The project's photo folder, when it was not found at loading and another was chosen. Empty otherwise.
+    inline const QString& relocatedFrom( void ) const { return m_relocatedFrom; }
+
+    //Asks for the new location of the photo folder, when the project's one does not exist anymore:
+    //returns the folder chosen, or an empty string. Not set, from the command line: the folder is left out.
+    std::function<QString( const QString& )> m_relocateInputDir;
 private:
     static const unsigned int s_versionFilePath = 20111217;
     QDomDocument convertFromOldVersion( const QDomDocument &document, const int version );    //Convertion du projet d'une version prcdante en la version actuelle
@@ -202,6 +209,7 @@ private:
     unsigned int m_version;
     bool f_initialized;
     CPhotoFeederDirectory& m_feeder;
+    QString m_relocatedFrom;
 };
 
 #endif // CPROJECTPARAMETERS_H

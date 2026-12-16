@@ -175,7 +175,7 @@
         void thumbnailLoaded( int ); //A thumbnail has been loaded and added to the db
 
     public slots:
-        QStringList build( const QDomElement & ); //from Xml. Returns the list of invalid files
+        QStringList build( const QDomElement &, const QString& relocatedDir = QString() ); //from Xml, the photos looked for in relocatedDir if given. Returns the list of invalid files
         QStringList build( const QStringList & ); //from a list of absolute file paths. Returns the list of invalid files
         QStringList importDeprecated( const QDomElement &, const QString & ); //from a deprecated Xml. Returns the list of invalid files
         QDomElement xml( QDomDocument& document ) const; //Constructs an Xml representation of the in the provided document

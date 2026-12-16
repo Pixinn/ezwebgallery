@@ -87,6 +87,7 @@ private:
     int displayUnsavedMsgBox( bool, bool ); //Affiche une message box indiquant que le projet et/ou la skin n'ont pas été savegardés. Retourne le bouton choisi
     int displayMoreRecentMsgBox( void ); //Affiche une alerte si on essaie d'ouvrir un projet gnr avec une version d'EZWG plus rcente
     void swapButtons( void ); //swap certains boutons pour cause de génération de galerie
+    QString askPhotosDirLocation( const QString& missingDir ); //New location of a project's photo folder not found
     bool checkForGeneration( QString & );//Vérifie les paramètres fournis pour la génération
     QStringList checkPhotosInDir( const QDir & ); //Vérifie la présence des photos de la base dans le répertoire fourni
     bool checkCreateDir( QString & ); //Vérifie l'existance d'un répertoire et propose sa création via msgBox le cas échant
