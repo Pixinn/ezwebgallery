@@ -762,12 +762,10 @@ void MainWin::sessionLoaded( QString fileLoaded )
     m_photoFeeder.setDirectory( m_projectParameters.m_galleryConfig.inputDir );
     const QStringList photoList = m_photoFeeder.getPhotoList();
     const bool f_relocated = !m_projectParameters.relocatedFrom().isEmpty();
-    if( !f_relocated ) {
-        m_photoDatabase.refresh( photoList );
-    }
-    else {
-        //The photo folder was moved: the photos it has but the gallery not are only added if the user agrees.
-        //Otherwise they can be later, with "Update" in the "Photos and Captions" tab.
+    //The photos of the folder not in the gallery are only added if the user agrees.
+    //Otherwise they can be later, with "Update" in the "Photos and Captions" tab.
+    //The photos missing from the folder were already left out when the project was read.
+    if( !m_projectParameters.m_galleryConfig.inputDir.isEmpty() ) {
         int nbNewPhotos = 0;
         for( const QString& photo : photoList ) {
             if( m_photoDatabase.id( QFileInfo( photo ).fileName() ) < 0 ) {
