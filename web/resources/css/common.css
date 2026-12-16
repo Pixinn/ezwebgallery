@@ -1,6 +1,6 @@
 /*
  *  EZWebGallery:
- *  Copyright (C) 2011 The EZWebGallery Dev Team <dev@ezwebgallery.org>
+ *  Copyright (C) 2011 The EZWebGallery Dev Team <https://github.com/Pixinn/ezwebgallery>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by

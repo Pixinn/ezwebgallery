@@ -1,10 +1,10 @@
 source: ezwebgallery
 Section: utils
 Priority: optional
-Maintainer: Christophe Meneboeuf (XtoF) <xtof@ezwebgallery.org>
+Maintainer: Christophe Meneboeuf (XtoF) <christophe@xtof.info>
 Build-Depends: build-essential, pkg-config, qt5-default, libqt5webkit5-dev, libmagick++-dev, cdbs, debhelper (>= 8)
 Standards-Version: 3.9.3
-Homepage: http://www.ezwebgallery.org
+Homepage: https://github.com/Pixinn/ezwebgallery
 
 Package: ezwebgallery
 Architecture: any

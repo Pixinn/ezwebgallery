@@ -57,7 +57,7 @@ QString CToolbarStyleDark::getHtml( void ) const
 
     html += "<li><img src=\"resources/images/toolbar_icon_white_browse.svg\" class=\"button_browse\"></li>\n";
     html += "<li><img src=\"resources/images/toolbar_icon_white_fullscreen.svg\" class=\"button_screen display_optional\" ></li>\n";
-    html += "<li><a href=\"http://www.ezwebgallery.org/\"><img src=\"resources/images/toolbar_icon_browse_ezwebgallery.svg\" class=\"button_ezwebgallery\"></a></li>";
+    html += "<li><a href=\"https://github.com/Pixinn/ezwebgallery\"><img src=\"resources/images/toolbar_icon_browse_ezwebgallery.svg\" class=\"button_ezwebgallery\"></a></li>";
 
     return html;
 }
@@ -77,7 +77,7 @@ QString CToolbarStyleLight::getHtml( void ) const
 
     html += "<li><img src=\"resources/images/toolbar_icon_black_browse.svg\" class=\"button_browse\"></li>";
     html += "<li><img src=\"resources/images/toolbar_icon_black_fullscreen.svg\" class=\"button_screen display_optional\" ></li>\n";
-    html += "<li><a href=\"http://www.ezwebgallery.org/\"><img src=\"resources/images/toolbar_icon_browse_ezwebgallery.svg\" class=\"button_ezwebgallery\"></a></li>";
+    html += "<li><a href=\"https://github.com/Pixinn/ezwebgallery\"><img src=\"resources/images/toolbar_icon_browse_ezwebgallery.svg\" class=\"button_ezwebgallery\"></a></li>";
 
     return html;
 }

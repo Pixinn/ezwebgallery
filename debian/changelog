@@ -2,4 +2,4 @@ ezwebgallery (0.58-2ubuntu1) saucy; urgency=low
 
     * Corrections to build using pkg-config
 
- -- Christophe Meneboeuf (XtoF) <xtof@ezwebgallery.org>  Fri, 17 May 2015 19:55:11 +0100
+ -- Christophe Meneboeuf (XtoF) <christophe@xtof.info>  Fri, 17 May 2015 19:55:11 +0100

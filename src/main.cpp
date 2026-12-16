@@ -61,7 +61,7 @@ int main(int argc, char *argv[])
 
     //Instantiate QApplication
     QCoreApplication::setOrganizationName("EZWebGallery"); //Utile pour le stockage des QSettings
-    QCoreApplication::setOrganizationDomain("ezwebgallery.org");
+    QCoreApplication::setOrganizationDomain("xtof.info");
     QCoreApplication::setApplicationName("EZWebGallery");
     auto appli = std::make_unique<QApplication>(argc, argv); //A INSTANCIER LE PLUS TOT POSSIBLE !
 
