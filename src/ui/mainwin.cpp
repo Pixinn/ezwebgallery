@@ -976,9 +976,17 @@ void MainWin::generateGallery( )
             //Vérification de la liste des photos d'entrée et reconstruction des légendes si besoin
             onProgressBar( 0, "green", PtrMessage(new CMessage(tr("Building photo list."))) );
             QStringList photosModified = m_photoDatabase.photosModified(); //to be executed before refresh() or you'll miss when some photo are removed
-            QStringList newPhotos = m_photoDatabase.refresh( m_photoFeeder.getPhotoList() );
+            //The photos missing from the folder are removed, but its photos not in the gallery are not added:
+            //they are only with "Update" in the "Photos and Captions" tab, or when proposed at the project's opening.
+            QStringList photosKept;
+            for( const QString& photo : m_photoFeeder.getPhotoList() ) {
+                if( m_photoDatabase.id( QFileInfo( photo ).fileName() ) >= 0 ) {
+                    photosKept << photo;
+                }
+            }
+            m_photoDatabase.refresh( photosKept );
             m_captionManager.reset();
-            m_projectParameters.m_photosConfig.f_regeneration |= ( !photosModified.isEmpty() || !newPhotos.isEmpty() );
+            m_projectParameters.m_photosConfig.f_regeneration |= !photosModified.isEmpty();
             
             //GENERATION !
             if( m_photoDatabase.size() != 0 )
