@@ -54,7 +54,13 @@ function showLayout( p_viewer )
         const visual = window.visualViewport;
         const slide = p_viewer.carousel.currentSlide;
         const script = document.querySelector( "script[src*='ezwg-min.js']" );
+        // The photo displayed, the one of the url, and the photos of the carousel's slides
+        const current = p_viewer.isOpen ? p_viewer.current : null;
+        const photo = current ? current + " " + p_viewer.photos[ current - 1 ].filename : "-";
         panel.textContent = [
+            "photo " + photo,
+            "url " + ( window.location.hash || "-" ) + " history " + history.length,
+            "slides " + p_viewer.carousel.ids.map( ( id ) => id === null ? "-" : id ).join( " " ),
             "script " + ( script ? script.getAttribute( "src" ).split( "?" )[ 1 ] || "no version" : "-" ),
             "window " + window.innerWidth + "x" + window.innerHeight + " dpr " + window.devicePixelRatio,
             "visual " + ( visual ? Math.round( visual.width ) + "x" + Math.round( visual.height ) + " +" + Math.round( visual.offsetTop ) : "-" ),
@@ -69,6 +75,9 @@ function showLayout( p_viewer )
     };
     update();
     setInterval( update, 500 );
+    // At once when the photo or the url changes
+    p_viewer.carousel.changedEvent.subscribe( () => setTimeout( update, 0 ) );
+    window.addEventListener( "popstate", () => setTimeout( update, 0 ) );
 }
 
 $( function()
