@@ -74,6 +74,11 @@
     border-width: 0;
     max-width: none;
     background-color: rgba(128, 128, 128, 0.2);   /* Until the thumbnail is loaded */
+    /* The thumbnail, set by the script, shows until the photo is decoded */
+    background-size: 100% 100%;
+    background-origin: content-box;
+    background-clip: content-box;
+    background-repeat: no-repeat;
     -webkit-user-drag: none;
 }
 

@@ -156,9 +156,9 @@ class CViewer
         image.className = "mainPhoto";
         image.alt = "";
         image.draggable = false;
-        // Painted with its frame when entering the screen. Asynchronous, Safari only decodes it then, at its size on
-        // the screen: the frame would arrive empty and the photo appear in it. The prefetcher has decoded the file already.
-        image.decoding = "sync";
+        // Decoded in the background: decoding a large photo when it enters the screen would stop the slide.
+        // Safari frees the decoded large photos it does not display: its thumbnail, the background, shows meanwhile.
+        image.decoding = "async";
         frame.appendChild( image );
         wrapper.appendChild( frame );
         return { wrapper: wrapper, frame: frame, image: image };
@@ -270,14 +270,17 @@ class CViewer
         image.style.width = size.w + "px";
         image.style.height = size.h + "px";
         this.place( p_slide );
-        // The photo if it is in the cache, its thumbnail otherwise
+        // The photo if it is in the cache, its thumbnail otherwise.
+        // The thumbnail is also the background: it shows while the photo is being decoded.
+        const thumbnail = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+        image.style.backgroundImage = "url(\"" + thumbnail.replace( /["\\]/g, "\\$&" ) + "\")";
         const cached = this.cache.get( p_id );
         if( cached ) {
             image.src = cached.url;
             p_slide.dataset.width = cached.width;
         }
         else {
-            image.src = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+            image.src = thumbnail;
             p_slide.dataset.width = 0;
         }
         // The photo on the screen first, its neighbours after it
