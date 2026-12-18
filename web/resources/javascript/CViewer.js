@@ -156,7 +156,9 @@ class CViewer
         image.className = "mainPhoto";
         image.alt = "";
         image.draggable = false;
-        image.decoding = "async";
+        // Painted with its frame when entering the screen. Asynchronous, Safari only decodes it then, at its size on
+        // the screen: the frame would arrive empty and the photo appear in it. The prefetcher has decoded the file already.
+        image.decoding = "sync";
         frame.appendChild( image );
         wrapper.appendChild( frame );
         return { wrapper: wrapper, frame: frame, image: image };
