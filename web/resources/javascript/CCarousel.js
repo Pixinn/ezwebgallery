@@ -18,13 +18,16 @@
 
 // Three slides side by side: the previous photo, the current one and the next one.
 // The track holding them follows the finger, then slides to the next or previous photo, or springs back.
+// The photos away from the middle of the screen are smaller: they grow when entering it.
 // After a change, the slides rotate: only the one entering at the edge gets new content.
 //
 // p_renderer.fill( slide, id ) puts a photo in a slide; id is null for an empty slide (before the first photo...)
 class CCarousel
 {
     static get GAP()      { return 32; }   // Pixels between two slides
-    static get DURATION() { return 300; }  // Of a full slide, in ms
+    static get DURATION() { return 420; }  // Of a full slide, in ms
+    static get EASING()   { return "cubic-bezier(0.2, 0.7, 0.3, 1)"; }
+    static get SIDE_SCALE() { return 0.8; } // Of a slide one screen away from the middle
 
     constructor( p_viewport, p_nbPhotos, p_renderer )
     {
@@ -82,17 +85,35 @@ class CCarousel
     // Places the slides, after a resize for instance
     layout()
     {
-        const step = this.step();
-        this.slides.forEach( ( slide, k ) => {
-            slide.style.transform = "translate3d(" + ( ( k - 1 ) * step ) + "px,0,0)";
-        } );
+        this.placeSlides( 0 );
     }
 
     setOffset( p_x, p_duration )
     {
         this.offset = p_x;
-        this.track.style.transition = p_duration > 0 ? "transform " + p_duration + "ms cubic-bezier(0.2, 0.7, 0.3, 1)" : "none";
+        this.track.style.transition = CCarousel.transition( p_duration );
         this.track.style.transform = "translate3d(" + p_x + "px,0,0)";
+        this.placeSlides( p_duration );
+    }
+
+    static transition( p_duration )
+    {
+        return p_duration > 0 ? "transform " + p_duration + "ms " + CCarousel.EASING : "none";
+    }
+
+    // Side by side on the track. A slide is smaller the farther it is from the middle of the screen: the photo
+    // grows when entering the screen and shrinks when leaving it. Animated as the track: the size follows the move.
+    placeSlides( p_duration )
+    {
+        const step = this.step();
+        const transition = CCarousel.transition( p_duration );
+        this.slides.forEach( ( slide, k ) => {
+            const x = ( k - 1 ) * step;
+            const distance = Math.min( 1, Math.abs( x + this.offset ) / step );
+            const scale = 1 - ( 1 - CCarousel.SIDE_SCALE ) * distance;
+            slide.style.transition = transition;
+            slide.style.transform = "translate3d(" + x + "px,0,0) scale(" + scale.toFixed( 4 ) + ")";
+        } );
     }
 
     // The track follows the finger. There is resistance where there is no photo.
@@ -144,7 +165,7 @@ class CCarousel
         // Faster when the finger was fast, slower for a short distance
         let duration = CCarousel.DURATION * Math.min( 1, distance / this.step() + 0.3 );
         if( Math.abs( p_velocity ) > 0.1 ) {
-            duration = Math.min( duration, Math.max( 120, distance / Math.abs( p_velocity ) ) );
+            duration = Math.min( duration, Math.max( 168, distance / Math.abs( p_velocity ) ) );
         }
         if( window.matchMedia( "(prefers-reduced-motion: reduce)" ).matches ) {
             duration = 0;
