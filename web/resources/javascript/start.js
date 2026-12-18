@@ -111,6 +111,7 @@ $( function()
     const url = new CUrl( properties.photos.list.length );
     const viewer = new CViewer( properties, screenPhoto.$handle, url );
     index.thumbnailClickedEvent.subscribe( ( id ) => viewer.open( id ) );
+    viewer.thumbnailSource = ( id ) => index.thumbnailUrl( id );
     toolbar.indexRequestedEvent.subscribe( () => viewer.close() );
     viewer.openedEvent.subscribe( () => deck.show( screenPhoto ) );
     viewer.closedEvent.subscribe( ( id ) => {

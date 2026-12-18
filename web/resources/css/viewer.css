@@ -63,8 +63,25 @@
 
 /* The frame: skin.css sets its background and padding */
 .cadrePhoto {
+    position: relative;     /* Of the veil */
     flex: none;
     line-height: 0;
+}
+
+/* Over the photo, inside its border (placed by the script): blurs the thumbnail displayed until the photo's file
+   is decoded, then fades out. Blurring what is behind keeps the edges sharp. */
+.photoVeil {
+    position: absolute;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: opacity 250ms ease-out;
+}
+
+.photoVeil.veilOff {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 250ms ease-out, visibility 0s linear 250ms;
 }
 
 /* The photo: skin.css sets its border. Its size is computed by the script. */

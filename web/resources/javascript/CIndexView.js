@@ -304,6 +304,14 @@ class CIndexView
     }
 
 
+    // The url of the thumbnail displayed for a photo, or null if its tile is not rendered. p_id is 1-based.
+    thumbnailUrl( p_id )
+    {
+        const tile = this.tiles.get( p_id - 1 );
+        const image = tile && tile.querySelector( "img" );
+        return image ? image.currentSrc || image.src : null;
+    }
+
     //////////////////////////////// NAVIGATION ////////////////////////////////
 
     // Scrolls to a photo's thumbnail, if not entirely visible, and highlights it. p_id is 1-based.

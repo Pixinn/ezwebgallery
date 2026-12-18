@@ -36,6 +36,7 @@ class CViewer
         this.cache = new CImageCache( technical.cacheSize );
         this.loader = new CPrefetcher( this.cache, this.photos.length, technical.prefetchSize, ( id ) => this.fileFor( id ) );
         this.placeholderSet = CViewer.placeholderSet( p_properties.index.thumbnails.sets );
+        this.thumbnailSource = null;    // id -> url of the thumbnail displayed by the index, or null
         this.carousel = new CCarousel( this.viewport, this.photos.length, this );
         this.gesture = new CGesture( this.viewport, this );
         this.zoom = new CZoomPan( this.viewport );
@@ -137,7 +138,8 @@ class CViewer
         this.viewport.appendChild( probe.wrapper );
         const frameStyle = getComputedStyle( probe.frame );
         const imageStyle = getComputedStyle( probe.image );
-        this.decoration = 2 * ( parseFloat( frameStyle.paddingLeft ) || 0 ) + 2 * ( parseFloat( imageStyle.borderLeftWidth ) || 0 );
+        this.inset = ( parseFloat( frameStyle.paddingLeft ) || 0 ) + ( parseFloat( imageStyle.borderLeftWidth ) || 0 );
+        this.decoration = 2 * this.inset;
         // The caption's background: the frame's colour, translucent
         const background = /rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,/]+([\d.]+))?/.exec( frameStyle.backgroundColor );
         if( background && background[ 4 ] !== "0" ) {
@@ -159,9 +161,12 @@ class CViewer
         // Decoded in the background: decoding a large photo when it enters the screen would stop the slide.
         // Safari frees the decoded large photos it does not display: its thumbnail, the background, shows meanwhile.
         image.decoding = "async";
-        frame.appendChild( image );
+        // Blurs the photo, inside its border, until its file is decoded: its thumbnail is displayed meanwhile
+        const veil = document.createElement( "div" );
+        veil.className = "photoVeil";
+        frame.append( image, veil );
         wrapper.appendChild( frame );
-        return { wrapper: wrapper, frame: frame, image: image };
+        return { wrapper: wrapper, frame: frame, image: image, veil: veil };
     }
 
     // The size of a photo on the screen: as large as possible, but not larger than its largest file.
@@ -219,6 +224,7 @@ class CViewer
         if( wrapper ) {
             const margin = this.margin();
             wrapper.style.padding = margin.top + "px " + margin.right + "px " + margin.bottom + "px " + margin.left + "px";
+            wrapper.querySelector( ".photoVeil" ).style.inset = this.inset + "px";
         }
     }
 
@@ -255,13 +261,15 @@ class CViewer
     // CCarousel's renderer: puts a photo in a slide
     fill( p_slide, p_id )
     {
+        const same = p_slide.dataset.id === String( p_id );
         p_slide.dataset.id = p_id === null ? "" : p_id;
         if( p_id === null ) {
             p_slide.replaceChildren();
             return;
         }
+        // Another photo: a new image. Until its file is loaded, an image keeps displaying its former one.
         let image = p_slide.querySelector( "img.mainPhoto" );
-        if( !image ) {
+        if( !image || !same ) {
             const elements = this.createFrame();
             p_slide.replaceChildren( elements.wrapper );
             image = elements.image;
@@ -272,19 +280,42 @@ class CViewer
         this.place( p_slide );
         // The photo if it is in the cache, its thumbnail otherwise.
         // The thumbnail is also the background: it shows while the photo is being decoded.
-        const thumbnail = Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+        const thumbnail = this.thumbnailUrl( p_id );
         image.style.backgroundImage = "url(\"" + thumbnail.replace( /["\\]/g, "\\$&" ) + "\")";
         const cached = this.cache.get( p_id );
         if( cached ) {
-            image.src = cached.url;
+            if( image.getAttribute( "src" ) !== cached.url ) {
+                image.src = cached.url;
+            }
             p_slide.dataset.width = cached.width;
+            this.reveal( p_slide, p_id );
         }
-        else {
+        else if( !same || !image.getAttribute( "src" ) ) {
             image.src = thumbnail;
             p_slide.dataset.width = 0;
         }
         // The photo on the screen first, its neighbours after it
         this.loadPhoto( p_slide, p_id, null, p_id === this.carousel.current );
+    }
+
+    // The thumbnail displayed until the photo is loaded: the index's if it shows it, in the browser's cache then
+    thumbnailUrl( p_id )
+    {
+        return ( this.thumbnailSource && this.thumbnailSource( p_id ) ) ||
+               Defines.THUMBS_PATH + "/" + this.placeholderSet + "/" + this.photos[ p_id - 1 ].filename;
+    }
+
+    // The photo's file is decoded: the veil fades out, the sharp photo appears
+    reveal( p_slide, p_id )
+    {
+        const image = p_slide.querySelector( "img.mainPhoto" );
+        const veil = p_slide.querySelector( ".photoVeil" );
+        const src = image.src;
+        image.decode().catch( () => {} ).then( () => {
+            if( p_slide.dataset.id === String( p_id ) && image.src === src && image.isConnected ) {
+                veil.classList.add( "veilOff" );
+            }
+        } );
     }
 
     // The file of a photo suited to its size on the screen without the controls:
@@ -310,6 +341,7 @@ class CViewer
             if( p_slide.dataset.id === String( p_id ) && entry.width > parseInt( p_slide.dataset.width, 10 ) ) {
                 p_slide.dataset.width = entry.width;
                 p_slide.querySelector( "img.mainPhoto" ).src = entry.url;
+                this.reveal( p_slide, p_id );
             }
         } ).catch( ( error ) => {
             if( error.message !== "cancelled" ) {
