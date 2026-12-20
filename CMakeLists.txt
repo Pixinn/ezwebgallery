@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.26)
 
-project(EZWebGallery VERSION 0.64 LANGUAGES CXX)
+project(EZWebGallery VERSION 0.65 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
