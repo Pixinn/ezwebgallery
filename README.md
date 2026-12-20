@@ -132,8 +132,22 @@ build scripts; a recent Python may be newer than they support. After a successfu
 cache (tens of GB for Qt); set `EZWG_KEEP_BUILD_FOLDERS=1` to keep them.
 
 The build produces `EZWebGallery.app`, with `data` and `skins` staged in `Contents/Resources`
-after each build. Qt and ImageMagick are not copied into the bundle: it uses them from the Conan
-cache, so it only runs on the machine where it was built. A deployable bundle is still to do.
+after each build. Qt is not copied into this bundle: it uses it from the Conan cache, so it only
+runs on the machine where it was built.
+
+### Release and DMG
+
+```bash
+scripts/make_dmg.sh                   # build/macos/dmg/EZWebGallery_<version>_<date>_<arch>.dmg
+```
+
+It builds the Release configuration, copies `EZWebGallery.app`, makes the copy self-contained
+with `macdeployqt` (Qt and QtWebEngine's helper; ImageMagick and the other dependencies are
+static, already in the executable), checks that nothing in it depends on the Conan cache, signs it
+and packages it in a DMG with a link to `/Applications`. Without `EZWG_CODESIGN_IDENTITY` (a
+"Developer ID Application" identity) it is signed ad hoc: another Mac's Gatekeeper then refuses
+the downloaded app. With `EZWG_NOTARY_PROFILE` (a `notarytool` keychain profile) as well, the DMG
+is notarized and stapled. See the script's header.
 
 ## Everyday work
 
