@@ -737,7 +737,7 @@ bool CGalleryGenerator::skinning( )
     //Version of the resources: changes at each generation, so browsers never keep former copies of them
     htmlString.replace( "[VERSION]", QString::number( QDateTime::currentSecsSinceEpoch() ) );
     //Metatag generator
-    htmlString.replace( "[META_GENERATOR]", QString("<meta name=\"generator\" content=\"EZWebGallery r")+CPlatform::revision()+QString("\" />") );
+    htmlString.replace( "[META_GENERATOR]", QString("<meta name=\"generator\" content=\"EZWebGallery r")+CPlatform::revision()+QString(" by Christophe Meneboeuf\" />") );
     //Metatags Content, title &  Description
     htmlString.replace( "[META_TITLE]", QString("<meta name=\"title\" content=\"")+m_feeder.getProjectParams().m_galleryConfig.title+QString("\" />") );
     htmlString.replace( "[META_DESCRIPTION]", QString("<meta name=\"description\" content=\"")+m_feeder.getProjectParams().m_galleryConfig.description+QString("\" />") );
