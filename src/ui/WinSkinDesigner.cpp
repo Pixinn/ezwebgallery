@@ -244,7 +244,8 @@ void WinSkinDesigner::onNewSkin( )
        ret = displayUnsavedMsgBox();
     }
     if( ret != QMessageBox::Cancel ){
-        m_emptySkin.toUi();        
+        m_emptySkin.toUi();
+        m_p_parameters->fromUi(); //the reference is the new empty skin, not the former one
         m_reference = *m_p_parameters;
         m_ui->action_Save->setDisabled( true ); //dsactivation de l'action "Save"
     }
@@ -444,8 +445,11 @@ void WinSkinDesigner::skinLoaded( QString fileLoaded )
     //Affichage des fichiers rcents
     displayRecentFiles();
     //Mise  jour de la skin de "rfrence"
+    //Taken from the UI, as isUnsaved() and the generation do: a skin saved by a former version
+    //does not exactly read back from the UI (other image names, toolbar style...), and would be seen as modified.
+    m_p_parameters->fromUi();
     m_reference = *m_p_parameters;
-    
+
 }
 
 void WinSkinDesigner::skinSaved( QString fileLoaded )
