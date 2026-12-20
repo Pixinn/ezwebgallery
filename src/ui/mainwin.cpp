@@ -36,6 +36,7 @@
 #include <QCursor>
 #include <QIcon>
 #include <QTextEdit>
+#include <QTimer>
 
 #include <CPhoto.h>
 #include <string>
@@ -378,7 +379,10 @@ void MainWin::init( void )
         f_lastSessionOK = !m_recentSessions.isEmpty(); //Sera vide si on lance EZWG pour la première fois
         if( f_lastSessionOK ){ //Une dernière session existe
             QString  fileToLoad = m_recentSessions.first();
-            openSession( fileToLoad );
+            //Opened once the event loop runs: the dialogs of the opening run a nested event loop, which would
+            //otherwise process the LanguageChange event posted by translate() in the middle of the loading.
+            //Its handler calls fromUi(), overwriting the loaded parameters with those of the empty project.
+            QTimer::singleShot( 0, this, [this, fileToLoad]() { openSession( fileToLoad ); } );
         }
     }
 }
