@@ -60,6 +60,14 @@ function .onInit
     ${EndIf}
 functionEnd
 
+; The Visual C++ redistributable may require a restart
+function .onInstSuccess
+    IfRebootFlag 0 noreboot
+        MessageBox MB_YESNO|MB_ICONQUESTION "The Visual C++ runtime was updated: Windows has to be restarted before using EZWebGallery.$\r$\nRestart now?" IDNO noreboot
+        Reboot
+    noreboot:
+functionEnd
+
 
 ; The stuff to install (required
 Section "EZWebGallery"
@@ -67,14 +75,9 @@ Section "EZWebGallery"
   ;Required (read only)
   SectionIn RO
 
-  ;Install VC2017 Redistribuable if not present
-  Call CheckVCRedist
-  ${If} $R0 != 1
-    DetailPrint "Visual C++ 2017 redistributable not found."
-    Call InstallVCRedist       
-  ${Else}
-    DetailPrint "Visual C++ 2017 redistributable already installed."
-  ${EndIf}
+  ;Install or update the Visual C++ runtime: it must be at least as recent as the compiler used
+  ;to build EZWebGallery, an older one being already installed is not enough.
+  Call InstallVCRedist
 
   ;Set output path to the installation directory.
   SetOutPath $INSTDIR
@@ -112,34 +115,27 @@ SectionEnd
 
 
 
-; Check for Visual Studio 2017 C++ redistributable
-Function CheckVCRedist
-
-   ; check for the key in registry
-   ; http://blogs.msdn.com/b/astebner/archive/2010/05/05/10008146.aspx
-   ReadRegDword $R0 HKLM "SOFTWARE\Microsoft\DevDiv\vc\Servicing\14.0\RuntimeMinimum" "Install"
-   ${If} $R0 == 1
-        return        
-   ${Else}
-        StrCpy $R0 "-1"
-   ${EndIf}
-   
-FunctionEnd
-
-; install Visual Studio 2017 C++ redistributable
+; Install the Visual C++ 2015-2022 redistributable (x64), which does nothing if the same or a newer
+; version is already installed. VC_redist.x64.exe must be at least as recent as the MSVC toolset
+; that built EZWebGallery: download the latest one from https://aka.ms/vs/17/release/vc_redist.x64.exe
 Function InstallVcRedist
-    
+
     SetOutPath '$TEMP'
-    SetOverwrite on    
+    SetOverwrite on
     File "VC_redist.x64.exe"
-    ExecWait '"$TEMP\VC_redist.x64.exe" /norestart /nq' $VCREDISTRETURNED
-    DetailPrint "Visual C++ 2017 redistributable installer returned $VCREDISTRETURNED"
+    DetailPrint "Installing the Visual C++ redistributable..."
+    ExecWait '"$TEMP\VC_redist.x64.exe" /install /quiet /norestart' $VCREDISTRETURNED
+    DetailPrint "Visual C++ redistributable installer returned $VCREDISTRETURNED"
     Delete "$TEMP\VC_redist.x64.exe"
-    
-    ${If} $VCREDISTRETURNED != 0
-        Abort 'Abording: "Visual C++ 2017 redistributable" was not installed.'
+
+    ; 0: installed, 1638: a newer version is already installed, 3010: installed, a restart is required
+    ${If} $VCREDISTRETURNED == 3010
+        SetRebootFlag true
+    ${ElseIf} $VCREDISTRETURNED != 0
+    ${AndIf} $VCREDISTRETURNED != 1638
+        Abort 'Aborting: the Visual C++ redistributable was not installed (error $VCREDISTRETURNED).'
     ${EndIf}
-    
+
 FunctionEnd
 
 
