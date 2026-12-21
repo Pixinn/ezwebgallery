@@ -84,21 +84,27 @@ class CZoomPan
         return { x: p_x - rect.left - rect.width / 2, y: p_y - rect.top - rect.height / 2 };
     }
 
-    // How far the photo can move at a scale, on each axis
+    // The translations allowed at a scale, on each axis: until the photo's edges reach the screen's.
+    // The photo may be off the center of the screen, beside the toolbar: the limits are not symmetrical then.
     bounds( p_scale )
     {
         const frame = this.wrapper.firstElementChild;
+        const axis = ( p_start, p_size, p_screen ) => {
+            const start = p_screen / 2 + ( p_start - p_screen / 2 ) * p_scale;     // Of the photo, not translated
+            const end = start + p_size * p_scale;
+            return { min: Math.min( 0, p_screen - end ), max: Math.max( 0, -start ) };
+        };
         return {
-            x: Math.max( 0, ( frame.offsetWidth * p_scale - this.viewport.clientWidth ) / 2 ),
-            y: Math.max( 0, ( frame.offsetHeight * p_scale - this.viewport.clientHeight ) / 2 )
+            x: axis( frame.offsetLeft, frame.offsetWidth, this.viewport.clientWidth ),
+            y: axis( frame.offsetTop, frame.offsetHeight, this.viewport.clientHeight )
         };
     }
 
     clampPosition()
     {
         const bounds = this.bounds( this.scale );
-        this.x = Math.max( -bounds.x, Math.min( bounds.x, this.x ) );
-        this.y = Math.max( -bounds.y, Math.min( bounds.y, this.y ) );
+        this.x = Math.max( bounds.x.min, Math.min( bounds.x.max, this.x ) );
+        this.y = Math.max( bounds.y.min, Math.min( bounds.y.max, this.y ) );
     }
 
     // Zooms to a scale, keeping the point under (p_clientX, p_clientY) where it is
@@ -203,8 +209,8 @@ class CZoomPan
         const bounds = this.bounds( this.scale );
         const x = start.x + p_dx;
         const y = start.y + p_dy;
-        this.x = Math.max( -bounds.x, Math.min( bounds.x, x ) );
-        const overflowY = y - Math.max( -bounds.y, Math.min( bounds.y, y ) );
+        this.x = Math.max( bounds.x.min, Math.min( bounds.x.max, x ) );
+        const overflowY = y - Math.max( bounds.y.min, Math.min( bounds.y.max, y ) );
         this.y = y - overflowY + overflowY * 0.3;    // Resists vertically
         this.apply( 0 );
         return x - this.x;

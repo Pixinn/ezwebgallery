@@ -184,8 +184,9 @@ class CViewer
     // Around the photo: it is centered in the rest of the screen.
     // Never in the parts of the screen the device keeps (a phone's status bar, notch, home bar).
     // While the controls are displayed, the photo is not under the toolbar; on a large screen, it is also
-    // away from the edges, and as far from the edge opposite the toolbar as from the toolbar's. Without the
-    // controls, it takes all the rest of the screen.
+    // away from the edges. It is horizontally centered in the space the toolbar leaves, as its caption is
+    // (viewer.css). Below a toolbar at the top, it stays vertically centered in a large screen.
+    // Without the controls, it takes all the rest of the screen.
     margin()
     {
         const safe = this.safeArea();
@@ -200,7 +201,8 @@ class CViewer
             if( onLeft ) {
                 margin.left = Math.max( margin.left, box.width );
                 if( large ) {
-                    margin.right = Math.max( margin.right, box.width );
+                    margin.left += 16;
+                    margin.right = Math.max( margin.right, 16 );
                     margin.top = Math.max( margin.top, 16 );
                     margin.bottom = Math.max( margin.bottom, 16 );
                 }
