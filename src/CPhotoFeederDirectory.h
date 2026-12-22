@@ -47,6 +47,7 @@
     //accessors
     bool setDirectory( const QString& directoryPath );
     bool setDirectory( const QDir& directory );
+    static QStringList supportedFileTypes( void );   //Name filters
     QStringList getPhotoList( void );
     QDir& getDirectory( void ){ return m_directory; }
     QString getDirectoryPath( void ){ return m_directory.absolutePath(); }

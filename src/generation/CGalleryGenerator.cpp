@@ -390,7 +390,7 @@ int CGalleryGenerator::generatePhotos( )
 
     //Gnration de la vignette reprsentant la galerie
     //Cette gnration est effectue  part de celle des autres vignettes et des photos
-    QImage photo;
+    CPhoto photo;   //Not a QImage: Qt does not read HEIC, and ignores the EXIF orientation
     QImage thumbnail;
     QString galleryThumbnailFile =  m_feeder.getProjectParams().m_galleryConfig.thumbPhoto;
     if( !QFileInfo( m_feeder.getProjectParams().m_galleryConfig.thumbPhoto ).exists() )  {
@@ -398,7 +398,9 @@ int CGalleryGenerator::generatePhotos( )
     }
     outPath.cd( PHOTOSPATH );
     if( photo.load( galleryThumbnailFile )){
-        thumbnail = photo.scaled(QSize{ 640,640 },
+        photo.orientationExif();
+        photo.toSRGB();
+        thumbnail = photo.qimage().scaled(QSize{ 640,640 },
                                   Qt::KeepAspectRatio,
                                   Qt::SmoothTransformation );
         thumbnail.save( outPath.absoluteFilePath( GALLERYTHUMBFILENAME ), 0, 85 );

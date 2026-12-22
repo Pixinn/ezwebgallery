@@ -66,6 +66,16 @@ CPhotoFeederDirectory CPhotoFeederDirectory::s_instance( QDir::homePath() );
 }
 
 //-----------------------
+// supportedFileTypes( void )
+// ----------------
+// Returns the name filters of the photos accepted as input (case insensitive)
+//----------------------
+QStringList CPhotoFeederDirectory::supportedFileTypes( void )
+{
+    return QStringList() << "*.jpeg" << "*.jpg" << "*.tiff" << "*.tif" << "*.heic" << "*.heif";
+}
+
+//-----------------------
 // getPhotoList( void )
 // ----------------
 // Returns the photos contained in the directory
@@ -73,12 +83,10 @@ CPhotoFeederDirectory CPhotoFeederDirectory::s_instance( QDir::homePath() );
 //----------------------
 QStringList CPhotoFeederDirectory::getPhotoList( void )
 {
-    QStringList supportedFileTypes;
     QStringList shortNameList;
     QStringList fullPathList;
         
-    supportedFileTypes << "*.jpeg" << "*.jpg" << "*.tiff" << "*.tif"; //supported file types filter    
-    shortNameList = m_directory.entryList( supportedFileTypes );
+    shortNameList = m_directory.entryList( supportedFileTypes() );
     
     foreach( QString shortName, shortNameList ) {
         fullPathList << m_directory.absoluteFilePath( shortName );

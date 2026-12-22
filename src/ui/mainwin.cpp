@@ -1330,12 +1330,10 @@ int MainWin::displayMoreRecentMsgBox( )
 QStringList MainWin::checkPhotosInDir( const QDir &dir )
 {
     QStringList photosInDir;
-	QStringList photoFileTypes;
     QString photo;
     QStringList missingPhotos;
 
-	photoFileTypes << "*.jpeg" << "*.jpg" << "*.tiff" << "*.tif"; //Formats d'image supportés en entrée
-    photosInDir = CPlatform::getImagesInDir( dir, photoFileTypes );
+    photosInDir = CPlatform::getImagesInDir( dir, CPhotoFeederDirectory::supportedFileTypes() );
 
     for( int i = 0; i < m_photoDatabase.size(); i++ )
     {   
