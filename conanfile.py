@@ -5,7 +5,7 @@
 #   the first time and requires Python 3 with html5lib first in the PATH (see the configure scripts:
 #   a virtual environment). Node.js, gperf, bison and flex come from Conan.
 # - ImageMagick 7 (Q16, HDRI): on Linux and macOS, Conan Center's imagemagick with its default
-#   options. Its dependencies are prebuilt; ImageMagick itself is built once by Conan when its
+#   options (HEIC included), plus WebP. Its dependencies are prebuilt; ImageMagick itself is built once by Conan when its
 #   prebuilt binaries do not match the current dependency versions (--build=missing). Requires
 #   Conan >= 2.18 (Conan Center's current recipes). Its recipe does not support Windows: there, the
 #   local recipe recipes/imagemagick-windows repackages the official prebuilt binaries of the same
@@ -46,6 +46,7 @@ class EZWebGallery(ConanFile):
         "qt/*:with_odbc": False,
         "qt/*:with_sqlite3": False,
         "qt/*:openssl": True,        # Kept: QtNetwork / WebEngine use it for HTTPS
+        "imagemagick/*:with_webp": True, # The generated photos are in WebP (off by default)
     }
 
     def configure(self):
