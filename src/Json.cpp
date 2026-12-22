@@ -41,7 +41,7 @@ QString String::escape( const QString& string )
         case 0x2029: escaped += QStringLiteral("\\u2029"); break;
         default:
             if( c.unicode() < 0x20 ) {
-                escaped += QStringLiteral("\\u%1").arg( c.unicode(), 4, 16, QChar('0') );
+                escaped += QStringLiteral("\\u%1").arg( uint( c.unicode() ), 4, 16, QChar('0') );
             }
             else {
                 escaped += c;
