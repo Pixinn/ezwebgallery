@@ -161,10 +161,26 @@ endif()
 # The gallery's scripts are concatenated and minified with Google's Closure Compiler, as
 # scripts/compress_javascript.bat used to do.
 
-find_package(Java 11 COMPONENTS Runtime)
-if(NOT Java_JAVA_EXECUTABLE)
-    message(FATAL_ERROR "Java 11 or later is required to minify the gallery's javascript (tools/closure)")
+# JAVA_HOME and the PATH first, skipping the versions that are too old. FindJava alone is not
+# enough: on macOS it prefers the JDK registered in /Library/Java, even an old one, to the PATH's.
+function(ezwg_check_java result java)
+    execute_process(COMMAND "${java}" -version OUTPUT_VARIABLE out ERROR_VARIABLE out RESULT_VARIABLE status)
+    # "1.8.0_102" up to Java 8, then "11.0.2", "27"...
+    if(NOT status EQUAL 0 OR NOT out MATCHES "version \"([0-9]+)" OR CMAKE_MATCH_1 LESS 11)
+        set(${result} FALSE PARENT_SCOPE)
+    endif()
+endfunction()
+find_program(EZWG_JAVA_EXECUTABLE java HINTS ENV JAVA_HOME PATH_SUFFIXES bin
+             VALIDATOR ezwg_check_java DOC "Java 11 or later, to run Closure Compiler")
+if(NOT EZWG_JAVA_EXECUTABLE)
+    find_package(Java 11 COMPONENTS Runtime)
+    if(NOT Java_FOUND)
+        message(FATAL_ERROR "Java 11 or later is required to minify the gallery's javascript (tools/closure). "
+                            "Set JAVA_HOME, or -DEZWG_JAVA_EXECUTABLE=<path to java>")
+    endif()
+    set(EZWG_JAVA_EXECUTABLE "${Java_JAVA_EXECUTABLE}")
 endif()
+message(STATUS "Java for Closure Compiler: ${EZWG_JAVA_EXECUTABLE}")
 # The newest release that runs on Java 11: the later ones require Java 21.
 set(EZWG_CLOSURE_JAR "${CMAKE_CURRENT_SOURCE_DIR}/tools/closure/closure-compiler-v20240317.jar")
 
@@ -181,7 +197,7 @@ endforeach()
 add_custom_command(
     OUTPUT ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
     COMMAND ${CMAKE_COMMAND} -E make_directory ${EZWG_MINJS_DIR}
-    COMMAND ${Java_JAVA_EXECUTABLE} -jar ${EZWG_CLOSURE_JAR}
+    COMMAND ${EZWG_JAVA_EXECUTABLE} -jar ${EZWG_CLOSURE_JAR}
             # The gallery targets current browsers: ES2017 in and out, nothing is transpiled
             --language_in=ECMASCRIPT_2017 --language_out=ECMASCRIPT_2017
             ${closure_js_args}
