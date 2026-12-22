@@ -2049,7 +2049,6 @@ Use it if photos were added or removed.</string>
     <addaction name="action_About"/>
     <addaction name="action_AboutQt"/>
     <addaction name="action_AboutImageMagick"/>
-    <addaction name="action_AboutEasyexif"/>
    </widget>
    <addaction name="menuFichiers"/>
    <addaction name="menuConfiguration"/>
@@ -2253,14 +2252,6 @@ Use it if photos were added or removed.</string>
    </property>
    <property name="toolTip">
     <string>Preview the gallery</string>
-   </property>
-  </action>
-  <action name="action_AboutEasyexif">
-   <property name="text">
-    <string>About easyexif</string>
-   </property>
-   <property name="menuRole">
-    <enum>QAction::NoRole</enum>
    </property>
   </action>
  </widget>

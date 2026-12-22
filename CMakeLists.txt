@@ -73,10 +73,6 @@ set(WIDGETS_SRC
     src/widgets/CColorPicker.cpp        src/widgets/CColorPicker.h
     src/widgets/CImagePicker.cpp        src/widgets/CImagePicker.h
 )
-set(THIRDPARTY_SRC
-    src/off-the-shelf/easyexif-1.0/exif.cpp
-    src/off-the-shelf/easyexif-1.0/exif.h
-)
 set(RESOURCES_SRC
     src/resources/GalleryDesigner.qrc
 )
@@ -95,7 +91,6 @@ source_group(generation    FILES ${GENERATION_SRC})
 source_group(global        FILES ${GLOBAL_SRC})
 source_group(ui            FILES ${UI_SRC})
 source_group(widgets       FILES ${WIDGETS_SRC})
-source_group(off-the-shelf FILES ${THIRDPARTY_SRC})
 source_group(resources     FILES ${RESOURCES_SRC})
 
 
@@ -103,7 +98,7 @@ source_group(resources     FILES ${RESOURCES_SRC})
 
 add_executable(EZWebGallery WIN32 MACOSX_BUNDLE
     ${CORE_SRC} ${BEHAVIORS_SRC} ${GENERATION_SRC} ${GLOBAL_SRC} ${UI_SRC} ${WIDGETS_SRC}
-    ${THIRDPARTY_SRC} ${RESOURCES_SRC}
+    ${RESOURCES_SRC}
 )
 if(UNIX AND NOT APPLE)
     set_target_properties(EZWebGallery PROPERTIES OUTPUT_NAME ezwebgallery)

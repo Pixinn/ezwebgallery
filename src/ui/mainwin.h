@@ -111,7 +111,6 @@ public slots:
     void showManual( void );    
     void about( void );
     void aboutImageMagick( void );
-    void aboutEasyExif(void);
     //Configuration
     void choosePhotosDir( void ); // Choix du rpertoire contenant les photos
     void choosePhotosDirManually( void );

@@ -585,10 +585,6 @@ Using default skin instead.</translation>
         <translation>About EZWebGallery - build date: </translation>
     </message>
     <message>
-        <source>About EasyExif</source>
-        <translation type="vanished">About EasyExif</translation>
-    </message>
-    <message>
         <location filename="../../ui/mainwin.cpp" line="977"/>
         <source>No photo to process!</source>
         <translation>No photo to process!</translation>
@@ -1220,12 +1216,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../../ui/mainwin.ui" line="2525"/>
         <source>Preview the gallery</source>
         <translation>Preview the gallery</translation>
-    </message>
-    <message>
-        <location filename="../../ui/mainwin.ui" line="2530"/>
-        <location filename="../../ui/mainwin.cpp" line="779"/>
-        <source>About easyexif</source>
-        <translation>About easyexif</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1665"/>

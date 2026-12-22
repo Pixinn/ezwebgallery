@@ -580,10 +580,6 @@ Some photos cannot be found. They will be removed from the project.
         <translation>À propos d&apos;EZWebGallery - date de compilation : </translation>
     </message>
     <message>
-        <source>About EasyExif</source>
-        <translation type="vanished">À propos d&apos;EasyExif</translation>
-    </message>
-    <message>
         <location filename="../../ui/mainwin.cpp" line="776"/>
         <source>New photos</source>
         <translation>Nouvelles photos</translation>
@@ -1232,12 +1228,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../../ui/mainwin.ui" line="2255"/>
         <source>Preview the gallery</source>
         <translation>Ouvrir un aperçu de la galerie</translation>
-    </message>
-    <message>
-        <location filename="../../ui/mainwin.ui" line="2260"/>
-        <location filename="../../ui/mainwin.cpp" line="751"/>
-        <source>About easyexif</source>
-        <translation>À propos d&apos;easyexif</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="1383"/>
