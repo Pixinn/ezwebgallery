@@ -24,16 +24,14 @@
 #include <QtMath>
 #include <QPen>
 #include <QFile>
+#include <QFileInfo>
 #include <QFontMetrics>
 #include <QBuffer>
 #include <QByteArray>
 
 #include <cstdlib>
 #include <iostream>
-#include <cassert>
 #include <vector>
-
-#include <off-the-shelf/easyexif-1.0/exif.h>
 
 #include "CPhoto.h"
 #include "CTaggedString.h"
@@ -112,49 +110,6 @@ bool CMagick::load( const QString & fileName )
 
 
 /*******************************************************************
-* ReplaceExifOrientation( Blob* jpeg )
-* ---------
-* Helper
-* Replaces the EXIF Orientation in the provided blob jpeg with "1"
-********************************************************************/
-bool ReplaceExifOrientation(Blob* jpeg, const int expectedOrientation)
-{
-  bool success = false;
-  if (expectedOrientation >= 1 && expectedOrientation <= 8)
-  {
-    // hacking easyexif to get the position of the byte encoding the orientation:
-    // ImageMagick only accept to modify it by giving a while EXIF blob via profile()
-    easyexif::EXIFInfo exifInfo;
-    unsigned char* pOrientation;
-    if (exifInfo.parseFrom(
-      static_cast<const unsigned char*>(jpeg->data()),
-      static_cast<unsigned>(jpeg->length()),
-      pOrientation)
-      != 0)
-    {
-      return false;
-    }
-    // find the first non-null byte
-    for (auto i = 0; i < 4; ++i) {
-      if (*pOrientation != 0) {
-        success = true;
-        break;
-      }
-      ++pOrientation;
-    }
-    // check that the byte has the expected value
-    success = (*pOrientation == static_cast<unsigned char>(expectedOrientation));
-    // replace the Orientation byte inside the blob
-    if (success) {
-      *pOrientation = 1;
-    }
-    assert(success);
-  }  
-  return success;
-}
-
-
-/*******************************************************************
 * load( const QString & fileName )
 * ---------
 * Charge une image via le bom de fichier fourni
@@ -169,19 +124,8 @@ bool CMagick::save(  const QString & fileToWrite, const int quality )
     const string filenameUtf8( fileToWrite.toUtf8().constData() );
     try{
         f_success = true;
-        Blob blob;
-        this->write(&blob);
-        // replace Exif orientation so that the browser do not try to rotate the image
-        const string exifAttrib = this->attribute("EXIF:Orientation");
-        int orientation = atoi(exifAttrib.c_str());
-        ReplaceExifOrientation(&blob, orientation);
-        // Re-reading the blob parses its XMP profile again. Recent ImageMagick versions report a
-        // malformed one (as Lightroom writes) with a warning, thrown once the image is read: it must
-        // not skip the write below. The warning was already logged when the photo was loaded.
-        const bool wasQuiet = this->quiet();
-        this->quiet(true);
-        this->read(blob);
-        this->quiet(wasQuiet);
+        // The format of the written file is given by its extension, whatever the one of the photo
+        this->magick( QFileInfo( fileToWrite ).suffix().toUpper().toStdString() );
         this->write(filenameUtf8);
     }
     catch( Magick::Error &error ){
@@ -729,55 +673,17 @@ double CPhoto::meanLightness(const QRect &rect)
 ********************************************************************/
 bool CPhoto::orientationExif( )
 {
-    bool f_success = true;   
-
-    // READING orientation via ImageMagick
-    string exifAttrib = this->attribute("EXIF:Orientation");
-    int orientation = atoi( exifAttrib.c_str() );    
-
-    // Modifying the image according to its orientation
+    //ImageMagick knows the orientation whatever the format: EXIF of a JPEG, tag of a TIFF... A HEIC is read
+    //already upright. The orientation is then reset, in the EXIF as well when the photo is written: the
+    //browsers do not rotate it again.
     try{
-        switch( orientation )
-        {
-        case 1:   //Bonne orientation
-            break;
-        case 2:
-            this->flip();
-            break;
-        case 3:
-            this->rotate( 180.0 );
-            break;
-        case 4:
-            this->rotate( 180.0 );
-            this->flip();
-            break;
-        case 5:
-            this->rotate( 90.0 );
-            this->flip( );
-            break;
-        case 6:
-            this->rotate( 90.0 );
-            break;
-        case 7:
-            this->rotate( -90.0 );
-            this->flip();
-            break;
-        case 8:
-            this->rotate( -90.0 );
-            break;
-        default:
-            f_success = false;
-            break;
-        }
-
+        this->autoOrient();
     }
     catch( Magick::Error &error ){
         m_errors << QString( error.what() );
-        f_success= false;
+        return false;
     }
-
-
-    return f_success;
+    return true;
 }
 
 
