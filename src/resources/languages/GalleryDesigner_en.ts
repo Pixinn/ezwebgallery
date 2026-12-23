@@ -1755,13 +1755,9 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">about:blank</translation>
     </message>
     <message>
-        <source>PREVIEW</source>
-        <translation type="vanished">PREVIEW</translation>
-    </message>
-    <message>
         <location filename="../../ui/WinPreview.ui" line="26"/>
-        <source>PREVIEW (!!experimental!!)</source>
-        <translation>PREVIEW (!!experimental!!)</translation>
+        <source>PREVIEW</source>
+        <translation>PREVIEW</translation>
     </message>
     <message>
         <location filename="../../ui/WinPreview.ui" line="73"/>

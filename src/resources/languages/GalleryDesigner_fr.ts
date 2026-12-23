@@ -1803,13 +1803,9 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
         <translation type="vanished">about:blank</translation>
     </message>
     <message>
-        <source>PREVIEW</source>
-        <translation type="vanished">APERCU</translation>
-    </message>
-    <message>
         <location filename="../../ui/WinPreview.ui" line="26"/>
-        <source>PREVIEW (!!experimental!!)</source>
-        <translation>APERÇU (!!expérimental!!)</translation>
+        <source>PREVIEW</source>
+        <translation>APERÇU</translation>
     </message>
     <message>
         <location filename="../../ui/WinPreview.ui" line="73"/>
