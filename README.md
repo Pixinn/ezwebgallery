@@ -152,7 +152,7 @@ is notarized and stapled. See the script's header.
 
 ## Everyday work
 
-* After changing the sources, the `.ui` forms or the javascript: build again
+* After changing the sources, the `.ui` forms, the gallery's files (`web/`) or the skins: build again
   (`cmake --build --preset conan-release`, or from Visual Studio). CMake picks up the changes.
 * After adding or removing a source file: add it to `CMakeLists.txt`, build again.
 * After changing `conanfile.py`, or to update the dependencies: run the configure script again,

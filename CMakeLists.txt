@@ -210,37 +210,42 @@ add_custom_target(ezwg_minjs DEPENDS ${EZWG_MINJS_DIR}/ezwg-min.js)
 add_dependencies(EZWebGallery ezwg_minjs)
 
 
+# ---- Windows, macOS: data and skins in the build tree -----------------------------------------
+# Where the executable finds them (CPlatform): next to it on Windows, in the bundle's Resources
+# directory on macOS. A target of its own, run on every build: a POST_BUILD command only runs when
+# the executable is linked, so a change in web/ or skins/ alone would not be staged.
+# On macOS, Qt is not copied into the bundle, which uses it from the Conan cache (rpath): it only
+# runs on the machine where it was built. scripts/make_dmg.sh makes a self-contained one.
+
+if(WIN32 OR APPLE)
+    if(WIN32)
+        set(EZWG_STAGE_DIR $<TARGET_FILE_DIR:EZWebGallery>)
+    else()
+        set(EZWG_STAGE_DIR $<TARGET_BUNDLE_CONTENT_DIR:EZWebGallery>/Resources)
+    endif()
+    add_custom_target(ezwg_stagedata
+        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
+                -DDEST=${EZWG_STAGE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
+        COMMENT "Staging data and skins"
+        VERBATIM)
+    add_dependencies(ezwg_stagedata ezwg_minjs)
+    add_dependencies(EZWebGallery ezwg_stagedata)
+endif()
+
+
 # ---- Windows: a runnable build tree -----------------------------------------------------------
-# The executable finds data and skins next to itself (CPlatform), and so do the DLLs, so all
-# of them are staged in its directory after each build. The build directory is then a complete
-# deployment, which install() copies.
+# The DLLs are staged next to the executable, as data and skins are above. The build directory is then
+# a complete deployment, which install() copies.
 
 if(WIN32)
     add_custom_command(TARGET EZWebGallery POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
-                -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
         COMMAND ${CMAKE_COMMAND} "-DDLL_DIRS=${EZWG_RUNTIME_DLL_DIRS}" -DMAGICK_DIR=${EZWG_MAGICK_BIN_DIR}
                 -DDEST=$<TARGET_FILE_DIR:EZWebGallery> -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageRuntime.cmake
         # windeployqt deploys the Qt of the first qmake of the PATH: Conan's must come first, before
         # any other Qt installed on the machine
         COMMAND ${CMAKE_COMMAND} -E env --modify PATH=path_list_prepend:${EZWG_QT_BIN_DIR} --
                 ${EZWG_QT_BIN_DIR}/windeployqt.exe --verbose 0 --no-compiler-runtime $<TARGET_FILE:EZWebGallery>
-        COMMENT "Staging data, skins and runtime libraries next to EZWebGallery"
-        VERBATIM)
-endif()
-
-
-# ---- macOS: a runnable bundle ----------------------------------------------------------------
-# The executable finds data and skins in the bundle's Resources directory (CPlatform), so they are
-# staged there after each build. Qt and ImageMagick are not copied into the bundle: it uses them
-# from the Conan cache (rpath), so it only runs on the machine where it was built.
-
-if(APPLE)
-    add_custom_command(TARGET EZWebGallery POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
-                -DDEST=$<TARGET_BUNDLE_CONTENT_DIR:EZWebGallery>/Resources
-                -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
-        COMMENT "Staging data and skins in EZWebGallery.app"
+        COMMENT "Staging runtime libraries next to EZWebGallery"
         VERBATIM)
 endif()
 
