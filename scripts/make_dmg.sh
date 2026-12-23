@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # macOS: builds EZWebGallery in Release, makes a self-contained copy of EZWebGallery.app (Qt and
-# its QtWebEngine helper copied inside by macdeployqt) and packages it in a DMG, with a link to
+# QtWebEngine's helper and resources copied inside) and packages it in a DMG, with a link to
 # /Applications to drag the app onto.
 #
 # Usage: scripts/make_dmg.sh            Run ./configure.sh first.
@@ -63,6 +63,34 @@ EXE="$APP/Contents/MacOS/EZWebGallery"
 echo "Deploying Qt in the bundle..."
 PATH="$QT_BIN_DIR:$PATH" "$MACDEPLOYQT" "$APP" -always-overwrite -verbose=1
 
+# macdeployqt only deploys QtWebEngine's helper process and resources when Qt is built as frameworks.
+# Conan's Qt is made of plain dylibs: they are copied here, and qt.conf tells Qt where they are
+# (paths relative to Contents). Without them, the app aborts when it creates its first web view.
+# Qt appends "resources" to Data, and "qtwebengine_locales" to Translations.
+echo "Deploying QtWebEngine's helper and resources..."
+QT_DIR="$(cd "$QT_BIN_DIR/.." && pwd)"
+HELPER="$APP/Contents/Helpers/QtWebEngineProcess"
+WEBENGINE_DATA="$APP/Contents/Resources/qtwebengine"
+mkdir -p "$APP/Contents/Helpers" "$WEBENGINE_DATA/translations"
+cp "$QT_DIR/libexec/QtWebEngineProcess" "$HELPER"
+ditto "$QT_DIR/resources" "$WEBENGINE_DATA/resources"
+ditto "$QT_DIR/translations/qtwebengine_locales" "$WEBENGINE_DATA/translations/qtwebengine_locales"
+chmod -R u+w "$HELPER" "$WEBENGINE_DATA"
+install_name_tool -add_rpath "@loader_path/../Frameworks" "$HELPER"
+cat > "$APP/Contents/Resources/qt.conf" <<'EOF'
+[Paths]
+Plugins = PlugIns
+Imports = Resources/qml
+QmlImports = Resources/qml
+LibraryExecutables = Helpers
+Data = Resources/qtwebengine
+Translations = Resources/qtwebengine/translations
+EOF
+for file in "$HELPER" "$WEBENGINE_DATA"/resources/{icudtl.dat,qtwebengine_resources.pak} \
+            "$WEBENGINE_DATA/translations/qtwebengine_locales/en-US.pak"; do
+    [[ -s "$file" ]] || die "QtWebEngine: ${file#"$APP"/} is missing from the bundle"
+done
+
 # Mach-O files of the bundle: executables, libraries, frameworks' binaries, plugins
 macho_files() {
     find "$APP" -type f -print0 | while IFS= read -r -d '' file; do
@@ -97,7 +125,13 @@ errors=0
 while IFS= read -r -d '' file; do
     while IFS= read -r dependency; do
         case "$dependency" in
-            /usr/lib/*|/System/*|@rpath/*|@executable_path/*|@loader_path/*) ;;
+            /usr/lib/*|/System/*|@executable_path/*|@loader_path/*) ;;
+            @rpath/*)
+                # A library's own name is listed too. The plugins' names are not in Frameworks.
+                if [[ "$(basename "$dependency")" != "$(basename "$file")" &&
+                      ! -e "$APP/Contents/Frameworks/${dependency#@rpath/}" ]]; then
+                    echo "  ${file#"$APP"/} uses $dependency, not in the bundle"; errors=$((errors + 1))
+                fi ;;
             *) echo "  ${file#"$APP"/} uses $dependency"; errors=$((errors + 1)) ;;
         esac
     done < <(otool -L "$file" | tail -n +2 | awk '{ print $1 }')
