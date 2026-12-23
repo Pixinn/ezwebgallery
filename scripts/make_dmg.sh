@@ -91,6 +91,15 @@ for file in "$HELPER" "$WEBENGINE_DATA"/resources/{icudtl.dat,qtwebengine_resour
     [[ -s "$file" ]] || die "QtWebEngine: ${file#"$APP"/} is missing from the bundle"
 done
 
+# Qt's French texts (dialogs' buttons, application menu, web views' context menu), in the Translations
+# folder above, where CLanguageManager loads qt_fr.qm. Qt's own qt_fr.qm only refers to one file per
+# Qt module: a self-contained one is made. The application's own texts are in its executable.
+echo "Deploying Qt's French translation..."
+QT_FR="$WEBENGINE_DATA/translations/qt_fr.qm"
+"$QT_BIN_DIR/lconvert" -o "$QT_FR" -i "$QT_DIR/translations/qtbase_fr.qm" \
+                       "$ROOT/deployment/macos/qtwebengine_fr.ts"
+[[ -s "$QT_FR" ]] || die "Qt's French translation is missing from the bundle"
+
 # Mach-O files of the bundle: executables, libraries, frameworks' binaries, plugins
 macho_files() {
     find "$APP" -type f -print0 | while IFS= read -r -d '' file; do

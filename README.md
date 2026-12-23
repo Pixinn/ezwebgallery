@@ -142,7 +142,8 @@ scripts/make_dmg.sh                   # build/macos/dmg/EZWebGallery_<version>_<
 ```
 
 It builds the Release configuration, copies `EZWebGallery.app`, makes the copy self-contained
-(Qt with `macdeployqt`, QtWebEngine's helper and resources by the script; ImageMagick and
+(Qt with `macdeployqt`, QtWebEngine's helper and resources and Qt's
+French translation by the script; ImageMagick and
 the other dependencies are static, already in the executable), checks that nothing in it depends on the Conan cache, signs it
 and packages it in a DMG with a link to `/Applications`. Without `EZWG_CODESIGN_IDENTITY` (a
 "Developer ID Application" identity) it is signed ad hoc: another Mac's Gatekeeper then refuses
