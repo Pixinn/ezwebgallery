@@ -144,11 +144,6 @@ void MainWin::onProgressBar( int completion, QString color, PtrMessage msg, int 
     CLogger::getInstance().log( PtrMessage(new CMessage( msg->message() )) );
 }
 
-void MainWin::onEnablePreview(bool enabled)
-{
-    m_ui->action_Preview->setEnabled(enabled && !m_projectParameters.m_photosConfig.f_regeneration);
-}
-
 void MainWin::onLogMsg( PtrMessage msg )
 {
     m_p_logDisplay->setTextColor( msg->color() );
@@ -203,7 +198,7 @@ void MainWin::onGalleryGenerationFinished( QList<CPhotoProperties> propertiesLis
     swapButtons( ); //Bouton "cancel" redevient "generate" et réactivation des actions
     m_ui->statusbar->showMessage( tr("Generation successfully completed."), 7000 );
 
-    m_ui->action_Preview->setEnabled(m_p_configureWindow->isPreviewGalleryAllowed());
+    m_ui->action_Preview->setEnabled(true);
     m_ui->action_OpenGalleryFolder->setDisabled(false);
     
     //Afterwards action?
@@ -326,7 +321,6 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     connect( this->m_ui->checkBox_WatermarkTextColorAuto, SIGNAL(stateChanged(int)), this, SLOT(watermarkAutoColorChecked(int)));    
     //Preferences
     connect(m_p_configureWindow, SIGNAL(languageChanged()), &m_languageManager, SLOT(translate()));
-    connect(m_p_configureWindow, SIGNAL(enablePreview(bool)), this, SLOT(onEnablePreview(bool)));
     connect(m_p_configureWindow, SIGNAL(embedAnalytics(QString)), this, SLOT(onEmbedAnalytics(QString)));
 }
 

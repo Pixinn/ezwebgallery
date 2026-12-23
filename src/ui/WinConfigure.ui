@@ -98,19 +98,6 @@
       </widget>
      </item>
      <item>
-      <widget class="QCheckBox" name="checkBox_EnablePreview">
-       <property name="text">
-        <string>Enable galery previewing</string>
-       </property>
-       <property name="checked">
-        <bool>false</bool>
-       </property>
-       <property name="tristate">
-        <bool>false</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QCheckBox" name="checkBox_EmbedAnalytics">
        <property name="enabled">
         <bool>true</bool>

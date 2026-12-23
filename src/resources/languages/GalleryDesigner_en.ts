@@ -328,9 +328,8 @@
         <translation>Preview the gallery</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="103"/>
         <source>Enable galery previewing</source>
-        <translation>Enable gallery previewing</translation>
+        <translation type="vanished">Enable gallery previewing</translation>
     </message>
     <message>
         <location filename="../../ui/WinConfigure.ui" line="119"/>

@@ -33,7 +33,6 @@
 #define SETTINGS_OPENMOSTRECENTPJT  "Open Most Recent Project"
 #define SETTINGS_EMBEDGAID          "Embed a default GA tracking ID"
 #define SETTINGS_GAID               "Default GA ID"
-#define SETTINGS_ENABLEPREVIEW      "Enable Preview"
 #define SETTINGS_AFTERGENERATION    "Action after producing the gallery"
 
 

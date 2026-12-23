@@ -338,9 +338,8 @@
         <translation>Afficher un aperçu de la galerie</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="103"/>
         <source>Enable galery previewing</source>
-        <translation>Activer la prévisualisation de la galerie</translation>
+        <translation type="vanished">Activer la prévisualisation de la galerie</translation>
     </message>
     <message>
         <location filename="../../ui/WinConfigure.ui" line="119"/>

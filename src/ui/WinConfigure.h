@@ -49,9 +49,6 @@ public:
     bool previewGallery();
     bool openGalleryFolder();
     bool openMostRecentProject();
-    inline bool isPreviewGalleryAllowed() const {
-        return m_ui->checkBox_EnablePreview->isChecked();
-    }
     inline QString defaultGaId() const {
         if (m_ui->checkBox_EmbedAnalytics->isChecked() && m_ui->lineEdit_TrackingId->text().size() != 0u) {
             return  m_ui->lineEdit_TrackingId->text();
@@ -66,16 +63,15 @@ public slots:
     //void onChangeLanguage( );
     void onOK( );
     void onCancel( );
-    void onEnablePreview(int state);    
 
     /****** SIGNAUX ******/
 signals:
     void languageChanged( );
-    void enablePreview(bool);
     void embedAnalytics(QString);
 
 private:
     void initLanguageCombobox( ); //Initialise la combobox de choix de langue
+    void readAfterProduction(); ///< @brief Sets the action after producing the gallery from the settings
     void ReadSettings(); ///< @brief Reads the settings and sets up the UI
     /********** Membres *********/
 private:

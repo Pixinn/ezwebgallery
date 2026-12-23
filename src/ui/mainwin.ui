@@ -618,7 +618,7 @@
                     <string>Height of the rows of thumbnails on the index page. The rows are lower on small screens.</string>
                    </property>
                    <property name="currentIndex">
-                    <number>1</number>
+                    <number>2</number>
                    </property>
                    <item>
                     <property name="text">
