@@ -41,6 +41,7 @@ CImagePicker::CImagePicker( QWidget* parent) : QLabel( parent ),
     setFrameStyle( QFrame::Panel | QFrame::Sunken );
     setLineWidth( 2 );
     setAlignment( Qt::AlignCenter );
+    setWordWrap( true ); //The text shown without an image, when it is wider than the frame
     setToolTip( tr("Right-click to remove the current image."));
     //Init
     connect(this, SIGNAL(imageSet()), this, SLOT(computeAverageColor()));

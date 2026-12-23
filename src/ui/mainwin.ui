@@ -415,22 +415,12 @@
            <layout class="QVBoxLayout" name="verticalLayout_8">
             <item>
              <widget class="QGroupBox" name="groupBox_Skin">
-              <property name="font">
-               <font>
-                <pointsize>11</pointsize>
-               </font>
-              </property>
               <property name="title">
                <string>Skin</string>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout">
                <item>
                 <widget class="QLabel" name="label_SkinName">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">Skin Name</string>
                  </property>
@@ -448,11 +438,6 @@
                      <width>0</width>
                      <height>36</height>
                     </size>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
                    </property>
                    <property name="toolTip">
                     <string>Choose a skin for your gallery.</string>
@@ -482,11 +467,6 @@
                      <width>0</width>
                      <height>36</height>
                     </size>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
                    </property>
                    <property name="toolTip">
                     <string>Design a new skin to personalize your gallery.</string>
@@ -526,11 +506,6 @@
             </item>
             <item>
              <widget class="QGroupBox" name="groupBox_thumbProperties">
-              <property name="font">
-               <font>
-                <pointsize>11</pointsize>
-               </font>
-              </property>
               <property name="title">
                <string>Thumbnails</string>
               </property>
@@ -542,11 +517,6 @@
                  </property>
                  <item row="0" column="0">
                   <widget class="QLabel" name="label_ThumbSize">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="text">
                     <string>Size</string>
                    </property>
@@ -554,11 +524,6 @@
                  </item>
                  <item row="0" column="1">
                   <widget class="QComboBox" name="comboBox_ThumbSize">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Height of the rows of thumbnails on the index page. The rows are lower on small screens.</string>
                    </property>
@@ -589,11 +554,6 @@
             </item>
             <item>
              <widget class="QGroupBox" name="groupBox_PhotosProperties">
-              <property name="font">
-               <font>
-                <pointsize>11</pointsize>
-               </font>
-              </property>
               <property name="contextMenuPolicy">
                <enum>Qt::NoContextMenu</enum>
               </property>
@@ -605,11 +565,6 @@
                 <layout class="QHBoxLayout" name="horizontalLayout_12">
                  <item>
                   <widget class="QCheckBox" name="checkBox_ManualConf">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="text">
                     <string>Manual Configuration</string>
                    </property>
@@ -644,11 +599,6 @@
                        <property name="enabled">
                         <bool>false</bool>
                        </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
                        <property name="text">
                         <string>Width</string>
                        </property>
@@ -670,11 +620,6 @@
                          <width>60</width>
                          <height>0</height>
                         </size>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
                        </property>
                        <property name="toolTip">
                         <string>Maximum width of the photos. A single file is generated for each photo: browsers scale it to the screen.</string>
@@ -718,11 +663,6 @@
                        <property name="enabled">
                         <bool>false</bool>
                        </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
-                       </property>
                        <property name="text">
                         <string>Height</string>
                        </property>
@@ -744,11 +684,6 @@
                          <width>60</width>
                          <height>0</height>
                         </size>
-                       </property>
-                       <property name="font">
-                        <font>
-                         <pointsize>8</pointsize>
-                        </font>
                        </property>
                        <property name="toolTip">
                         <string>Maximum height of the photos. A single file is generated for each photo: browsers scale it to the screen.</string>
@@ -791,11 +726,6 @@
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="text">
                       <string>Quality</string>
                      </property>
@@ -825,11 +755,6 @@
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="toolTip">
                       <string>Quality of the photos, saved in WebP. More quality means that your gallery will need more disk space and will be slower to display.</string>
                      </property>
@@ -852,11 +777,6 @@
                     <widget class="QLabel" name="label_PhotoSharpeningRadius">
                      <property name="enabled">
                       <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
                      </property>
                      <property name="text">
                       <string>Sharpening radius</string>
@@ -890,11 +810,6 @@
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="toolTip">
                       <string>Radius of the sharpening applied to the displayed photo (USM).</string>
                      </property>
@@ -923,11 +838,6 @@
                     <widget class="QLabel" name="label_PhotoSharpeningAmount">
                      <property name="enabled">
                       <bool>false</bool>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
                      </property>
                      <property name="text">
                       <string>Sharpening amount</string>
@@ -961,11 +871,6 @@
                      <property name="enabled">
                       <bool>false</bool>
                      </property>
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="toolTip">
                       <string>% of sharpening applied to the displayed photo (USM).</string>
                      </property>
@@ -991,11 +896,6 @@
           </item>
           <item>
            <widget class="QGroupBox" name="groupBox_Watermark">
-            <property name="font">
-             <font>
-              <pointsize>11</pointsize>
-             </font>
-            </property>
             <property name="toolTip">
              <string/>
             </property>
@@ -1013,11 +913,6 @@
               <layout class="QFormLayout" name="formLayout_WatermarkPosition">
                <item row="1" column="0">
                 <widget class="QLabel" name="label_WatermarkPosition">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string>Position</string>
                  </property>
@@ -1025,11 +920,6 @@
                </item>
                <item row="2" column="0">
                 <widget class="QLabel" name="label_WatermarkOrientation">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string>Orientation</string>
                  </property>
@@ -1037,11 +927,6 @@
                </item>
                <item row="4" column="0">
                 <widget class="QLabel" name="label_WatermarkOpacity">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string>Opacity</string>
                  </property>
@@ -1049,11 +934,6 @@
                </item>
                <item row="1" column="1">
                 <widget class="QComboBox" name="comboBox_WatermarkPosition">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="toolTip">
                   <string>Position of the watermark on the photos.</string>
                  </property>
@@ -1106,11 +986,6 @@
                </item>
                <item row="2" column="1">
                 <widget class="QComboBox" name="comboBox_WatermarkOrientation">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="toolTip">
                   <string>Orientation of the watermark.</string>
                  </property>
@@ -1135,11 +1010,6 @@
                 <layout class="QHBoxLayout" name="horizontalLayout_5">
                  <item>
                   <widget class="QSlider" name="horizontalSlider_WatermarkOpacity">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Opacity of the watermark.</string>
                    </property>
@@ -1159,11 +1029,6 @@
                  </item>
                  <item>
                   <widget class="QSpinBox" name="spinBox_WatermarkOpacity">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Opacity of the watermark.</string>
                    </property>
@@ -1182,11 +1047,6 @@
                </item>
                <item row="3" column="0">
                 <widget class="QLabel" name="label_WatermarkSize">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string>Relative Size</string>
                  </property>
@@ -1196,11 +1056,6 @@
                 <layout class="QHBoxLayout" name="horizontalLayout_8">
                  <item>
                   <widget class="QSlider" name="horizontalSlider_WatermarkSize">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Size relative to the longuest dimension of the photo.</string>
                    </property>
@@ -1220,11 +1075,6 @@
                  </item>
                  <item>
                   <widget class="QSpinBox" name="spinBox_WatermarkSize">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Size relative to the longuest dimension of the photo.</string>
                    </property>
@@ -1243,11 +1093,6 @@
                </item>
                <item row="0" column="1">
                 <widget class="QComboBox" name="comboBox_WatermarkType">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="toolTip">
                   <string>The watermark can be an image or some text.</string>
                  </property>
@@ -1265,11 +1110,6 @@
                </item>
                <item row="0" column="0">
                 <widget class="QLabel" name="label_5">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string>Type</string>
                  </property>
@@ -1298,7 +1138,6 @@
                   <widget class="QLabel" name="label_WatermarkText">
                    <property name="font">
                     <font>
-                     <pointsize>8</pointsize>
                      <weight>50</weight>
                      <bold>false</bold>
                      <underline>true</underline>
@@ -1342,11 +1181,6 @@
                 <layout class="QFormLayout" name="formLayout_WatermarkText">
                  <item row="0" column="0">
                   <widget class="QLabel" name="label_WatermarkTextEdit">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="text">
                     <string>Text</string>
                    </property>
@@ -1354,11 +1188,6 @@
                  </item>
                  <item row="0" column="1">
                   <widget class="QLineEdit" name="lineEdit_WatermarkText">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Text forming the watermark.</string>
                    </property>
@@ -1369,11 +1198,6 @@
                  </item>
                  <item row="1" column="0">
                   <widget class="QLabel" name="label_WatermarkFont">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="text">
                     <string>Font</string>
                    </property>
@@ -1381,11 +1205,6 @@
                  </item>
                  <item row="1" column="1">
                   <widget class="QFontComboBox" name="fontComboBox_WatermarkText">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="toolTip">
                     <string>Font of the text.</string>
                    </property>
@@ -1396,11 +1215,6 @@
                  </item>
                  <item row="2" column="0">
                   <widget class="QLabel" name="label_WatermarkTextColor">
-                   <property name="font">
-                    <font>
-                     <pointsize>8</pointsize>
-                    </font>
-                   </property>
                    <property name="text">
                     <string>Color</string>
                    </property>
@@ -1410,11 +1224,6 @@
                   <layout class="QHBoxLayout" name="horizontalLayout_4">
                    <item>
                     <widget class="QCheckBox" name="checkBox_WatermarkTextColorAuto">
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="toolTip">
                       <string>Automatic color to maximize the readability.</string>
                      </property>
@@ -1431,11 +1240,6 @@
                    </item>
                    <item>
                     <widget class="CColorPicker" name="cColorPicker_WatermarkText">
-                     <property name="font">
-                      <font>
-                       <pointsize>8</pointsize>
-                      </font>
-                     </property>
                      <property name="toolTip">
                       <string>Color of the text.</string>
                      </property>
@@ -1469,7 +1273,6 @@
                 <widget class="QLabel" name="label_WatermarkImage">
                  <property name="font">
                   <font>
-                   <pointsize>8</pointsize>
                    <underline>true</underline>
                   </font>
                  </property>
@@ -1480,11 +1283,6 @@
                </item>
                <item>
                 <widget class="CImagePicker" name="CImagePicker_WatermarkImage">
-                 <property name="font">
-                  <font>
-                   <pointsize>8</pointsize>
-                  </font>
-                 </property>
                  <property name="toolTip">
                   <string>Choose an image to apply as the watermark.</string>
                  </property>
@@ -1536,8 +1334,6 @@
                <widget class="QLabel" name="label_Caption">
                 <property name="font">
                  <font>
-                  <family>MS Shell Dlg 2</family>
-                  <pointsize>8</pointsize>
                   <weight>75</weight>
                   <bold>true</bold>
                  </font>
@@ -1671,12 +1467,6 @@
                     <width>420</width>
                     <height>360</height>
                    </size>
-                  </property>
-                  <property name="font">
-                   <font>
-                    <family>Arial</family>
-                    <pointsize>10</pointsize>
-                   </font>
                   </property>
                   <property name="text">
                    <string/>
@@ -1910,8 +1700,6 @@ Use it if photos were added or removed.</string>
        <widget class="QPushButton" name="pushButton_Generation">
         <property name="font">
          <font>
-          <family>Arial</family>
-          <pointsize>10</pointsize>
           <weight>75</weight>
           <italic>true</italic>
           <bold>true</bold>
