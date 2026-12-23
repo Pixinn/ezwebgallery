@@ -49,14 +49,6 @@ public:
     bool previewGallery();
     bool openGalleryFolder();
     bool openMostRecentProject();
-    inline QString defaultGaId() const {
-        if (m_ui->checkBox_EmbedAnalytics->isChecked() && m_ui->lineEdit_TrackingId->text().size() != 0u) {
-            return  m_ui->lineEdit_TrackingId->text();
-        }
-        else {
-            return QString();
-        }
-    }
 
     /********* SLOTS ********/
 public slots:
@@ -67,7 +59,6 @@ public slots:
     /****** SIGNAUX ******/
 signals:
     void languageChanged( );
-    void embedAnalytics(QString);
 
 private:
     void initLanguageCombobox( ); //Initialise la combobox de choix de langue

@@ -342,14 +342,12 @@
         <translation type="vanished">Activer la prévisualisation de la galerie</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="119"/>
         <source>Always enable Google Analytics</source>
-        <translation>Toujours activer Google Analytics</translation>
+        <translation type="vanished">Toujours activer Google Analytics</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="131"/>
         <source>Default Google Analytics tracking ID</source>
-        <translation>ID Google Analytics par défaut</translation>
+        <translation type="vanished">ID Google Analytics par défaut</translation>
     </message>
     <message>
         <source>Enable galery previewing (experimental, may close the program!)</source>
@@ -962,29 +960,24 @@ Voulez-vous sélectionner son nouvel emplacement ?</translation>
         <translation>Description succincte</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="404"/>
         <source>Optional behaviors</source>
-        <translation>Comportements optionnels</translation>
+        <translation type="vanished">Comportements optionnels</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="413"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embed google Analytic&apos;s code in the gallery.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embarque le code de Google Analytics dans la galerie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embarque le code de Google Analytics dans la galerie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="416"/>
         <source>Enable Google Analytics</source>
-        <translation>Activer Google Analytics</translation>
+        <translation type="vanished">Activer Google Analytics</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="428"/>
         <source>Google Analytics Tracking ID</source>
-        <translation>Tracking ID Google Analytics</translation>
+        <translation type="vanished">Tracking ID Google Analytics</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="438"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID of your website&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID pour votre site web&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID pour votre site web&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Support HiDPI screens</source>

@@ -250,8 +250,7 @@ void CGalleryGenerator::handleEvent( Event event )
             case State::Init:                    enterState( State::GeneratingFileStructure ); break;
             case State::GeneratingFileStructure: enterState( State::GeneratingPhotos ); break;
             case State::GeneratingPhotos:        enterState( State::GeneratingJSFiles ); break;
-            case State::GeneratingJSFiles:       enterState( State::OptionalBehaviors ); break;
-            case State::OptionalBehaviors:       enterState( State::Skinning ); break;
+            case State::GeneratingJSFiles:       enterState( State::Skinning ); break;
             default:                             enterState( State::WaitingForOrders ); break; // Skinning
             }
         }
@@ -268,7 +267,6 @@ void CGalleryGenerator::enterState( State state )
     case State::GeneratingFileStructure: generateFileStructure(); break;
     case State::GeneratingPhotos:        generatePhotos(); break;
     case State::GeneratingJSFiles:       generateJsFiles(); break;
-    case State::OptionalBehaviors:       optionnalBehaviors(); break;
     case State::Skinning:                skinning(); break;
     case State::Abording:                onAbordGeneration(); break;
     case State::WaitingForOrders:        break;
@@ -599,39 +597,6 @@ bool CGalleryGenerator::generateJsFiles( )
 
 
 ////////////////////////////////////////////////////
-///////////////// Adds the optionnal behaviors /////////////////////
-///////////////////////////////////////////////////
-
-bool CGalleryGenerator::optionnalBehaviors()
-{
-    QDir outPath{ m_feeder.getProjectParams().m_galleryConfig.outputDir };
-    QFile htmlFile{ outPath.absoluteFilePath(QString("index.html")) };
-    htmlFile.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser | QFile::ReadGroup | QFile::ReadOther);
-    
-    try 
-    {
-        auto streamHtml = readHtml(htmlFile);
-        auto html = streamHtml->readAll();
-        const auto& behaviors = m_feeder.getOptionnalBehaviors();
-        for (const auto& behavior : behaviors) {
-            behavior->embedInHtml(html);
-        }
-        rewriteHtml(htmlFile, *streamHtml, html);
-    }
-    catch (const std::runtime_error&) {
-        m_msgErrorList.append(PtrMessage(new CError(CError::FileOpening, htmlFile.fileName())));
-        emit abordGenerationSignal();
-        return false;
-    }
- 
-    htmlFile.close();
-    emit jobDone();
-    return true;
-}
-
-
-
-////////////////////////////////////////////////////
 ///////////////// css Skinning /////////////////////
 ///////////////////////////////////////////////////
 
@@ -787,8 +752,6 @@ bool CGalleryGenerator::skinning( )
                                                         +QString("\" class=\"photoButtonEnabled\" id=\"boutonNext\" src=\"resources/images/")
                                                         +m_skinParameters.buttonImage( CSkinParameters::buttonNext )+QString("\" />") );
     //---------------------//
-
-    //------- OPTIONNAL BEHAVIORS ---------//
 
     rewriteHtml( htmlFile, *htmlTextStream, htmlString );
     htmlFile.close();

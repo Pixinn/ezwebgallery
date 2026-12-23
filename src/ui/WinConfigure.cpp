@@ -109,16 +109,9 @@ void WinConfigure::onOK( )
     //sauvegarde de la config
     settings.setValue(SETTINGS_OPENMOSTRECENTPJT, m_ui->checkBox_RecentProject->isChecked() ? 1 : 0);
     settings.setValue(SETTINGS_AFTERGENERATION, (int)m_ui->comboBox_AfterProduction->currentIndex() );
-    settings.setValue(SETTINGS_EMBEDGAID, m_ui->checkBox_EmbedAnalytics->isChecked() ? 1 : 0);
-    settings.setValue(SETTINGS_GAID, m_ui->lineEdit_TrackingId->text());
     if( currentLanguage != newLanguage ) { //seulement si la langue change
         settings.setValue( SETTINGS_LANGUAGE, newLanguage );
         emit languageChanged( );  //Traduit tout ce qui est ncessaire
-    }
-
-    const auto idAnalytics = defaultGaId();
-    if (idAnalytics.size() != 0u) {
-        emit embedAnalytics(idAnalytics);
     }
 
     close();
@@ -185,14 +178,6 @@ void WinConfigure::ReadSettings()
     if (settings.contains(SETTINGS_OPENMOSTRECENTPJT)) {
         const auto openPjt = (settings.value(SETTINGS_OPENMOSTRECENTPJT).toInt() == 1);
         m_ui->checkBox_RecentProject->setChecked(openPjt);
-    }
-    if (settings.contains(SETTINGS_EMBEDGAID)) {
-        const auto embedd_ga = (settings.value(SETTINGS_EMBEDGAID).toInt() == 1);
-        m_ui->checkBox_EmbedAnalytics->setChecked(embedd_ga);
-    }
-    if (settings.contains(SETTINGS_GAID)) {
-        const auto ga_id = (settings.value(SETTINGS_GAID).toString());
-        m_ui->lineEdit_TrackingId->setText(ga_id);
     }
 
 }

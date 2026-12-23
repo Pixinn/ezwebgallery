@@ -97,37 +97,6 @@
        </property>
       </widget>
      </item>
-     <item>
-      <widget class="QCheckBox" name="checkBox_EmbedAnalytics">
-       <property name="enabled">
-        <bool>true</bool>
-       </property>
-       <property name="text">
-        <string>Always enable Google Analytics</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <layout class="QFormLayout" name="formLayout_2">
-       <item row="0" column="0">
-        <widget class="QLabel" name="label_TrackingId">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="text">
-          <string>Default Google Analytics tracking ID</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLineEdit" name="lineEdit_TrackingId">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </item>
     </layout>
    </item>
    <item row="3" column="0">
@@ -158,38 +127,5 @@
  <resources>
   <include location="../resources/GalleryDesigner.qrc"/>
  </resources>
- <connections>
-  <connection>
-   <sender>checkBox_EmbedAnalytics</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>label_TrackingId</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>67</x>
-     <y>173</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>159</x>
-     <y>193</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>checkBox_EmbedAnalytics</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>lineEdit_TrackingId</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>196</x>
-     <y>171</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>260</x>
-     <y>189</y>
-    </hint>
-   </hints>
-  </connection>
- </connections>
+ <connections/>
 </ui>

@@ -40,8 +40,6 @@ bool t_galleryConf::operator==(const t_galleryConf& source)
     if (inputDir != source.inputDir) { return false; }
     if (outputDir != source.outputDir) { return false; }
     if (url != source.url) { return false; }
-    if (analytics.enabled != source.analytics.enabled ) { return false; }
-    if (analytics.enabled && analytics.id != source.analytics.id) { return false; }
     if (nbPhotosToPrefetch != source.nbPhotosToPrefetch) { return false; }
     if (prefetchCacheSize != source.prefetchCacheSize) { return false; }
     if (f_rightClickEnabled != source.f_rightClickEnabled) { return false; }
@@ -254,8 +252,6 @@ void CProjectParameters::fromUi( /*const Ui::MainWin* const ui */)
     m_galleryConfig.url = m_p_ui->lineEdit_URL->text();
     m_galleryConfig.f_rightClickEnabled = m_p_ui->checkBox_rightClickEnabled->isChecked();
     m_galleryConfig.f_buttonFullscreen = m_p_ui->checkBox_ButtonFullscreen->isChecked();
-    m_galleryConfig.analytics.enabled = m_p_ui->checkBox_Analytics->isChecked();
-    m_galleryConfig.analytics.id = m_galleryConfig.analytics.enabled ? m_p_ui->lineEdit_GaTrackingId->text() : "";
 
     //Remplissage structure Config Vignettes
     m_thumbsConfig.size = m_p_ui->comboBox_ThumbSize->currentIndex();
@@ -354,8 +350,6 @@ void CProjectParameters::fromDomDocument( QDomDocument &document )
     if( !m_relocatedFrom.isEmpty() && !m_galleryConfig.thumbPhoto.isEmpty() ) {
         m_galleryConfig.thumbPhoto = QDir( inputFolder ).absoluteFilePath( QFileInfo( m_galleryConfig.thumbPhoto ).fileName() );
     }
-    m_galleryConfig.analytics.enabled = galleryConfElem.firstChildElement("analytics").firstChildElement("enabled").text() == "True" ? true : false;
-    m_galleryConfig.analytics.id = m_galleryConfig.analytics.enabled ? galleryConfElem.firstChildElement("analytics").firstChildElement("id").text() : "";
 
     //--- CONFIG THUMBS
     //The projects saved before the thumbnails had a size only have a number of columns
@@ -475,14 +469,6 @@ QDomDocument CProjectParameters::toDomDocument( /*CCaptionManagerr &captions*/ )
     QDomElement thumbnail = document.createElement( "thumbnail" );
     thumbnail.appendChild( document.createTextNode( m_galleryConfig.thumbPhoto ) );
     galleryConfig.appendChild( thumbnail );
-    QDomElement analytics = document.createElement("analytics");
-    QDomElement analytics_enabled = document.createElement("enabled");
-    analytics_enabled.appendChild(document.createTextNode(m_galleryConfig.analytics.enabled ? "True" : "False"));
-    QDomElement analytics_id = document.createElement("id");
-    analytics_id.appendChild(document.createTextNode(m_galleryConfig.analytics.id));
-    analytics.appendChild(analytics_enabled);
-    analytics.appendChild(analytics_id);
-    galleryConfig.appendChild(analytics);
 
     //--- CONFIG THUMB
     QDomElement thumbsConfig  = document.createElement( "ThumbsConfig" );
@@ -588,8 +574,6 @@ void CProjectParameters::toUi( )
     m_p_ui->lineEdit_URL->setText( m_galleryConfig.url );
     m_p_ui->checkBox_rightClickEnabled->setChecked( m_galleryConfig.f_rightClickEnabled );
     m_p_ui->checkBox_ButtonFullscreen->setChecked(m_galleryConfig.f_buttonFullscreen);
-    m_p_ui->checkBox_Analytics->setChecked(m_galleryConfig.analytics.enabled);
-    m_p_ui->lineEdit_GaTrackingId->setText(m_galleryConfig.analytics.id);
 
     //Lecture structure Config Vignettes
     m_p_ui->comboBox_ThumbSize->setCurrentIndex( m_thumbsConfig.size );

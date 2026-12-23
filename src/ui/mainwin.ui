@@ -395,61 +395,6 @@
               </layout>
              </widget>
             </item>
-            <item row="3" column="0">
-             <widget class="QGroupBox" name="groupBox_Behavior">
-              <property name="enabled">
-               <bool>false</bool>
-              </property>
-              <property name="title">
-               <string>Optional behaviors</string>
-              </property>
-              <layout class="QVBoxLayout" name="verticalLayout_13">
-               <item>
-                <widget class="QCheckBox" name="checkBox_Analytics">
-                 <property name="enabled">
-                  <bool>false</bool>
-                 </property>
-                 <property name="toolTip">
-                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embed google Analytic's code in the gallery.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                 </property>
-                 <property name="text">
-                  <string>Enable Google Analytics</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QFormLayout" name="formLayout_6">
-                 <item row="0" column="0">
-                  <widget class="QLabel" name="label_GaTrackingId">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
-                   <property name="text">
-                    <string>Google Analytics Tracking ID</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="0" column="1">
-                  <widget class="QLineEdit" name="lineEdit_GaTrackingId">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
-                   <property name="toolTip">
-                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID of your website&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                   </property>
-                   <property name="text">
-                    <string notr="true"/>
-                   </property>
-                   <property name="maxLength">
-                    <number>32767</number>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
            </layout>
           </item>
          </layout>
@@ -2286,8 +2231,6 @@ Use it if photos were added or removed.</string>
   <tabstop>spinbox_nbPhotosPreCharger</tabstop>
   <tabstop>spinbox_tailleDuCache</tabstop>
   <tabstop>checkBox_ButtonFullscreen</tabstop>
-  <tabstop>checkBox_Analytics</tabstop>
-  <tabstop>lineEdit_GaTrackingId</tabstop>
   <tabstop>pushButton_OpenSkin</tabstop>
   <tabstop>pushButton_DesignSkin</tabstop>
   <tabstop>comboBox_ThumbSize</tabstop>
@@ -2469,38 +2412,6 @@ Use it if photos were added or removed.</string>
     <hint type="destinationlabel">
      <x>407</x>
      <y>604</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>checkBox_Analytics</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>lineEdit_GaTrackingId</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>66</x>
-     <y>474</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>191</x>
-     <y>496</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>checkBox_Analytics</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>label_GaTrackingId</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>54</x>
-     <y>471</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>54</x>
-     <y>492</y>
     </hint>
    </hints>
   </connection>

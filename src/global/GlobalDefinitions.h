@@ -31,8 +31,6 @@
 #define SETTINGS_RECENTSKINS        "Recent Skins List"
 #define SETTINGS_LANGUAGE           "Prefered Language"
 #define SETTINGS_OPENMOSTRECENTPJT  "Open Most Recent Project"
-#define SETTINGS_EMBEDGAID          "Embed a default GA tracking ID"
-#define SETTINGS_GAID               "Default GA ID"
 #define SETTINGS_AFTERGENERATION    "Action after producing the gallery"
 
 

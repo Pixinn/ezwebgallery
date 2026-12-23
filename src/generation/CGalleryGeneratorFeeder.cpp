@@ -16,7 +16,6 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "behaviors/CBehaviorAnalytics.hpp"
 #include "CGalleryGeneratorFeeder.h"
 #include "CDirChecker.h"
 
@@ -54,7 +53,6 @@ CGalleryGeneratorFeeder::CGalleryGeneratorFeeder(  const CProjectParameters & p_
     //Computes
     computePhotoSizes();
     computeThumbSizes();
-    optionnalBehaviors();
 }
 
 
@@ -124,16 +122,3 @@ QString CGalleryGeneratorFeeder::thumbSetName( int height )
     return QString( "h%1" ).arg( height, 3, 10, QChar('0') ); //3 digits: the names sort as the heights
 }
 
-
-
-/**************************************
-* optionnalBehaviors(  )
-*
-* Adds the optional behaviors of the gallery
-***************************************/
-void CGalleryGeneratorFeeder::optionnalBehaviors()
-{
-    // Google Analytics
-    // Added anyway or the tag won't be cleared in HTML
-    m_BehaviorsOptionnal.append(QSharedPointer<IBehavior>{new CBehaviorAnalytics{ m_ProjectParams.m_galleryConfig }});
-}

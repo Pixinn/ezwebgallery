@@ -25,7 +25,6 @@
 #include <QString>
 #include <QSize>
 
-#include "behaviors/IBehavior.hpp"
 #include "CProjectParameters.h"
 #include "CSkinParameters.h"
 
@@ -61,9 +60,6 @@ public:
     inline const QMap<QString,QSize> & getThumbSizes( void ) const { 
         return m_ThumbSizes;
     }
-    inline const QList<QSharedPointer<IBehavior>>& getOptionnalBehaviors() const {
-        return m_BehaviorsOptionnal;
-    }
     inline void setThumbGallerySize(const QSize& size) {
         m_ThumbGallerySize = size;
     }
@@ -75,12 +71,10 @@ private:
    void computePhotoSizes( void );
    void computeThumbSizes( void );
    static QString thumbSetName( int height );
-   void optionnalBehaviors();
 
    CProjectParameters m_ProjectParams;
    CSkinParameters m_SkinParams;
    QList<CPhotoProperties> m_PhotoProperties;
-   QList<QSharedPointer<IBehavior>> m_BehaviorsOptionnal;
 
    QMap<QString,QSize> m_PhotoSizes;
    QMap<QString,QSize> m_ThumbSizes;

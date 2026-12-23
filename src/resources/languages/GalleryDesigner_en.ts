@@ -332,14 +332,12 @@
         <translation type="vanished">Enable gallery previewing</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="119"/>
         <source>Always enable Google Analytics</source>
-        <translation>Always enable Google Analytics</translation>
+        <translation type="vanished">Always enable Google Analytics</translation>
     </message>
     <message>
-        <location filename="../../ui/WinConfigure.ui" line="131"/>
         <source>Default Google Analytics tracking ID</source>
-        <translation>Default Google Analytics tracking ID</translation>
+        <translation type="vanished">Default Google Analytics tracking ID</translation>
     </message>
     <message>
         <source>Enable galery previewing (experimental, may close the program!)</source>
@@ -878,29 +876,24 @@ Using default skin instead.</translation>
         <translation>Short description</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="404"/>
         <source>Optional behaviors</source>
-        <translation>Optional behaviors</translation>
+        <translation type="vanished">Optional behaviors</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="413"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embed google Analytic&apos;s code in the gallery.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embed google Analytic&apos;s code in the gallery.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Embed google Analytic&apos;s code in the gallery.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="416"/>
         <source>Enable Google Analytics</source>
-        <translation>Enable Google Analytics</translation>
+        <translation type="vanished">Enable Google Analytics</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="428"/>
         <source>Google Analytics Tracking ID</source>
-        <translation>Google Analytics Tracking ID</translation>
+        <translation type="vanished">Google Analytics Tracking ID</translation>
     </message>
     <message>
-        <location filename="../../ui/mainwin.ui" line="438"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID of your website&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID of your website&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tracking ID of your website&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../ui/mainwin.ui" line="672"/>

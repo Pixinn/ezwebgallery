@@ -37,11 +37,6 @@ set(CORE_SRC
     src/IParameters.h
     src/IPhotoFeeder.h
 )
-set(BEHAVIORS_SRC
-    src/behaviors/CBehaviorAnalytics.cpp
-    src/behaviors/CBehaviorAnalytics.hpp
-    src/behaviors/IBehavior.hpp
-)
 set(GENERATION_SRC
     src/generation/CDirChecker.cpp              src/generation/CDirChecker.h
     src/generation/CGalleryGenerator.cpp        src/generation/CGalleryGenerator.h
@@ -86,7 +81,6 @@ elseif(APPLE)
 endif()
 
 source_group(""            FILES ${CORE_SRC})
-source_group(behaviors     FILES ${BEHAVIORS_SRC})
 source_group(generation    FILES ${GENERATION_SRC})
 source_group(global        FILES ${GLOBAL_SRC})
 source_group(ui            FILES ${UI_SRC})
@@ -97,7 +91,7 @@ source_group(resources     FILES ${RESOURCES_SRC})
 # ---- Executable -------------------------------------------------------------------------------
 
 add_executable(EZWebGallery WIN32 MACOSX_BUNDLE
-    ${CORE_SRC} ${BEHAVIORS_SRC} ${GENERATION_SRC} ${GLOBAL_SRC} ${UI_SRC} ${WIDGETS_SRC}
+    ${CORE_SRC} ${GENERATION_SRC} ${GLOBAL_SRC} ${UI_SRC} ${WIDGETS_SRC}
     ${RESOURCES_SRC}
 )
 if(UNIX AND NOT APPLE)

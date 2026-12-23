@@ -71,7 +71,6 @@ public slots:
     bool generateFileStructure( );          //retour: true si tout c'est bien pass
     int  generatePhotos( );                  //retour: Nombre photos dont le traitement est plannifi
     bool generateJsFiles( );
-    bool optionnalBehaviors();
     bool skinning( );
 
 private slots:
@@ -112,7 +111,6 @@ private:
         GeneratingFileStructure,
         GeneratingPhotos,
         GeneratingJSFiles,
-        OptionalBehaviors,
         Skinning,
         Abording
     };
