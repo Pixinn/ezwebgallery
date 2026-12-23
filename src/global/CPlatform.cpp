@@ -36,6 +36,7 @@
 
 #include "CPlatform.h"
 #include "builddate.h"
+#include "buildcommit.h"
 
 /*************************** VARIABLES STATIQUES ****************/
 const QRegularExpression CPlatform::m_forbiddenCharacters = QRegularExpression("[ '<>.%/\\*|\"()&:?]"); //Les caractères interdits du filesystem
@@ -61,6 +62,19 @@ QString CPlatform::revision()
     buildDate = buildDate.left( buildDate.indexOf(" ") );
 
     return buildDate;
+}
+
+
+
+/**************************
+* commit()
+* ----------
+* Returns the first 8 characters of the git commit the application was built from.
+* Empty if it was unknown at build time.
+***************************/
+QString CPlatform::commit()
+{
+    return QString( BUILD_COMMIT );
 }
 
 

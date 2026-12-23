@@ -716,10 +716,14 @@ void MainWin::showManual( )
 
 void MainWin::about( )
 {
+    //The commit is in the text: macOS does not display the title
+    const QString commit = CPlatform::commit();
+    QString text = CPlatform::readTranslatedTextFile( "about.html" );
+    text.replace( "[COMMIT]", commit.isEmpty() ? QString("-") : commit );
 
     QMessageBox::about( this,
                         tr("About EZWebGallery - build date: ") + CPlatform::revision(),
-                        CPlatform::readTranslatedTextFile( "about.html" ));
+                        text );
 
 }
 

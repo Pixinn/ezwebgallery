@@ -118,6 +118,17 @@ add_custom_target(ezwg_builddate
     COMMENT "Updating builddate.h")
 add_dependencies(EZWebGallery ezwg_builddate)
 
+# buildcommit.h, rewritten when the git commit changes (cmake/BuildCommit.cmake)
+find_package(Git QUIET)
+add_custom_target(ezwg_buildcommit
+    COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DGIT=${GIT_EXECUTABLE}
+            -DOUTPUT=${EZWG_GENERATED_DIR}/buildcommit.h
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/BuildCommit.cmake
+    BYPRODUCTS ${EZWG_GENERATED_DIR}/buildcommit.h
+    COMMENT "Updating buildcommit.h"
+    VERBATIM)
+add_dependencies(EZWebGallery ezwg_buildcommit)
+
 target_include_directories(EZWebGallery PRIVATE
     src
     src/generation

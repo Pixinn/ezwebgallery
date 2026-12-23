@@ -47,6 +47,7 @@ public:
     static QString resourceDirPath( void );
     static QString skinDirPath();               //Renvoie le rpertoire o se situent les skin fournies
     static QString revision();
+    static QString commit();                    //First 8 characters of the git commit it was built from. Empty if unknown
     static unsigned int revisionInt();       //Renvoie la rvision du projet
     static int buildDate();        //Renvoie la date de compilation
     static QString language();                  //Renvoie la langue de l'ui
