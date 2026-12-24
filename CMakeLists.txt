@@ -129,13 +129,14 @@ add_custom_target(ezwg_buildcommit
     VERBATIM)
 add_dependencies(EZWebGallery ezwg_buildcommit)
 
+# The generated headers first: a src/builddate.h left by the former Visual Studio build must not be used
 target_include_directories(EZWebGallery PRIVATE
+    ${EZWG_GENERATED_DIR}
     src
     src/generation
     src/widgets
     src/ui
     src/global
-    ${EZWG_GENERATED_DIR}
 )
 
 # The help, in the resources: qrc:/help/index.html, and qrc:/help/fr/index.html in French. Every file of docs, images included.
