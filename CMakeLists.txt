@@ -139,12 +139,12 @@ target_include_directories(EZWebGallery PRIVATE
     src/global
 )
 
-# The help, in the resources: qrc:/help/index.html, and qrc:/help/fr/index.html in French. Every file of docs, images included.
+# The help, in the resources: qrc:/help/index.html, and qrc:/help/fr/index.html in French. Every file of the folder help, images included.
 file(GLOB EZWG_HELP_FILES CONFIGURE_DEPENDS
-    RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/docs
-    docs/*.html docs/*.css docs/images/* docs/fr/*.html)
-list(TRANSFORM EZWG_HELP_FILES PREPEND docs/)
-qt_add_resources(EZWebGallery "help" PREFIX "/help" BASE docs FILES ${EZWG_HELP_FILES})
+    RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/help
+    help/*.html help/*.css help/images/* help/fr/*.html)
+list(TRANSFORM EZWG_HELP_FILES PREPEND help/)
+qt_add_resources(EZWebGallery "help" PREFIX "/help" BASE help FILES ${EZWG_HELP_FILES})
 
 target_link_libraries(EZWebGallery PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Xml Qt6::Svg Qt6::WebEngineWidgets
