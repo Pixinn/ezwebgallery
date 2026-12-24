@@ -65,7 +65,8 @@ Qt WebEngine cannot be built inside the Conan cache on Windows: the paths of Chr
 longer than the compiler accepts (260 characters). `scripts/build_qt_windows.ps1` builds Conan
 Center's qt package, unchanged, from a short folder (`C:\qt6b`, or `-WorkDir <folder>`) and puts it
 in the Conan cache, where `configure.ps1` finds it. Its Python virtual environment is in
-`C:\qt6b\venv`.
+`C:\qt6b\venv`. `-Jobs <n>` limits the number of parallel compilations (all the threads by default), to
+use less memory.
 
 Once the package is in the cache, `C:\qt6b` can be deleted: deleting `build/windows`, or a new
 clone of the repository, does not rebuild Qt. Run the script again only when the Qt package

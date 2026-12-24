@@ -14,12 +14,13 @@
 # scripts need, is installed in a virtual environment (<WorkDir>\venv), not in that Python.
 # Node.js, gperf, bison and flex come from Conan. Takes hours.
 #
-# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qt6b] [-ExportOnly] [-Force]
+# Usage: scripts/build_qt_windows.ps1 [-WorkDir C:\qt6b] [-Jobs <n>] [-ExportOnly] [-Force]
+# -Jobs: maximum number of parallel compilations (default: all the threads). Fewer jobs use less memory.
 # -ExportOnly: only puts an already built Qt (in <WorkDir>\b) in the Conan cache.
 # -Force: builds Qt even if the package is already in the Conan cache.
 # The work folder can be deleted afterwards.
 
-param([string]$WorkDir = "C:\qt6b", [switch]$ExportOnly, [switch]$Force)
+param([string]$WorkDir = "C:\qt6b", [ValidateRange(0, 1024)][int]$Jobs = 0, [switch]$ExportOnly, [switch]$Force)
 
 # Exit codes are checked: with "Stop", Windows PowerShell 5.1 aborts on anything conan writes to stderr
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
@@ -87,6 +88,12 @@ $buildDir = Join-Path $WorkDir "b"
 $venvPythonCMake = $venvPython.Replace("\", "/")
 $common = @("--version", $version, "--output-folder", $buildDir, "--settings", "build_type=Release",
             "-c", "tools.cmake.cmaketoolchain:extra_variables={'Python3_EXECUTABLE': '$venvPythonCMake'}") + $optionArgs
+if ($Jobs -gt 0) {
+    # Two limits: Conan's for Qt's own ninja, and NINJAFLAGS for the second ninja it runs to build
+    # Chromium, which does not get the first one's -j (see qtwebengine/cmake/Functions.cmake)
+    $common += @("-c", "tools.build:jobs=$Jobs")
+    $env:NINJAFLAGS = "-j$Jobs"
+}
 
 if (-not $ExportOnly) {
     # Qt's sources, downloaded and patched once
