@@ -81,6 +81,7 @@ protected:
 private:
     void openSession( const QString &);
     void newSession( void );
+    void setGalleryAvailable( bool ); //Is the gallery of the current project generated: can it be previewed, its folder opened
     void enableAllWidgets( const QLayout&, bool );  //recursively enable/disable all widgets in a layou
     bool isUnsaved( void );          //Renvoie true si le projet n'a pas été sauvédepuis les dernières modifications
     void displayRecentFiles( void ); //Affiche la liste des fichiers rcemments ouverts
@@ -159,6 +160,7 @@ private:
     WinConfigure* m_p_configureWindow;
     WinHelp* m_p_helpWindow;
     WinPreview* m_p_winPreview;
+    bool m_galleryAvailable = false; //The gallery of the current project was generated since it was opened
     enum { eGenerating, eNotGenerating } m_stateGeneration;
     QStringList m_recentSessions;           //Liste contenant les NBMAXRECENTFILES derniers fichiers projets ouverts
     QAction *m_recentSessionsActions[NBMAXRECENTFILES];

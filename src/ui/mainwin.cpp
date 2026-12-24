@@ -198,8 +198,7 @@ void MainWin::onGalleryGenerationFinished( QList<CPhotoProperties> propertiesLis
     swapButtons( ); //Bouton "cancel" redevient "generate" et réactivation des actions
     m_ui->statusbar->showMessage( tr("Generation successfully completed."), 7000 );
 
-    m_ui->action_Preview->setEnabled(true);
-    m_ui->action_OpenGalleryFolder->setDisabled(false);
+    setGalleryAvailable( true );
     
     //Afterwards action?
     //Preview
@@ -358,8 +357,7 @@ void MainWin::init( void )
     
     //UI tweaking
     m_ui->action_SaveSession->setDisabled( true );
-    m_ui->action_Preview->setDisabled(true);
-    m_ui->action_OpenGalleryFolder->setDisabled(true);
+    setGalleryAvailable( false );
 
     bool f_lastSessionOK = false;
     //Par défaut : Nouvelle session
@@ -469,6 +467,7 @@ void MainWin::onNewSession( )
 
 void MainWin::newSession( )
 {
+        setGalleryAvailable( false );
         m_projectParameters = m_newProjectParameters;
         //Rechargement de la skin par défaut
         m_projectParameters.m_galleryConfig.skinPath = CSkinParameters::defaultSkin();
@@ -743,6 +742,7 @@ void MainWin::aboutImageMagick( )
 void MainWin::sessionLoaded( QString fileLoaded )
 {
     QSettings settings;
+    setGalleryAvailable( false ); //The last gallery generated was the one of the former project
     //Setting feeder and updating photo db with new / missing files
     m_photoFeeder.setDirectory( m_projectParameters.m_galleryConfig.inputDir );
     const QStringList photoList = m_photoFeeder.getPhotoList();
@@ -1122,13 +1122,28 @@ void MainWin::information( PtrMessage info )
 }
 
 
+void MainWin::setGalleryAvailable( bool available )
+{
+    m_galleryAvailable = available;
+    m_ui->action_Preview->setEnabled( available );
+    m_ui->action_OpenGalleryFolder->setEnabled( available );
+    //The preview window displays the gallery of the former project
+    if( !available && m_p_winPreview != nullptr ) {
+        m_p_winPreview->close();
+    }
+}
+
+
 void MainWin::onPreviewGallery(void)
 {
     QString indexPath = QDir(m_projectParameters.m_galleryConfig.outputDir).absoluteFilePath("index.html");
     if (m_p_winPreview == nullptr) {
         m_p_winPreview = new WinPreview();
         connect(m_p_winPreview, SIGNAL(refresh()), this, SLOT(generateGallery()));
-        connect(m_p_winPreview, SIGNAL(enabled(bool)), this->m_ui->action_Preview, SLOT(setEnabled(bool)));
+        //A page still loading when the window is closed, for another project, must not enable the action
+        connect(m_p_winPreview, &WinPreview::enabled, this, [this](bool enabled) {
+            m_ui->action_Preview->setEnabled(enabled && m_galleryAvailable);
+        });
         connect(this, SIGNAL(generationInProgress()), m_p_winPreview, SLOT(onDisable()));
     }
     m_p_winPreview->show(indexPath);
