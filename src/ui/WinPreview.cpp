@@ -62,7 +62,9 @@ WinPreview::~WinPreview(void)
 **************************/
 void WinPreview::show( const QString& path )
 {
-    m_Url = QUrl::fromLocalFile(path);
+    const QUrl url = QUrl::fromLocalFile(path);
+    const bool isAnotherGallery = (url != m_Url);
+    m_Url = url;
     m_outDir = QFileInfo(path).dir();
     
     QMainWindow::show();
@@ -70,8 +72,11 @@ void WinPreview::show( const QString& path )
     m_ui->label_BuildingPreview->show();
     if (!m_wasShown) {
         resize(1024, 768);
-        m_webView->load(m_Url);
         m_wasShown = true;
+    }
+    //reload() would display the former gallery again, when another project was opened since
+    if (isAnotherGallery) {
+        m_webView->load(m_Url);
     }
     else {
         m_webView->reload();
