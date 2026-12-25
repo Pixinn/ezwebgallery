@@ -1,0 +1,2 @@
+# Shell scripts always with LF line endings, even on Windows: with CRLF they do not run on Linux and macOS
+*.sh text eol=lf
