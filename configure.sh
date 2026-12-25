@@ -11,10 +11,16 @@
 #
 # On macOS the Conan profile is profiles/macos (Apple Clang for the dependencies, Homebrew's LLVM
 # clang for EZWebGallery). Elsewhere it is Conan's default profile.
+#
+# On Linux, Qt is built by scripts/build_qt_linux.sh, which this script calls: it does nothing when
+# Qt is already in the Conan cache.
 # Environment variables:
 #   PYTHON        Python 3 used to create the virtual environment (default: python3)
 #   EZWG_KEEP_BUILD_FOLDERS=1  Keep the dependencies' sources and build folders in the Conan cache
-#                 (by default they are deleted once the packages are built: Qt's take tens of GB)
+#                 (by default they are deleted once the packages are built: Qt's take tens of GB).
+#                 On Linux, Qt's are in ~/.cache/ezwebgallery-qt
+#   EZWG_JOBS     Linux: maximum number of parallel compilations to build Qt (default: one per 3 GB
+#                 of available memory)
 set -euo pipefail
 
 PROFILE=()
@@ -37,6 +43,12 @@ CONAN_VERSION="$(conan --version | sed -E 's/[^0-9]*([0-9]+\.[0-9]+).*/\1/')"
 if [ "$(printf '%s\n' "2.18" "$CONAN_VERSION" | sort -V | head -n1)" != "2.18" ]; then
     echo "Conan >= 2.18 is required (found $CONAN_VERSION): upgrade it, e.g. pip install -U conan in its virtual environment"
     exit 1
+fi
+# Linux: Qt first, if it is not in the Conan cache. Built by the conan install below, its link fails
+if [ "$PLATFORM" = "linux" ]; then
+    QT_ARGS=(${EZWG_JOBS:+--jobs "$EZWG_JOBS"})
+    [ "${EZWG_KEEP_BUILD_FOLDERS:-0}" = "1" ] || QT_ARGS+=(--clean)
+    "$(dirname "$0")/scripts/build_qt_linux.sh" ${QT_ARGS[@]+"${QT_ARGS[@]}"} || { echo "The build of Qt failed"; exit 1; }
 fi
 # Python 3 with html5lib for QtWebEngine's build scripts, in a virtual environment
 VENV="$BUILD_DIR/venv"

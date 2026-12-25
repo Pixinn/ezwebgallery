@@ -10,7 +10,10 @@ import sys
 
 from conan.api.conan_api import ConanAPI
 from conan.internal.conan_app import ConanApp
-from conans.model.recipe_ref import RecipeReference
+try:
+    from conan.api.model import RecipeReference
+except ImportError:  # Older Conan 2 versions
+    from conans.model.recipe_ref import RecipeReference
 
 
 def main():

@@ -124,8 +124,8 @@ public:
     bool operator==(const t_photosConf& ); //<- METTRE A JOUR SI ON AJOUTE DES CHAMPS !!
     bool operator!=(const t_photosConf& );
     //A single file per photo, in WebP, fitting in this box
-    static const int DEFAULT_SIZE = 2560;
-    static const int DEFAULT_QUALITY = 70;
+    static constexpr int DEFAULT_SIZE = 2560;
+    static constexpr int DEFAULT_QUALITY = 70;
     int maxSizeH;
     int maxSizeW;
     int quality;

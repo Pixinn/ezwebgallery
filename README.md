@@ -89,24 +89,47 @@ installer is then built with [NSIS](https://nsis.sourceforge.io/Download): see
 ## Linux
 
 ```bash
-./configure.sh                        # Conan: dependencies for Debug and Release
+./configure.sh                        # Conan: dependencies for Debug and Release (Qt: hours)
 cmake --preset conan-release          # or conan-debug
 cmake --build --preset conan-release
 sudo cmake --install build/linux/build/Release --prefix /usr
 ```
 
 `configure.sh` creates the Python virtual environment in `build/linux/venv` and builds Qt the first
-time (hours), in the Conan cache. Qt's system requirements (X11, D-Bus... development packages)
-are installed with the system package manager, through `sudo`. This Linux build has not been
-tested yet.
+time (hours), with `scripts/build_qt_linux.sh`. Qt's system requirements (X11, D-Bus... development
+packages) are installed with the system package manager, through `sudo`. Tested on Ubuntu 24.04 (WSL2)
+with GCC 13.
 
-On Linux, EZWebGallery reads its `data` and `skins` from `/usr/share/ezwebgallery`, so it has to be
-installed (with the `/usr` prefix) to run, even a Debug build. `scripts/remove.sh` uninstalls it.
+### Running on Linux
+
+EZWebGallery needs the system's NSS library to run (not to build): QtWebEngine loads it. Without it,
+EZWebGallery does not start (`libnspr4.so: cannot open shared object file`). Install it once:
+
+```bash
+sudo apt install libnss3              # Debian, Ubuntu. Fedora, Arch: nss. openSUSE: mozilla-nss
+```
+
+The executable runs from `build/linux/build/Release` (or `Debug`), where each build stages its `data`
+and `skins`. Once installed, it reads them from `/usr/share/ezwebgallery`: install it with the `/usr`
+prefix. `scripts/remove.sh` uninstalls it.
 
 The installed binary uses the Qt libraries of the Conan cache, on the machine where it was built: it
 cannot be copied to another one as is.
 
 The Debian packaging in `debian/` has not been updated: it still describes the former qmake build.
+
+### Qt on Linux
+
+`scripts/build_qt_linux.sh` builds Conan Center's qt package in `~/.cache/ezwebgallery-qt` and puts it
+in the Conan cache. `configure.sh` runs it; it does nothing when the package is already there. Built
+directly by Conan, QtWebEngine fails to link after hours: GNU ld needs Conan Center's static
+libraries in an order that Chromium does not follow. The script patches two lines of Qt's sources to
+group them; the recipe is unchanged.
+
+Chromium needs 2 to 3 GB of memory per parallel compilation: by default there is one per 3 GB of
+available memory. `EZWG_JOBS=<n> ./configure.sh` sets another limit. Run `configure.sh` again to resume
+an interrupted build. As on macOS, the sources and build folders are deleted after a successful
+build, unless `EZWG_KEEP_BUILD_FOLDERS=1`. The script can also be run alone: see `--help`.
 
 ## macOS
 

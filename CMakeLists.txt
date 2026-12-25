@@ -211,27 +211,25 @@ add_custom_target(ezwg_minjs DEPENDS ${EZWG_MINJS_DIR}/ezwg-min.js)
 add_dependencies(EZWebGallery ezwg_minjs)
 
 
-# ---- Windows, macOS: data and skins in the build tree -----------------------------------------
-# Where the executable finds them (CPlatform): next to it on Windows, in the bundle's Resources
-# directory on macOS. A target of its own, run on every build: a POST_BUILD command only runs when
+# ---- Data and skins in the build tree ---------------------------------------------------------
+# Where the executable finds them (CPlatform): next to it on Windows and Linux, in the bundle's
+# Resources directory on macOS. A target of its own, run on every build: a POST_BUILD command only runs when
 # the executable is linked, so a change in web/ or skins/ alone would not be staged.
 # On macOS, Qt is not copied into the bundle, which uses it from the Conan cache (rpath): it only
 # runs on the machine where it was built. scripts/make_dmg.sh makes a self-contained one.
 
-if(WIN32 OR APPLE)
-    if(WIN32)
-        set(EZWG_STAGE_DIR $<TARGET_FILE_DIR:EZWebGallery>)
-    else()
-        set(EZWG_STAGE_DIR $<TARGET_BUNDLE_CONTENT_DIR:EZWebGallery>/Resources)
-    endif()
-    add_custom_target(ezwg_stagedata
-        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
-                -DDEST=${EZWG_STAGE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
-        COMMENT "Staging data and skins"
-        VERBATIM)
-    add_dependencies(ezwg_stagedata ezwg_minjs)
-    add_dependencies(EZWebGallery ezwg_stagedata)
+if(APPLE)
+    set(EZWG_STAGE_DIR $<TARGET_BUNDLE_CONTENT_DIR:EZWebGallery>/Resources)
+else()
+    set(EZWG_STAGE_DIR $<TARGET_FILE_DIR:EZWebGallery>)
 endif()
+add_custom_target(ezwg_stagedata
+    COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DMINJS_DIR=${EZWG_MINJS_DIR}
+            -DDEST=${EZWG_STAGE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageData.cmake
+    COMMENT "Staging data and skins"
+    VERBATIM)
+add_dependencies(ezwg_stagedata ezwg_minjs)
+add_dependencies(EZWebGallery ezwg_stagedata)
 
 
 # ---- Windows: a runnable build tree -----------------------------------------------------------

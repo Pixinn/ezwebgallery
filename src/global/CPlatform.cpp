@@ -179,6 +179,24 @@ QString CPlatform::bundleResourcesPath()
 #endif
 
 
+#if !defined(Q_OS_WIN32) && !defined(Q_OS_MACOS)
+/**************************
+* sharedDirPath()
+* ----------
+* Linux: the directory holding "data" and "skins". The executable's own when the build staged them
+* there (build tree), otherwise the one they are installed in.
+***************************/
+static QString sharedDirPath()
+{
+    const QDir exeDir( QCoreApplication::applicationDirPath() );
+    if( exeDir.exists( "data/index.html" ) && exeDir.exists( "skins/default.skin" ) ) {
+        return exeDir.absolutePath();
+    }
+    return QString("/usr/share/ezwebgallery");
+}
+#endif
+
+
 /**************************
 * skinDirPath()
 * ----------
@@ -191,7 +209,7 @@ QString CPlatform::skinDirPath()
 #elif defined(Q_OS_MACOS)
     return bundleResourcesPath() + QString("/skins");
 #else
-    return QString("/usr/share/ezwebgallery/skins");
+    return sharedDirPath() + QString("/skins");
 #endif
 }
 
@@ -208,7 +226,7 @@ QString CPlatform::resourceDirPath( void )
 #elif defined(Q_OS_MACOS)
     return bundleResourcesPath() + QString("/data");
 #else
-    return QString("/usr/share/ezwebgallery/data");
+    return sharedDirPath() + QString("/data");
 #endif
 }
 

@@ -52,6 +52,11 @@ class EZWebGallery(ConanFile):
     def configure(self):
         if self.settings.os == "Linux":
             self.options["qt"].with_dbus = True  # Required by qtwebengine on Linux
+            # Required by qtwebengine on Linux: Conan Center's nss only builds as a shared library
+            self.options["nss"].shared = True
+            self.options["nspr"].shared = True
+            # nss, the only user of sqlite3, links it without libm, which these functions need
+            self.options["sqlite3"].enable_math_functions = False
 
     def requirements(self):
         # 6.11: its QtWebEngine finds Xcode 26's Metal toolchain, a separate download since Xcode 26
@@ -62,6 +67,9 @@ class EZWebGallery(ConanFile):
             self.requires("imagemagick-windows/7.1.2-35")
         else:
             self.requires("imagemagick/7.1.2.35")
+        if self.settings.os == "Linux":
+            # Conan Center's qt asks for 2022.2, and libxft (imagemagick's pango) for 2024.1
+            self.requires("xorg-proto/2024.1", override=True)
 
     def layout(self):
         cmake_layout(self)
