@@ -285,7 +285,7 @@ void WinSkinDesigner::onOpenRecentSkin( )
             }
             //Le fichier ouvert a t insr, par le slot skinLoaded, dans la liste des derniers fichiers.
             //Utilisation de cette liste pour mise  jour du dernier rpertoire utilis.
-            QString lastFile = m_recentSkins.first();
+            QString lastFile = m_recentSkins.value(0);
             if( QFileInfo(lastFile).isFile() ){
                 m_lastSelectedDir = QFileInfo(lastFile).absolutePath();
             }
@@ -337,7 +337,7 @@ void WinSkinDesigner::onOpenSkin( )
 
         //Le fichier ouvert a t insr, par le slot skinLoaded, dans la liste des derniers fichiers.
         //Utilisation de cette liste pour mise  jour du dernier rpertoire utilis.
-        lastDir = m_recentSkins.first();
+        lastDir = m_recentSkins.value(0);
         if( QFileInfo(lastDir).isFile() ){
             m_lastSelectedDir = QFileInfo(lastDir).absolutePath();
         }
@@ -351,7 +351,7 @@ bool WinSkinDesigner::onSaveSkinAs( )
 {
     QString skinFileName = QFileDialog::getSaveFileName(this,
                                                         tr("Choose a file to save your skin."),
-                                                        m_recentSkins.first(),
+                                                        m_recentSkins.value(0),
                                                         tr("Skin Files")+QString(" *")+QString(SKINSESSIONEXTENSION));
     return saveSkinFile( skinFileName );
 }
@@ -360,7 +360,7 @@ bool WinSkinDesigner::onSaveSkinAs( )
 //Sinon appelle saveAs
 bool WinSkinDesigner::onSaveSkin()
 {
-    QString skinFileName = m_recentSkins.first();
+    QString skinFileName = m_recentSkins.value(0);
     if( !skinFileName.isEmpty()
         && QFileInfo( skinFileName ).exists()
         && m_ui->action_Save->isEnabled() ){
@@ -471,7 +471,7 @@ void WinSkinDesigner::skinSaved( QString fileLoaded )
 
     //Le fichier ouvert vient d'tre insr dans la liste des fichiers rcents.
     //Utilisation de cette liste pour mise  jour du dernier rpertoire utilis.
-    QString lastFile = m_recentSkins.first();
+    QString lastFile = m_recentSkins.value(0);
     if( QFileInfo(lastFile).isFile() ){
         m_lastSelectedDir = QFileInfo(lastFile).absolutePath();
     }

@@ -305,6 +305,7 @@ void CPhotoProcessor::run()
             m_generatedParameters.setExitStatus( failure );
             m_generatedParameters.setPhotoProperties( m_photoProperties);
             emit processCompleted( m_generatedParameters );
+            return;
     }  
 
     // Success !
