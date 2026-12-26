@@ -4,6 +4,7 @@
 ;/////////
 !include LogicLib.nsh       ; Use more familiar flow control
 !include x64.nsh
+!include Win\COM.nsh           ; IShellLink, to read the target of a shortcut
 
 !include .\version.nsh
 
@@ -140,6 +141,31 @@ FunctionEnd
 
 
 
+; The desktop shortcut is shared by all the installed versions: it is only deleted if it launches the
+; version being uninstalled. When its target can't be read, it is kept.
+Function un.DeleteDesktopShortcut
+
+    StrCpy $2 "" ; target of the shortcut
+    !insertmacro ComHlpr_CreateInProcInstance ${CLSID_ShellLink} ${IID_IShellLink} r0 ""
+    ${If} $0 P<> 0
+        ${IUnknown::QueryInterface} $0 '("${IID_IPersistFile}",.r1)'
+        ${If} $1 P<> 0
+            ${IPersistFile::Load} $1 '("$DESKTOP\EZWebGallery.lnk",${STGM_READ}).r3'
+            ${If} $3 = 0
+                ${IShellLink::GetPath} $0 '(.r2,${NSIS_MAX_STRLEN},p0,0)'
+            ${EndIf}
+            ${IUnknown::Release} $1 ""
+        ${EndIf}
+        ${IUnknown::Release} $0 ""
+    ${EndIf}
+
+    ${If} $2 == "$INSTDIR\EZWebGallery.exe" ; not case sensitive
+        Delete "$DESKTOP\EZWebGallery.lnk"
+    ${EndIf}
+
+FunctionEnd
+
+
 Section "Uninstall"
   
   ; Remove registry keys
@@ -186,7 +212,7 @@ Section "Uninstall"
   
   ; Remove shortcuts, if any
   Delete "$SMPROGRAMS\EZWebGallery\${BUILD_DATE}\*.*"
-  Delete "$DESKTOP\EZWebGallery.lnk"
+  Call un.DeleteDesktopShortcut
 
   ; Remove directories used
   RMDir /r "$SMPROGRAMS\EZWebGallery\${BUILD_DATE}"
