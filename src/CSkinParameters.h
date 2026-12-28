@@ -90,7 +90,6 @@ public:
     //Pour calculs
     unsigned int thumbImgBorderSize;
     unsigned int thumbBoxBorderSize;
-    unsigned int photoPaddingSize;
 
     //Boutons
     enum Buttons{ //Sert  passer un paramtre  la fonction buttonImage( int )

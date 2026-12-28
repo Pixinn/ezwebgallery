@@ -78,7 +78,6 @@ CSkinParameters& CSkinParameters::operator=(const CSkinParameters &source)
     {
         this->thumbImgBorderSize = source.thumbImgBorderSize;
         this->thumbBoxBorderSize = source.thumbBoxBorderSize;
-        this->photoPaddingSize = source.photoPaddingSize;
         this->m_name = source.m_name;
         this->m_resourcesPath = source.m_resourcesPath;
         this->m_p_ui = source.m_p_ui;
@@ -101,7 +100,6 @@ bool CSkinParameters::operator==( const CSkinParameters &source)
 {
     if( this->thumbImgBorderSize != source.thumbImgBorderSize ){    return false;   }
     if( this->thumbBoxBorderSize != source.thumbBoxBorderSize ){    return false;   }
-    if( this->photoPaddingSize != source.photoPaddingSize ){    return false;   }
     if( this->m_name != source.m_name ){    return false;   }
     if( this->m_resourcesPath != source.m_resourcesPath ){    return false;   }
     if( this->m_resources != source.m_resources ){    return false;   }
@@ -250,10 +248,9 @@ void CSkinParameters::fromUi( )
         photoFrame.setProperty( QString("padding"), QString::number(m_p_ui->spinBox_PhotoFraming_Width->value()) + QString("px") );
     m_styleSheet.addSelection( photoFrame );
     //Framing - classe (runtime) mainphoto - Permet de controler la petite bordure autour de la photo (padding dans la gui)
-    photoPaddingSize = m_p_ui->spinBox_PhotoFraming_PaddingWidth->value();
     CCssSelection photoPadding( QString( ".mainPhoto" ) );
         photoPadding.setProperty( QString("border-color"), m_p_ui->cColorPicker_PhotoFraming_PaddingColor->value() );
-        photoPadding.setProperty( QString("border-width"), QString::number(photoPaddingSize) + QString("px") );
+        photoPadding.setProperty( QString("border-width"), QString::number(m_p_ui->spinBox_PhotoFraming_PaddingWidth->value()) + QString("px") );
     m_styleSheet.addSelection( photoPadding );
 
     //Légendes
@@ -315,20 +312,9 @@ void CSkinParameters::fromDomDocument( QDomDocument &document )
     }
     this->thumbBoxBorderSize = thumbSpacing.property("border-width").remove("px").toInt();
     selectors.clear();
-    selectors << ".mainPhoto";
-    CCssSelection photoPadding = m_styleSheet.selection( selectors );
-    this->photoPaddingSize = photoPadding.property("border-width").remove("px").toInt();
-    selectors.clear();
     selectors << ".thumbBox" << "img";
     CCssSelection thumbnail = m_styleSheet.selection( selectors );
     this->thumbImgBorderSize = thumbnail.property("border-width").remove("px").toInt();
-    selectors.clear();
-    selectors << ".thumbsWrapper";
-    CCssSelection thumbsMosaic = m_styleSheet.selection( selectors );
-    //Update toolbar's style
-    selectors.clear();
-    selectors << "div#cadrePhoto";
-    CCssSelection photoFrame = m_styleSheet.selection( selectors );
     //Properties
     setName( rootAttributes.namedItem( "name" ).nodeValue() );
     QDomElement miscProperties = root.firstChildElement( "properties" );

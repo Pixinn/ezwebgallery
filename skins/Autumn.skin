@@ -6,23 +6,6 @@
             <border-width>6px</border-width>
             <ezwg-background-color-disabled>true</ezwg-background-color-disabled>
         </Selection>
-        <Selection selector="#progressbar">
-            <background-color>#5f5950</background-color>
-            <border-color>#562e07</border-color>
-            <border-width>2px</border-width>
-            <color>#ebe7e3</color>
-            <Selection selector="div.progress">
-                <background-color>#f9ebd2</background-color>
-                <color>#2b251b</color>
-            </Selection>
-        </Selection>
-        <Selection selector="#progressbarWrapper">
-            <background-color>#d4bf9a</background-color>
-            <border-color>#632900</border-color>
-            <border-width>7px</border-width>
-            <color>#000000</color>
-            <font-family>Arial, Helvetica, "Liberation Sans", FreeSans, sans-serif</font-family>
-        </Selection>
         <Selection selector="#screenIndex">
             <background-color>#cfad76</background-color>
             <background-image>url(../images/Leaves-Paper-Background.jpg)</background-image>

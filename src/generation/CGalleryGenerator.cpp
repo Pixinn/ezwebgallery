@@ -525,8 +525,6 @@ bool CGalleryGenerator::generateJsFiles( )
     Object& maxSize = jsonPhotosProperties.addObject( "maxSize" );
     maxSize.addNumber("width", m_feeder.getProjectParams().m_photosConfig.maxSizeW );
     maxSize.addNumber("height", m_feeder.getProjectParams().m_photosConfig.maxSizeH );
-    Object& decorationPhoto = jsonPhotosProperties.addObject( "decoration" );
-    decorationPhoto.addNumber( "padding", m_skinParameters.photoPaddingSize );
 
 
     // -- photo properties

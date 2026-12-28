@@ -6,23 +6,6 @@
             <border-width>11px</border-width>
             <ezwg-background-color-disabled>true</ezwg-background-color-disabled>
         </Selection>
-        <Selection selector="#progressbar">
-            <background-color>#a79e9e</background-color>
-            <border-color>#000000</border-color>
-            <border-width>2px</border-width>
-            <color>#343332</color>
-            <Selection selector="div.progress">
-                <background-color>#464646</background-color>
-                <color>#f7f7f7</color>
-            </Selection>
-        </Selection>
-        <Selection selector="#progressbarWrapper">
-            <background-color>#f3f3f3</background-color>
-            <border-color>#000000</border-color>
-            <border-width>4px</border-width>
-            <color>#000000</color>
-            <font-family>Georgia, "DejaVu Serif", Norasi, serif</font-family>
-        </Selection>
         <Selection selector="#screenIndex">
             <background-color>#edeef0</background-color>
             <background-image>url(../images/WhitePaper.jpg)</background-image>
