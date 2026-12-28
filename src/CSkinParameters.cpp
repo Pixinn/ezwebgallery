@@ -221,14 +221,9 @@ void CSkinParameters::fromUi( )
         if (!m_p_ui->checkBox_Mosaic_SpacingTransparent->isChecked()) {
           thumbSpacing.setProperty(QString("border-color"), m_p_ui->cColorPicker_Mosaic_SpacingColor->value());
         }
-        else { // same as the mosaic's background
+        else { // the mosaic's background shows through
           thumbSpacing.setProperty(QString("ezwg-transparent"), "true");
-          if (m_p_ui->checkBox_Mosaic_BckgColor_Enabled->isChecked()) {
-            thumbSpacing.setProperty(QString("background-color"), m_p_ui->cColorPicker_Mosaic_BckgColor->value());
-          }
-          else {
-            thumbSpacing.setProperty(QString("border-image"), mosaic_img_bckg);           
-          }
+          thumbSpacing.setProperty(QString("border-color"), "transparent");
         }
     //.thumbBox img -> thumbnail
     CCssSelection thumbnail( QString("img"));
@@ -307,6 +302,17 @@ void CSkinParameters::fromDomDocument( QDomDocument &document )
     QStringList selectors;
     selectors << ".thumbBox";
     CCssSelection thumbSpacing = m_styleSheet.selection( selectors );
+    if( thumbSpacing.property("ezwg-transparent") == "true" ) {
+        // The skins saved before painted the mosaic's background on the thumbnails instead, without a border color
+        CCssSelection transparentSpacing( thumbSpacing.selector() );
+        transparentSpacing.setProperty( "ezwg-transparent", "true" );
+        transparentSpacing.setProperty( "border-width", thumbSpacing.property("border-width") );
+        transparentSpacing.setProperty( "border-color", "transparent" );
+        foreach( CCssSelection subSelection, thumbSpacing.selections() ) {
+            transparentSpacing.addSubSelection( subSelection );
+        }
+        m_styleSheet.addSelection( transparentSpacing );
+    }
     this->thumbBoxBorderSize = thumbSpacing.property("border-width").remove("px").toInt();
     selectors.clear();
     selectors << ".mainPhoto";
