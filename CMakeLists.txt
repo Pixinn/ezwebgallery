@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.26)
 
+# The oldest macOS EZWebGallery runs on: for the compiler, and in the bundle's Info.plist. Without it,
+# the executable would require the version of the Mac it is built on. Ignored on the other platforms.
+set(CMAKE_OSX_DEPLOYMENT_TARGET 15.0)
+
 project(EZWebGallery VERSION 0.65 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
