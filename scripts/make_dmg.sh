@@ -41,7 +41,9 @@ NOTARY_PROFILE="${EZWG_NOTARY_PROFILE:-}"
 # ---- Build
 cd "$ROOT"
 cmake --preset conan-release
-cmake --build --preset conan-release
+# Everything is compiled again: make can miss a header changed just after a build (switching commits), and
+# the app would then crash. Not a bare --parallel: make would start all the compilations at once.
+cmake --build --preset conan-release --clean-first --parallel "$(sysctl -n hw.ncpu)"
 
 [[ -d "$BUILD_DIR/EZWebGallery.app" ]] || die "$BUILD_DIR/EZWebGallery.app not found"
 QT_BIN_DIR="$(sed -n 's/^EZWG_QT_BIN_DIR:[A-Z]*=//p' "$BUILD_DIR/CMakeCache.txt")"
