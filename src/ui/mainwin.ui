@@ -1924,7 +1924,7 @@ Use it if photos were added or removed.</string>
     <string>About ImageMagick</string>
    </property>
    <property name="menuRole">
-    <enum>QAction::NoRole</enum>
+    <enum>QAction::ApplicationSpecificRole</enum>
    </property>
   </action>
   <action name="action_OnlineManual">
