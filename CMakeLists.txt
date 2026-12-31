@@ -82,6 +82,9 @@ elseif(APPLE)
     set(EZWG_ICNS src/resources/macos/EZWebGallery.icns)
     set_source_files_properties(${EZWG_ICNS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
     list(APPEND RESOURCES_SRC ${EZWG_ICNS})
+    # Objective-C++, compiled by the C++ compiler
+    list(APPEND UI_SRC src/ui/MacAppMenu.mm src/ui/MacAppMenu.h)
+    set_source_files_properties(src/ui/MacAppMenu.mm PROPERTIES COMPILE_OPTIONS -fobjc-arc)
 endif()
 
 source_group(""            FILES ${CORE_SRC})
@@ -154,6 +157,9 @@ target_link_libraries(EZWebGallery PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Xml Qt6::Svg Qt6::WebEngineWidgets
     imagemagick::Magick++
 )
+if(APPLE)
+    target_link_libraries(EZWebGallery PRIVATE "-framework AppKit")
+endif()
 
 if(MSVC)
     target_compile_definitions(EZWebGallery PRIVATE UNICODE _UNICODE _SCL_SECURE_NO_WARNINGS)

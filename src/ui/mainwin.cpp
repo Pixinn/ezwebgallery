@@ -47,6 +47,9 @@
 #include "CError.h"
 #include "CMessage.h"
 #include "CLogger.h"
+#ifdef Q_OS_MACOS
+#include "MacAppMenu.h"
+#endif
 
 using namespace std;
 
@@ -283,6 +286,9 @@ MainWin::MainWin( CGalleryGenerator &galleryGenerator, CProjectParameters& proje
     connect( this->m_ui->action_About, SIGNAL(triggered()), this, SLOT(about()));
     connect( this->m_ui->action_AboutQt, SIGNAL(triggered()), qApp, SLOT(aboutQt()));
     connect( this->m_ui->action_AboutImageMagick, SIGNAL(triggered()), this, SLOT(aboutImageMagick()));   
+#ifdef Q_OS_MACOS
+    MacAppMenu::keepWithAbout( this->m_ui->action_AboutImageMagick );
+#endif
     //Répertoire source
     connect( this->m_ui->pushButton_SourceFolder, SIGNAL(clicked()), this, SLOT(choosePhotosDir()));
     connect( this->m_ui->lineEdit_SourceFolder, SIGNAL(editingFinished()), this, SLOT(choosePhotosDirManually()));
