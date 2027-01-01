@@ -580,7 +580,8 @@ void MainWin::openSession( const QString &sessionFile )
     else //Erreur de chargement de la session
     {   
         CLogger::getInstance().log( PtrMessage(new CError( "[Session]", sessionFile + " not loaded" )) );
-        QMessageBox* alertBox = new QMessageBox( QMessageBox::Critical, tr("Error"), CError::error(CError::FileOpening), QMessageBox::Close);
+        const CError::e_errors error = QFileInfo::exists( sessionFile ) ? CError::FileOpening : CError::FileNotFound;
+        QMessageBox* alertBox = new QMessageBox( QMessageBox::Critical, tr("Error"), CError::error(error), QMessageBox::Close);
         alertBox->setDetailedText( sessionFile );
         alertBox->exec();
         delete alertBox;

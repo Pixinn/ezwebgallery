@@ -36,6 +36,7 @@ public:
         Internal,
         FileSaving,
         FileOpening,
+        FileNotFound,
         FileCreation,
         DirectoryCreation,
         InvalidDirectory,

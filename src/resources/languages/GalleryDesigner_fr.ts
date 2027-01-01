@@ -1917,6 +1917,11 @@ Appuyez sur ce bouton si des photos ont été ajoutées ou retirées.</translati
     </message>
     <message>
         <location filename="../../global/CError.cpp" line="48"/>
+        <source>The file does not exist. </source>
+        <translation>Le fichier n&apos;existe pas. </translation>
+    </message>
+    <message>
+        <location filename="../../global/CError.cpp" line="48"/>
         <source>An error occured while creating the file. </source>
         <translation>Une erreur est survenue lors de la création du fichier. </translation>
     </message>

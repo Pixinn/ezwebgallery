@@ -1869,6 +1869,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../../global/CError.cpp" line="48"/>
+        <source>The file does not exist. </source>
+        <translation>The file does not exist. </translation>
+    </message>
+    <message>
+        <location filename="../../global/CError.cpp" line="48"/>
         <source>An error occured while creating the file. </source>
         <translation>An error occured while creating the file. </translation>
     </message>

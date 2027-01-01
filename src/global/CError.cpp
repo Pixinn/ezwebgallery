@@ -44,6 +44,9 @@ QString CError::error( e_errors error )
         case FileOpening:
             returnedError = QObject::tr("An error occured while opening the file. ");
             break;
+        case FileNotFound:
+            returnedError = QObject::tr("The file does not exist. ");
+            break;
         case FileCreation:
             returnedError = QObject::tr("An error occured while creating the file. ");
             break;
