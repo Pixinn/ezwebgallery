@@ -43,7 +43,7 @@ public:
 public slots:
     void computeAverageColor( );
 protected:
-    void mousePressEvent(QMouseEvent *);
+    void mousePressEvent(QMouseEvent *) override;
     void changeEvent(QEvent *) override;	
 private:
     void chooseImage( );    

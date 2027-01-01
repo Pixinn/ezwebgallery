@@ -163,6 +163,12 @@ target_link_libraries(EZWebGallery PRIVATE
 )
 if(APPLE)
     target_link_libraries(EZWebGallery PRIVATE "-framework AppKit")
+    # Several dependencies need the same static libraries: harmless, but Xcode 15 and later warn about it
+    include(CheckLinkerFlag)
+    check_linker_flag(CXX "-Wl,-no_warn_duplicate_libraries" EZWG_HAS_NO_WARN_DUPLICATE_LIBRARIES)
+    if(EZWG_HAS_NO_WARN_DUPLICATE_LIBRARIES)
+        target_link_options(EZWebGallery PRIVATE "-Wl,-no_warn_duplicate_libraries")
+    endif()
 endif()
 
 if(MSVC)
@@ -196,6 +202,14 @@ if(NOT EZWG_JAVA_EXECUTABLE)
     set(EZWG_JAVA_EXECUTABLE "${Java_JAVA_EXECUTABLE}")
 endif()
 message(STATUS "Java for Closure Compiler: ${EZWG_JAVA_EXECUTABLE}")
+# Closure Compiler uses sun.misc.Unsafe, which the recent Java versions warn about. The older ones do not
+# know this option, and would refuse to start.
+set(EZWG_JAVA_OPTIONS --sun-misc-unsafe-memory-access=allow)
+execute_process(COMMAND "${EZWG_JAVA_EXECUTABLE}" ${EZWG_JAVA_OPTIONS} -version
+                RESULT_VARIABLE status OUTPUT_QUIET ERROR_QUIET)
+if(NOT status EQUAL 0)
+    set(EZWG_JAVA_OPTIONS)
+endif()
 # The newest release that runs on Java 11: the later ones require Java 21.
 set(EZWG_CLOSURE_JAR "${CMAKE_CURRENT_SOURCE_DIR}/tools/closure/closure-compiler-v20240317.jar")
 
@@ -212,7 +226,7 @@ endforeach()
 add_custom_command(
     OUTPUT ${EZWG_MINJS_DIR}/ezwg-min.js ${EZWG_MINJS_DIR}/ezwg-min.js.map
     COMMAND ${CMAKE_COMMAND} -E make_directory ${EZWG_MINJS_DIR}
-    COMMAND ${EZWG_JAVA_EXECUTABLE} -jar ${EZWG_CLOSURE_JAR}
+    COMMAND ${EZWG_JAVA_EXECUTABLE} ${EZWG_JAVA_OPTIONS} -jar ${EZWG_CLOSURE_JAR}
             # The gallery targets current browsers: ES2017 in and out, nothing is transpiled
             --language_in=ECMASCRIPT_2017 --language_out=ECMASCRIPT_2017
             ${closure_js_args}

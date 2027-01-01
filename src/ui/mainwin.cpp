@@ -736,7 +736,9 @@ void MainWin::about( )
 void MainWin::aboutImageMagick( )
 {
     QFile fileToRead( ":/text/aboutImageMagick.html" );
-    fileToRead.open(QIODevice::ReadOnly | QIODevice::Text);
+    if( !fileToRead.open(QIODevice::ReadOnly | QIODevice::Text) ) {
+        return;
+    }
     QTextStream textStream( &fileToRead );
     textStream.setEncoding(QStringConverter::Utf8);
     QMessageBox::about(this, tr("About ImageMagick"),

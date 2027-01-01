@@ -376,7 +376,10 @@ QString CPlatform::readTranslatedTextFile( const QString &baseName )
         delete fileToRead;
         fileToRead = new QFile( enFileName );
     }
-    fileToRead->open(QIODevice::ReadOnly | QIODevice::Text);
+    if( !fileToRead->open(QIODevice::ReadOnly | QIODevice::Text) ) {
+        delete fileToRead;
+        return QString();
+    }
     QTextStream textStream( fileToRead );
     textStream.setEncoding(QStringConverter::Utf8);
     QString returnedValue = textStream.readAll();

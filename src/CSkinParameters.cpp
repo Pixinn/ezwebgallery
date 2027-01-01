@@ -631,8 +631,7 @@ bool CSkinParameters::copyResources( QDir outputDir )
 bool CSkinParameters::load( const QString &skinFileName )
 {
     QDomDocument skinDoc;
-    QString* errorMsg = new QString();
-    int ln, col;
+    QDomDocument::ParseResult parsing;
     QString skinFileNameCopy = skinFileName;
     QFile skinFile( skinFileName );
 
@@ -641,19 +640,17 @@ bool CSkinParameters::load( const QString &skinFileName )
         return false;
     }
 
-    if( skinFile.open( QIODevice::ReadOnly ) && skinDoc.setContent( &skinFile, false, errorMsg, &ln, &col ) )
+    if( skinFile.open( QIODevice::ReadOnly ) && ( parsing = skinDoc.setContent( &skinFile ) ) )
     {
         m_resourcesPath = skinFileNameCopy.remove(SKINSESSIONEXTENSION) + QString("_files/");
         m_filePath = skinFileName;
         fromDomDocument( skinDoc );
         emit skinOpened( skinFileName );
         emit nameChanged( m_name );
-        delete errorMsg;
         return true;
     }
     else{
-        m_lastErrors.append( CError( tr("An error occurred while loading the skin file ") + skinFileName, *errorMsg) );
-        delete errorMsg;
+        m_lastErrors.append( CError( tr("An error occurred while loading the skin file ") + skinFileName, parsing.errorMessage) );
         return false;
     }
 

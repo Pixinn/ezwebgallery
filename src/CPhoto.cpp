@@ -696,8 +696,7 @@ static Blob sRGBProfile( )
 {
     static const QByteArray data = []() {
         QFile file( ":/icc/sRGB.icc" );
-        file.open( QIODevice::ReadOnly );
-        return file.readAll();
+        return file.open( QIODevice::ReadOnly ) ? file.readAll() : QByteArray();
     }();
     return Blob( data.constData(), static_cast<size_t>( data.size() ) );
 }

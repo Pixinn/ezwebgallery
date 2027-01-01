@@ -102,7 +102,9 @@ CToolbarBehavior::CToolbarBehavior(  const t_Buttons& buttons ) :
     m_buttons( buttons )
 {
     QFile jsFile( ":/web/Toolbar.js" ); 
-    jsFile.open( QIODevice::Text|QIODevice::ReadOnly );
+    if( !jsFile.open( QIODevice::Text|QIODevice::ReadOnly ) ) {
+        return;
+    }
     QTextStream jsTextStream( &jsFile );
     jsTextStream.setEncoding(QStringConverter::Utf8);
     m_toolbarJs = jsTextStream.readAll();
