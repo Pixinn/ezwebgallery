@@ -114,6 +114,10 @@ if(APPLE)
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
         MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2010-2027 Christophe Meneboeuf. GNU GPL v3.")
+    # The bundle is a folder: linking the executable inside does not change its date, the one Finder displays
+    add_custom_command(TARGET EZWebGallery POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E touch $<TARGET_BUNDLE_DIR:EZWebGallery>
+        VERBATIM)
 endif()
 
 # builddate.h, rewritten when the day changes (cmake/BuildDate.cmake)
