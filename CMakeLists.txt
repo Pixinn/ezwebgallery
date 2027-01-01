@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.26)
 # the executable would require the version of the Mac it is built on. Ignored on the other platforms.
 set(CMAKE_OSX_DEPLOYMENT_TARGET 15.0)
 
-project(EZWebGallery VERSION 0.65 LANGUAGES CXX)
+project(EZWebGallery VERSION 1.00 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -113,7 +113,7 @@ if(APPLE)
         MACOSX_BUNDLE_ICON_FILE EZWebGallery.icns
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-        MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2010-2026 Christophe Meneboeuf. GNU GPL v3.")
+        MACOSX_BUNDLE_COPYRIGHT "Copyright (C) 2010-2027 Christophe Meneboeuf. GNU GPL v3.")
 endif()
 
 # builddate.h, rewritten when the day changes (cmake/BuildDate.cmake)

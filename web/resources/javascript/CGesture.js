@@ -1,6 +1,6 @@
 /*
  *  EZWebGallery:
- *  Copyright (C) 2026 Christophe Meneboeuf <christophe@xtof.info>
+ *  Copyright (C) 2027 Christophe Meneboeuf <christophe@xtof.info>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
