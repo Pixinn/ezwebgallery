@@ -20,6 +20,8 @@
 // Photo ids are 1-based.
 class CViewer
 {
+    static get BOUNCE_DELAY() { return 70; }   // ms: a key pressed again sooner after its release is bouncing
+
     constructor( p_properties, p_$screen, p_url )
     {
         this.properties = p_properties;
@@ -54,6 +56,7 @@ class CViewer
         this.dragAxis = null;           // x: carousel, y: closing, pan: zoomed photo, null: not known yet
         this.decoration = 0;            // Frame padding and photo border, around the image
         this.wheel = { total: 0, locked: false, timer: null };
+        this.keyReleases = new Map();   // Key code -> time of its last release
 
         this.openedEvent = new CEvent();        // The viewer must be displayed: the id of the photo
         this.closedEvent = new CEvent();        // The viewer is closed: the id of the last photo displayed
@@ -67,6 +70,7 @@ class CViewer
         this.$previous.on( "click", () => this.previous() );
         this.$next.on( "click", () => this.next() );
         document.addEventListener( "keydown", ( event ) => this.onKeyDown( event ) );
+        document.addEventListener( "keyup", ( event ) => this.keyReleases.set( event.code, event.timeStamp ) );
         this.viewport.addEventListener( "wheel", ( event ) => this.onWheel( event ), { passive: false } );
         window.addEventListener( "resize", () => this.onResize() );
     }
@@ -457,6 +461,14 @@ class CViewer
         }
     }
 
+    // A worn key bounces: pressed once, it is released and pressed again within about 30 ms, which would skip
+    // a photo. A finger takes more than 100 ms. A key held down is not concerned: its presses are repeats.
+    isBounce( p_event )
+    {
+        return !p_event.repeat && p_event.code !== "" && this.keyReleases.has( p_event.code ) &&
+               p_event.timeStamp - this.keyReleases.get( p_event.code ) < CViewer.BOUNCE_DELAY;
+    }
+
     onKeyDown( p_event )
     {
         if( !this.isOpen || p_event.ctrlKey || p_event.altKey || p_event.metaKey ) {
@@ -464,6 +476,10 @@ class CViewer
         }
         // Space and Enter belong to the focused button
         if( ( p_event.key === " " || p_event.key === "Enter" ) && p_event.target.closest( "button, a, [role=button]" ) ) {
+            return;
+        }
+        if( this.isBounce( p_event ) ) {
+            p_event.preventDefault();
             return;
         }
         switch( p_event.key ) {
