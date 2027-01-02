@@ -2,7 +2,7 @@
     <StyleSheet name="noname">
         <Selection selector="#mosaic">
             <background-color>#e0d7c3</background-color>
-            <background-image>url(../images/Parchemin+Calligraphy.jpg)</background-image>
+            <background-image>url(../images/Parchemin_Calligraphy.jpg)</background-image>
             <border-color>#e0d7c3</border-color>
             <border-width>6px</border-width>
         </Selection>
